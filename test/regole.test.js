@@ -73,4 +73,21 @@ const unNome = Object.keys(NOMI).find(k => !k.includes(" "));
 assert.strictEqual(R4.valuta("x" + unNome + "x", sito).motivo, "sconosciuto");
 // gli annunci della palestra restano coerenti anche con i nomi commerciali attivi
 for (const a of DATI.annunci) assert.strictEqual(R4.valuta(a.testo, "").colore === "verde", a.legale, a.testo);
+// 16. Solo il farmaco: con ricetta rosso, senza ricetta verde con rimando alle farmacie, sconosciuto rosso.
+assert.strictEqual(R4.valutaFarmaco("atorvastatina").colore, "rosso");
+assert.strictEqual(R4.valutaFarmaco("atorvastatina").motivo, "ricetta");
+assert.strictEqual(R4.valutaFarmaco("paracetamolo").colore, "verde");
+assert.ok(/Trova una farmacia/.test(R4.valutaFarmaco("paracetamolo").fare));
+assert.strictEqual(R4.valutaFarmaco("pillola magica").motivo, "sconosciuto");
+assert.strictEqual(R4.valutaFarmaco("integratore di magnesio").colore, "neutro");
+// 17. Solo il sito: in elenco verde, fuori elenco rosso senza dire "non autorizzato", vuoto rosso.
+assert.strictEqual(R4.valutaSito("https://www." + FARMACIE[0].sito + "/carrello").colore, "verde");
+assert.ok(R4.valutaSito(FARMACIE[0].sito).perche.indexOf(FARMACIE[0].nome) >= 0);
+assert.strictEqual(R4.valutaSito("farmacia-verde-esempio.it").colore, "verde");
+const fuori = R4.valutaSito("super-offerte-esempio.it");
+assert.strictEqual(fuori.colore, "rosso");
+assert.ok(!/non è autorizzat|illegal/i.test(fuori.perche + fuori.fare));
+assert.strictEqual(R4.valutaSito("boh").titolo, "Manca il sito del venditore");
+// i testi non promettono sicurezza
+for (const e of [R4.valutaSito(FARMACIE[0].sito), R4.valutaFarmaco("paracetamolo")]) assert.ok(!/sicur|garantit/i.test(e.titolo + e.perche + e.fare));
 console.log("Tutte le regole passano.");

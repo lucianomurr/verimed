@@ -89,6 +89,20 @@ button{font:inherit;font-weight:700;width:100%;min-height:54px;border-radius:12p
 button:disabled{opacity:.5;cursor:not-allowed}
 a.bottone{display:flex;align-items:center;justify-content:center;min-height:54px;text-align:center;text-decoration:none;font-weight:700;padding:12px;border-radius:12px;border:2px solid var(--blu);margin-top:12px}
 a.bottone.secondario{background:#fff;color:var(--blu)}
+/* scelta di cosa controllare: tre segmenti, radio nativi (frecce da tastiera) */
+.modi{border:0;margin:0 0 6px;padding:0;min-width:0}
+.modi legend{font-weight:700;padding:0;margin-bottom:8px}
+.modi-scelte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;background:var(--blu-chiaro);border-radius:14px}
+.modi-scelte input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.modi-scelte label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px 8px;border-radius:11px;font-size:.95rem;line-height:1.2;color:var(--blu-scuro);cursor:pointer;border:2px solid transparent;overflow-wrap:anywhere}
+.modi-scelte label:hover{background:#fff}
+.modi-scelte input:checked+label{background:var(--blu);color:#fff}
+.modi-scelte input:focus-visible+label{outline:4px solid #f0a500;outline-offset:2px}
+.modi .nota{margin:8px 0 0}
+#campo-sito label,#campo-annuncio label{margin-top:14px}
+html.contrasto .modi-scelte{background:#fff;border:2px solid #000}
+html.contrasto .modi-scelte input:checked+label{background:#000;color:#fff}
+html.contrasto .modi-scelte input:focus-visible+label{outline-color:#000;box-shadow:0 0 0 7px #ffd400}
 .errore{color:var(--rosso);font-weight:700;margin:6px 0 0}
 .errore:empty{display:none}
 .nota{color:var(--tenue);font-size:.85rem}

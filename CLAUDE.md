@@ -60,7 +60,13 @@ Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dill
 
 Il rosso ha quindi tre significati diversi: il titolo e il perché devono sempre farlo capire. Non scrivere mai che una vendita è illegale nei casi 1 e 3 senza che sia vero: nel caso 1 non lo sappiamo.
 
-Il pulsante di segnalazione compare solo con `motivo: "ricetta"`, l'unico caso certo.
+Il pulsante di segnalazione compare solo con `motivo: "ricetta"`, l'unico caso certo. In "Solo il farmaco" non compare: non c'è un annuncio da segnalare.
+
+**Verifica esclusiva (deciso dal team il 1 dicembre).** Oltre all'annuncio, l'utente può controllare solo una delle due cose:
+- `valutaFarmaco(testo)`: sconosciuto rosso; `ricetta: true` rosso "Non si compra online"; altrimenti verde "Si può comprare online", `motivo: "online"`, solo da farmacie autorizzate, con rimando a "Trova una farmacia" (pulsante primario). Integratore neutro. Test 16.
+- `valutaSito(sito)`: in whitelist verde "Venditore autorizzato" (con nome e comune se è in `farmacie.js`); fuori elenco rosso "Sito non nel nostro elenco", mai "non autorizzato"; senza dominio rosso "Manca il sito del venditore". Test 17.
+
+Nei testi delle regole `*parola*` diventa grassetto (`app.js`, senza `innerHTML`).
 
 **Eccezione, gli integratori.** Se il testo parla di un integratore e non contiene principi attivi noti, l'esito è `colore: "neutro"`, `motivo: "integratore"`: non è un verdetto, perché un integratore non è un farmaco e VeriMed verifica solo i farmaci. Se invece un "integratore" dichiara un principio attivo con ricetta, vale la regola 2: rosso. Il team ha chiesto solo rosso e verde per i farmaci: se chiede di togliere anche il neutro, sostituiscilo con il rosso "sconosciuto" e aggiorna i test 9 e 10.
 

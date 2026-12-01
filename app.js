@@ -3,7 +3,7 @@
   var D = window.DATI;
   var $ = function (id) { return document.getElementById(id); };
 
-  var valuta = window.Regole.valuta; // le regole stanno in regole.js
+  var Regole = window.Regole; // le regole stanno in regole.js
 
   // ---------- schermate ----------
   var VISTE = ["home", "controlla", "farmacia", "medicinale", "palestra", "integratori", "aiuto"];
@@ -77,24 +77,62 @@
   // ---------- semaforo ----------
   var ICONE = { rosso: "#i-x", verde: "#i-spunta", neutro: "#i-info" };
   var ultimo = null, ultimoMed = null;
+  // *parola* nei testi delle regole diventa grassetto, senza innerHTML
+  function conGrassetto(el, s) {
+    el.textContent = "";
+    String(s).split("*").forEach(function (pezzo, i) {
+      if (!pezzo) return;
+      if (i % 2) { var b = document.createElement("strong"); b.textContent = pezzo; el.appendChild(b); }
+      else el.appendChild(document.createTextNode(pezzo));
+    });
+  }
+  // tre modi: l'annuncio (farmaco + sito), solo il farmaco, solo il sito
+  var MODI = {
+    annuncio: { spiega: "Farmaco e venditore insieme: la vendita è consentita?", etichetta: "Incolla l'annuncio o scrivi il nome del farmaco", sito: "Sito che lo vende (se lo sai)" },
+    farmaco: { spiega: "Si può comprare online o serve la ricetta?", etichetta: "Scrivi il nome del farmaco o del principio attivo" },
+    sito: { spiega: "Il sito è nell'elenco dei venditori autorizzati?", sito: "Indirizzo del sito" }
+  };
+  function modo() { var c = document.querySelector("input[name=modo]:checked"); return c ? c.value : "annuncio"; }
+  function cambiaModo() {
+    var m = modo(), d = MODI[m];
+    $("modo-spiega").textContent = d.spiega;
+    $("campo-annuncio").hidden = m === "sito"; $("campo-sito").hidden = m === "farmaco";
+    if (d.etichetta) $("annuncio-etichetta").textContent = d.etichetta;
+    if (d.sito) $("sito-etichetta").textContent = d.sito;
+    $("annuncio").rows = m === "farmaco" ? 2 : 5;
+    $("esempio").hidden = m !== "annuncio";
+    $("errore").textContent = ""; $("errore-sito").textContent = "";
+  }
+  [].slice.call(document.querySelectorAll("input[name=modo]")).forEach(function (i) {
+    i.addEventListener("change", function () { // un esito vecchio non deve sembrare la risposta alla nuova domanda
+      cambiaModo(); ultimo = null; $("risultato").hidden = true; $("attesa").hidden = false; mostraScheda(null, "posto-scheda-risultato");
+    });
+  });
+  cambiaModo();
+
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
-    var testo = $("annuncio").value.trim();
-    if (!testo) { $("errore").textContent = "Incolla prima il testo dell'annuncio o scrivi il nome del farmaco."; $("annuncio").focus(); return; }
-    $("errore").textContent = "";
-    ultimo = valuta(testo, $("sito").value); ultimo.testo = testo;
+    var m = modo(), testo = $("annuncio").value.trim(), sito = $("sito").value.trim();
+    $("errore").textContent = ""; $("errore-sito").textContent = "";
+    if (m !== "sito" && !testo) { $("errore").textContent = m === "farmaco" ? "Scrivi prima il nome del farmaco." : "Incolla prima il testo dell'annuncio o scrivi il nome del farmaco."; $("annuncio").focus(); return; }
+    if (m === "sito" && !sito) { $("errore-sito").textContent = "Scrivi prima l'indirizzo del sito, per esempio nome-del-sito.it."; $("sito").focus(); return; }
+    ultimo = m === "farmaco" ? Regole.valutaFarmaco(testo) : m === "sito" ? Regole.valutaSito(sito) : Regole.valuta(testo, sito);
+    ultimo.testo = m === "sito" ? sito : testo; ultimo.modo = m;
     var r = $("risultato"); r.className = "risultato " + ultimo.colore; r.hidden = false;
     $("attesa").hidden = true;
     $("r-icona").setAttribute("href", ICONE[ultimo.colore]);
     $("r-titolo").textContent = ultimo.titolo;
-    $("r-perche").textContent = ultimo.perche;
-    $("r-fare").textContent = ultimo.fare;
-    $("segnala-box").hidden = ultimo.motivo !== "ricetta"; // si segnala solo il caso certo
+    conGrassetto($("r-perche"), ultimo.perche);
+    conGrassetto($("r-fare"), ultimo.fare);
+    // farmaco senza ricetta: il passo successivo è trovare una farmacia autorizzata
+    $("r-farmacia").className = "bottone " + (ultimo.motivo === "online" ? "primario" : "secondario");
+    $("segnala-box").hidden = ultimo.motivo !== "ricetta" || m === "farmaco"; // si segnala solo il caso certo, e serve un annuncio
     $("segnala-testo").hidden = true;
     mostraScheda(principioDi(ultimo.principio), "posto-scheda-risultato");
     r.focus({ preventScroll: true }); r.scrollIntoView({ behavior: liscio(), block: "start" });
   });
   $("annuncio").addEventListener("input", function () { $("errore").textContent = ""; });
+  $("sito").addEventListener("input", function () { $("errore-sito").textContent = ""; });
   $("esempio").addEventListener("click", function () { $("annuncio").value = D.annunci[0].testo; $("sito").value = ""; $("form").requestSubmit ? $("form").requestSubmit() : $("form").dispatchEvent(new Event("submit", { cancelable: true })); });
 
   $("segnala").addEventListener("click", function () {
@@ -210,7 +248,7 @@
     e.preventDefault();
     var testo = $("med-nome").value.trim();
     if (!testo) { $("med-errore").textContent = "Scrivi prima il nome del farmaco o del principio attivo."; $("med-nome").focus(); return; }
-    var p = principioDi(valuta(testo, "").principio);
+    var p = principioDi(Regole.valuta(testo, "").principio);
     ultimoMed = p || null;
     $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel nostro elenco. Prova con il principio attivo, scritto sulla confezione sotto il nome, oppure chiedi al farmacista.";
     mostraScheda(ultimoMed, "posto-scheda-med");

@@ -122,7 +122,7 @@
         <span class="carta-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>
         <span class="carta-testo">
           <span class="carta-titolo">Verifica un annuncio</span>
-          <span class="carta-desc">Incolla l'annuncio o il sito: ti diciamo se quella vendita è consentita.</span>
+          <span class="carta-desc">Controlla l'annuncio, solo il farmaco o solo il sito: ti diciamo se la vendita è consentita.</span>
         </span>
         <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
       </a>
@@ -130,7 +130,7 @@
         <span class="carta-icona"><svg aria-hidden="true"><use href="#i-farmacia"/></svg></span>
         <span class="carta-testo">
           <span class="carta-titolo">Trova farmacia</span>
-          <span class="carta-desc">Le farmacie autorizzate più vicine a te, con il percorso.</span>
+          <span class="carta-desc">Le farmacie autorizzate alla vendita online più vicine a te, con il percorso.</span>
         </span>
         <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
       </a>
@@ -178,13 +178,27 @@
     <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
     <div class="griglia">
       <div class="pannello">
-        <h2 id="t-controlla" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>Verifica un annuncio</h2>
+        <h2 id="t-controlla" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>Verifica prima di comprare</h2>
         <form id="form" novalidate>
-          <label for="annuncio">Incolla l'annuncio o scrivi il nome del farmaco</label>
-          <textarea id="annuncio" rows="5" autocomplete="off"></textarea>
-          <p id="errore" class="errore" role="alert"></p>
-          <label for="sito">Sito che lo vende (se lo sai)</label>
-          <input id="sito" type="text" inputmode="url" autocomplete="off" placeholder="nome-del-sito.it">
+          <fieldset class="modi">
+            <legend>Cosa vuoi controllare?</legend>
+            <div class="modi-scelte">
+              <input type="radio" name="modo" id="modo-annuncio" value="annuncio" checked><label for="modo-annuncio">L'annuncio</label>
+              <input type="radio" name="modo" id="modo-farmaco" value="farmaco"><label for="modo-farmaco">Solo il farmaco</label>
+              <input type="radio" name="modo" id="modo-sito" value="sito"><label for="modo-sito">Solo il sito</label>
+            </div>
+            <p id="modo-spiega" class="nota">Farmaco e venditore insieme: la vendita è consentita?</p>
+          </fieldset>
+          <div id="campo-annuncio">
+            <label for="annuncio" id="annuncio-etichetta">Incolla l'annuncio o scrivi il nome del farmaco</label>
+            <textarea id="annuncio" rows="5" autocomplete="off"></textarea>
+            <p id="errore" class="errore" role="alert"></p>
+          </div>
+          <div id="campo-sito">
+            <label for="sito" id="sito-etichetta">Sito che lo vende (se lo sai)</label>
+            <input id="sito" type="text" inputmode="url" autocomplete="off" placeholder="nome-del-sito.it">
+            <p id="errore-sito" class="errore" role="alert"></p>
+          </div>
           <button type="submit" class="primario">Controlla</button>
           <button type="button" id="esempio" class="secondario">Prova con un esempio</button>
         </form>
@@ -194,12 +208,12 @@
         <div id="attesa" class="pannello attesa">
           <h3>Come decidiamo</h3>
           <ul class="regole">
-            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il farmaco richiede la ricetta: online non si può vendere, da nessun sito.</span></li>
-            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il venditore non è nel nostro elenco dei venditori autorizzati.</span></li>
-            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se non riconosciamo il farmaco: non possiamo confermare la vendita.</span></li>
-            <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Verde</strong> solo se il farmaco è senza ricetta e il venditore è nell'elenco.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il farmaco <strong>richiede la ricetta</strong>: online non si può vendere, da nessun sito.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il venditore <strong>non è nel nostro elenco</strong> dei venditori autorizzati.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se <strong>non riconosciamo il farmaco</strong>: non possiamo confermare la vendita.</span></li>
+            <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Verde</strong> solo se il farmaco è <strong>senza ricetta</strong> e il venditore è <strong>nell'elenco</strong>.</span></li>
           </ul>
-          <p class="nota">Il controllo avviene sul tuo telefono: il testo che incolli non viene inviato a nessuno.</p>
+          <p class="nota">Il controllo avviene sul tuo telefono: il testo che incolli <strong>non viene inviato a nessuno</strong>.</p>
         </div>
 
         <div id="risultato" class="risultato" hidden tabindex="-1" aria-live="polite">
@@ -208,7 +222,7 @@
           <p id="r-perche"></p>
           <p class="fare"><strong>Cosa fare:</strong> <span id="r-fare"></span></p>
           <div id="posto-scheda-risultato"></div>
-          <a href="#farmacia" class="bottone secondario">Trova una farmacia vicino a te</a>
+          <a href="#farmacia" id="r-farmacia" class="bottone secondario">Trova una farmacia vicino a te</a>
           <div id="segnala-box" hidden>
             <button type="button" id="segnala" class="secondario">Prepara la segnalazione</button>
             <div id="segnala-testo" hidden>
@@ -229,20 +243,20 @@
     <div class="griglia">
       <div class="pannello">
         <h2 id="t-farmacia" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-farmacia"/></svg></span>Trova una farmacia</h2>
-        <p>Ti mostriamo le farmacie e parafarmacie autorizzate dal Ministero della Salute più vicine a te. Hanno anche un negozio: puoi andarci di persona.</p>
+        <p>Ti mostriamo le farmacie e parafarmacie <strong>autorizzate alla vendita online</strong> dal Ministero della Salute, le più vicine a te. Hanno anche un negozio: puoi andarci di persona.</p>
         <button type="button" id="farmacia-cerca" class="primario">Trova una farmacia vicino a te</button>
         <p id="farmacia-esito" class="nota" role="status"></p>
         <ol id="vicine" class="vicine" hidden></ol>
         <p id="vicine-nota" class="nota" hidden></p>
         <a id="farmacia-link" class="bottone secondario" target="_blank" rel="noopener" hidden>Vedi tutte le farmacie sulla mappa</a>
-        <p class="nota">La posizione resta sul telefono: VeriMed calcola qui le distanze e non la riceve né la salva. Se tocchi "Portami qui", Google Maps riceve la destinazione.</p>
-        <p class="nota">Elenco della demo: 20 venditori autorizzati del Lazio e del Piemonte, presi dall'elenco ufficiale del Ministero della Salute.</p>
+        <p class="nota"><strong>La posizione resta sul telefono:</strong> VeriMed calcola qui le distanze e non la riceve né la salva. Se tocchi "Portami qui", Google Maps riceve la destinazione.</p>
+        <p class="nota">Elenco della demo: 20 farmacie e parafarmacie autorizzate alla vendita online, del Lazio e del Piemonte, presi dall'elenco ufficiale del Ministero della Salute.</p>
         <div class="pannello-interno">
           <h3>Perché in farmacia</h3>
           <ul>
-            <li>Trovi i farmaci con e senza ricetta.</li>
-            <li>Puoi chiedere al farmacista se un farmaco va bene con quelli che già prendi.</li>
-            <li>Online, solo i farmaci senza ricetta e solo da venditori con il logo europeo, che porta all'elenco del Ministero della Salute.</li>
+            <li>Trovi i farmaci <strong>con e senza ricetta</strong>.</li>
+            <li>Puoi <strong>chiedere al farmacista</strong> se un farmaco va bene con quelli che già prendi.</li>
+            <li>Online, <strong>solo i farmaci senza ricetta</strong> e solo da venditori con il <strong>logo europeo</strong>, che porta all'elenco del Ministero della Salute.</li>
           </ul>
         </div>
       </div>
@@ -321,7 +335,7 @@
         </div>
         <button type="button" id="apri-tutto" class="secondario apri-tutto">Apri tutte le sezioni</button>
       </div>
-      <p class="nota">Le dosi cambiano da una confezione all'altra: segui il foglietto della tua confezione o chiedi al farmacista.</p>
+      <p class="nota">Le dosi cambiano da una confezione all'altra: <strong>segui il foglietto della tua confezione</strong> o chiedi al farmacista.</p>
     </div>
     <div class="fonte">
       <p class="fonte-titolo"><svg aria-hidden="true"><use href="#i-scudo"/></svg><strong>Fonte ufficiale: AIFA, Agenzia Italiana del Farmaco</strong></p>
@@ -349,18 +363,18 @@
         </div>
         <div id="p-fine" hidden>
           <h3 id="p-punti"></h3>
-          <p>La regola da ricordare: se serve la ricetta, online non si può vendere.</p>
+          <p>La regola da ricordare: <strong>se serve la ricetta, online non si può vendere</strong>.</p>
           <button type="button" id="p-ricomincia" class="primario">Ricomincia</button>
         </div>
       </div>
       <div class="pannello pannello-tenue">
         <h3>Segnali d'allarme in un annuncio</h3>
         <ul>
-          <li>"Senza ricetta" per un farmaco che la richiede.</li>
-          <li>Prezzi molto più bassi del solito.</li>
-          <li>Fretta: "ultime confezioni", "solo oggi".</li>
-          <li>Pagamento anticipato, "niente domande".</li>
-          <li>Promesse di guarigione o "effetto garantito".</li>
+          <li><strong>"Senza ricetta"</strong> per un farmaco che la richiede.</li>
+          <li>Prezzi <strong>molto più bassi</strong> del solito.</li>
+          <li><strong>Fretta:</strong> "ultime confezioni", "solo oggi".</li>
+          <li><strong>Pagamento anticipato</strong>, "niente domande".</li>
+          <li><strong>Promesse di guarigione</strong> o "effetto garantito".</li>
         </ul>
       </div>
     </div>
@@ -373,13 +387,13 @@
       <h2 id="t-integratori" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-foglia"/></svg></span>Farmaco o integratore?</h2>
       <p>Sembrano simili, ma non sono la stessa cosa.</p>
       <div class="confronto">
-        <div class="blocco"><h3>Un farmaco</h3><p>Cura o previene una malattia. È autorizzato e sulla confezione ha un codice di autorizzazione (AIC).</p></div>
-        <div class="blocco"><h3>Un integratore</h3><p>È un alimento. Può integrare la dieta, ma non cura.</p></div>
+        <div class="blocco"><h3>Un farmaco</h3><p><strong>Cura o previene</strong> una malattia. È autorizzato e sulla confezione ha un codice di autorizzazione (AIC).</p></div>
+        <div class="blocco"><h3>Un integratore</h3><p>È <strong>un alimento</strong>. Può integrare la dieta, ma <strong>non cura</strong>.</p></div>
       </div>
       <h3>Due segnali d'allarme</h3>
       <ul>
-        <li>un integratore che promette di curare o guarire una malattia;</li>
-        <li>un "integratore" che dichiara di contenere un principio attivo da farmaco.</li>
+        <li>un integratore che <strong>promette di curare</strong> o guarire una malattia;</li>
+        <li>un "integratore" che dichiara di contenere <strong>un principio attivo da farmaco</strong>.</li>
       </ul>
       <p><strong>Cosa fare:</strong> se hai un dubbio su un prodotto, mostralo al farmacista prima di comprarlo.</p>
     </div>
@@ -391,16 +405,16 @@
     <div class="griglia">
       <div class="pannello">
         <h2 id="t-aiuto" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-bussola"/></svg></span>Il farmaco che ti serve non si trova?</h2>
-        <p>Può succedere che un farmaco nuovo sia approvato in Europa ma non ancora disponibile in Italia. Comprarlo online non è la soluzione: rischi un prodotto falso o conservato male.</p>
-        <p><strong>Cosa fare:</strong> chiedi al medico specialista quale di queste strade è possibile nel tuo caso.</p>
+        <p>Può succedere che un farmaco nuovo sia approvato in Europa ma <strong>non ancora disponibile in Italia</strong>. Comprarlo online <strong>non è la soluzione</strong>: rischi un prodotto <strong>falso</strong> o <strong>conservato male</strong>.</p>
+        <p><strong>Cosa fare:</strong> chiedi al <strong>medico specialista</strong> quale di queste strade è possibile nel tuo caso.</p>
       </div>
       <div class="pannello pannello-tenue">
         <h3>Le strade legali passano tutte dal tuo medico</h3>
         <ul>
-          <li>l'uso compassionevole, con il farmaco fornito gratis dal produttore;</li>
-          <li>l'elenco della Legge 648/96, a carico del Servizio Sanitario;</li>
-          <li>il Fondo AIFA 5% per malattie rare e gravi;</li>
-          <li>la partecipazione a uno studio clinico.</li>
+          <li>l'<strong>uso compassionevole</strong>, con il farmaco fornito gratis dal produttore;</li>
+          <li>l'elenco della <strong>Legge 648/96</strong>, a carico del Servizio Sanitario;</li>
+          <li>il <strong>Fondo AIFA 5%</strong> per malattie rare e gravi;</li>
+          <li>la partecipazione a uno <strong>studio clinico</strong>.</li>
         </ul>
       </div>
     </div>
