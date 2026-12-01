@@ -53,6 +53,12 @@ typography:
     fontSize: "0.85rem"
     fontWeight: 400
     lineHeight: 1.5
+  leggibile:
+    fontFamily: "Verdana, Tahoma, Trebuchet MS, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 400
+    lineHeight: 1.75
+    letterSpacing: "0.03em"
 rounded:
   sm: "8px"
   md: "12px"

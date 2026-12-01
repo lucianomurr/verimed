@@ -284,6 +284,10 @@
       "nota": {
         "displayName": "Nota",
         "purpose": "Privacy, fonti, istruzioni secondarie: la dimensione minima."
+      },
+      "leggibile": {
+        "displayName": "Più leggibile",
+        "purpose": "Variante attivata dall'utente con il pulsante \"Più leggibile\": più spazio tra lettere, parole e righe. Non è un font di marca."
       }
     },
     "shadows": [
