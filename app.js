@@ -252,8 +252,19 @@
     ultimoMed = p || null;
     $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel nostro elenco. Prova con il principio attivo, scritto sulla confezione sotto il nome, oppure chiedi al farmacista.";
     mostraScheda(ultimoMed, "posto-scheda-med");
-    if (p) { $("scheda").scrollIntoView({ behavior: liscio(), block: "start" }); }
+    if (p) { apriRicercaMed(false); $("scheda").scrollIntoView({ behavior: liscio(), block: "start" }); }
     else $("med-nome").focus();
+  });
+  // dopo una ricerca riuscita il modulo si chiude: resta un pulsante per una seconda ricerca
+  function apriRicercaMed(aperta) {
+    $("med-cerca").hidden = !aperta;
+    $("med-riapri").hidden = false;
+    $("med-riapri").setAttribute("aria-expanded", String(aperta));
+  }
+  $("med-riapri").addEventListener("click", function () {
+    var apri = $("med-cerca").hidden;
+    apriRicercaMed(apri);
+    if (apri) { $("med-nome").focus(); $("med-nome").select(); }
   });
   $("med-nome").addEventListener("input", function () { $("med-errore").textContent = ""; });
   D.principi.forEach(function (p) {

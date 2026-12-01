@@ -330,7 +330,13 @@ select:focus{border-color:var(--blu)}
 .fisa-segno{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;position:relative}
 .fisa-segno::before,.fisa-segno::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2.5px;background:currentColor;border-radius:2px}
 .fisa-segno::after{transform:rotate(90deg);transition:transform .2s}
-.fisa-titolo[aria-expanded="true"] .fisa-segno::after{transform:rotate(0)}
+.fisa-titolo[aria-expanded="true"] .fisa-segno::after,.riapri[aria-expanded="true"] .fisa-segno::after{transform:rotate(0)}
+.riapri{display:flex;align-items:center;gap:10px;text-align:left;background:var(--blu-chiaro);color:var(--blu-scuro);border-color:transparent;padding:10px 14px}
+.riapri:hover{border-color:var(--blu)}
+.riapri>svg{flex:none;width:22px;height:22px}
+.riapri>span:first-of-type{flex:1}
+.riapri[aria-expanded="true"]{margin-bottom:14px}
+html.contrasto .riapri{background:#fff;border-color:#000;color:#000}
 .fisa-corpo{padding:0 14px 12px}
 .ascolta{width:auto;min-height:44px;margin:10px 0 0;padding:0 14px;display:inline-flex;align-items:center;gap:8px;font-size:.9rem;background:#fff;color:var(--blu);border:2px solid var(--blu)}
 .ascolta svg{width:20px;height:20px}
