@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-01T13:27:50.699Z",
+        "reason": "Claude: only zero-offset colored shadow is the yellow outer ring of the keyboard focus indicator in high-contrast mode (html.contrasto :focus-visible), an accessibility requirement"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "style.css"
+        ],
+        "createdAt": "2026-12-01T13:27:55.125Z",
+        "reason": "Claude: only match is the active-tab underline in .nav (border-radius:0); not a card accent"
+      }
+    ]
+  }
+}

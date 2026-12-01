@@ -7,9 +7,7 @@
 }
 *{box-sizing:border-box}
 html{font-size:112.5%}
-body{margin:0;background:var(--bg);color:var(--testo);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;
-  background-image:radial-gradient(ellipse 70% 45% at 100% 0,#d9eafb 0,rgba(217,234,251,0) 70%),radial-gradient(ellipse 80% 40% at 0 100%,#e1eefb 0,rgba(225,238,251,0) 70%);
-  background-attachment:fixed;min-height:100vh}
+body{margin:0;color:var(--testo);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;min-height:100vh}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .contenitore{width:100%;max-width:1600px;margin:0 auto;padding:0 18px}
@@ -328,7 +326,7 @@ html.contrasto .fisa-segno{border:2px solid #000}
 
 /* ---------- onde sullo sfondo ---------- */
 html{background:var(--bg)}
-body{background:transparent;background-image:none}
+body{background:transparent}
 .onde{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .onda{position:absolute;display:block}
 .onda-alto{top:-40px;right:-60px;width:min(70vw,640px);height:min(48vw,440px);animation:fluttua 26s ease-in-out infinite}
