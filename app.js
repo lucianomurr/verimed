@@ -117,28 +117,29 @@
     box.appendChild(apri); box.appendChild(avviso);
     return box;
   }
+  // una farmacia: nome, distanza (se nota), indirizzo, tipo, "Portami qui" e sito ufficiale con avviso
+  function cartaFarmacia(f, d) {
+    var li = document.createElement("li");
+    var testa = document.createElement("div"); testa.className = "vicina-testa";
+    var nome = document.createElement("strong"); nome.textContent = f.nome; testa.appendChild(nome);
+    if (typeof d === "number") { var dist = document.createElement("span"); dist.className = "vicina-km"; dist.textContent = km(d); testa.appendChild(dist); }
+    var dove = document.createElement("p"); dove.textContent = f.indirizzo + ", " + f.comune + " (" + f.regione + ")";
+    var tipo = document.createElement("p"); tipo.className = "nota";
+    tipo.textContent = (f.farmacia ? "Farmacia" : "Parafarmacia: solo farmaci senza ricetta") + ". Sito autorizzato: " + f.sito;
+    var vai = document.createElement("a"); vai.className = "bottone primario"; vai.target = "_blank"; vai.rel = "noopener";
+    vai.href = "https://www.google.com/maps/dir/?api=1&destination=" + f.lat + "," + f.lon;
+    vai.textContent = "Portami qui"; vai.setAttribute("aria-label", "Portami qui: " + f.nome + ", apre Google Maps in una nuova pagina");
+    li.appendChild(testa); li.appendChild(dove); li.appendChild(tipo); li.appendChild(vai); li.appendChild(sitoEsterno(f));
+    return li;
+  }
   // le 3 farmacie autorizzate più vicine, calcolate sul telefono
   function vicine(lat, lon) {
     var elenco = (window.FARMACIE || []).filter(function (f) { return typeof f.lat === "number"; }).map(function (f) {
       return { f: f, d: distanza(lat, lon, f.lat, f.lon) };
     }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
     var ol = $("vicine"); ol.textContent = "";
-    elenco.forEach(function (x) {
-      var li = document.createElement("li"), f = x.f;
-      var testa = document.createElement("div"); testa.className = "vicina-testa";
-      var nome = document.createElement("strong"); nome.textContent = f.nome;
-      var dist = document.createElement("span"); dist.className = "vicina-km"; dist.textContent = km(x.d);
-      testa.appendChild(nome); testa.appendChild(dist);
-      var dove = document.createElement("p"); dove.textContent = f.indirizzo + ", " + f.comune;
-      var tipo = document.createElement("p"); tipo.className = "nota";
-      tipo.textContent = (f.farmacia ? "Farmacia" : "Parafarmacia: solo farmaci senza ricetta") + ". Sito autorizzato: " + f.sito;
-      var esterno = sitoEsterno(f);
-      var vai = document.createElement("a"); vai.className = "bottone primario"; vai.target = "_blank"; vai.rel = "noopener";
-      vai.href = "https://www.google.com/maps/dir/?api=1&destination=" + f.lat + "," + f.lon;
-      vai.textContent = "Portami qui"; vai.setAttribute("aria-label", "Portami qui: " + f.nome + ", apre Google Maps");
-      li.appendChild(testa); li.appendChild(dove); li.appendChild(tipo); li.appendChild(vai); li.appendChild(esterno); ol.appendChild(li);
-    });
-    ol.hidden = !elenco.length;
+    elenco.forEach(function (x) { ol.appendChild(cartaFarmacia(x.f, x.d)); });
+      ol.hidden = !elenco.length;
     var lontana = elenco.length && elenco[0].d > 30;
     $("vicine-nota").hidden = !lontana;
     $("vicine-nota").textContent = lontana ? "Nel nostro elenco di prova non ci sono venditori vicino a te. Per le altre farmacie usa la mappa qui sotto." : "";
@@ -156,6 +157,26 @@
       mappa();
     }, { timeout: 8000 });
   });
+
+  // ---------- farmacie: ricerca per regione e nome, tutto sul telefono ----------
+  var FARM = window.FARMACIE || [];
+  FARM.map(function (f) { return f.regione; }).filter(function (r, i, a) { return r && a.indexOf(r) === i; }).sort()
+    .forEach(function (r) { var o = document.createElement("option"); o.value = r; o.textContent = r; $("f-regione").appendChild(o); });
+  function cercaFarmacie() {
+    var reg = $("f-regione").value, q = norm($("f-nome").value.trim());
+    var trovate = FARM.filter(function (f) {
+      return (!reg || f.regione === reg) && (!q || norm(f.nome + " " + f.comune + " " + f.provincia + " " + f.sito + " " + f.indirizzo).indexOf(q) >= 0);
+    }).sort(function (a, b) { return (a.regione + a.comune + a.nome).localeCompare(b.regione + b.comune + b.nome, "it"); });
+    var ol = $("f-risultati"); ol.textContent = "";
+    trovate.forEach(function (f) { ol.appendChild(cartaFarmacia(f)); });
+    $("f-conteggio").textContent = trovate.length === 0 ? "Nessuna farmacia trovata. Prova con un'altra regione o un altro nome."
+      : (trovate.length === 1 ? "1 farmacia trovata." : trovate.length + " farmacie trovate.");
+  }
+  function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+  $("f-regione").addEventListener("change", cercaFarmacie);
+  $("f-nome").addEventListener("input", cercaFarmacie);
+  $("form-farmacie").addEventListener("submit", function (e) { e.preventDefault(); cercaFarmacie(); });
+  cercaFarmacie();
 
   // ---------- info sul medicinale ----------
   $("form-med").addEventListener("submit", function (e) {

@@ -42,7 +42,7 @@ assert.strictEqual(valuta("integratore naturale con sildenafil", "").motivo, "ri
 const FARMACIE = require("../farmacie.js");
 assert.ok(FARMACIE.length > 0);
 for (const f of FARMACIE) {
-  assert.deepStrictEqual(Object.keys(f).sort(), ["comune", "farmacia", "indirizzo", "lat", "lon", "nome", "provincia", "sito", "url"], "Campi inattesi: " + f.nome);
+  assert.deepStrictEqual(Object.keys(f).sort(), ["comune", "farmacia", "indirizzo", "lat", "lon", "nome", "provincia", "regione", "sito", "url"], "Campi inattesi: " + f.nome);
   assert.ok(/^https?:\/\//.test(f.url), "Indirizzo del sito non valido: " + f.nome);
   assert.ok(f.lat > 35 && f.lat < 48 && f.lon > 6 && f.lon < 19, "Coordinate fuori dall'Italia: " + f.nome);
 }

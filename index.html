@@ -227,14 +227,25 @@
         <a id="farmacia-link" class="bottone secondario" target="_blank" rel="noopener" hidden>Vedi tutte le farmacie sulla mappa</a>
         <p class="nota">La posizione resta sul telefono: VeriMed calcola qui le distanze e non la riceve né la salva. Se tocchi "Portami qui", Google Maps riceve la destinazione.</p>
         <p class="nota">Elenco della demo: 20 venditori autorizzati del Lazio e del Piemonte, presi dall'elenco ufficiale del Ministero della Salute.</p>
+        <div class="pannello-interno">
+          <h3>Perché in farmacia</h3>
+          <ul>
+            <li>Trovi i farmaci con e senza ricetta.</li>
+            <li>Puoi chiedere al farmacista se un farmaco va bene con quelli che già prendi.</li>
+            <li>Online, solo i farmaci senza ricetta e solo da venditori con il logo europeo, che porta all'elenco del Ministero della Salute.</li>
+          </ul>
+        </div>
       </div>
-      <div class="pannello pannello-tenue">
-        <h3>Perché in farmacia</h3>
-        <ul>
-          <li>Trovi i farmaci con e senza ricetta.</li>
-          <li>Puoi chiedere al farmacista se un farmaco va bene con quelli che già prendi.</li>
-          <li>Online, solo i farmaci senza ricetta e solo da venditori con il logo europeo, che porta all'elenco del Ministero della Salute.</li>
-        </ul>
+      <div class="pannello">
+        <h3 class="titolo-sezione">Cerca per regione o nome</h3>
+        <form id="form-farmacie" novalidate>
+          <label for="f-regione">Regione</label>
+          <select id="f-regione"><option value="">Tutte le regioni</option></select>
+          <label for="f-nome">Nome, comune o sito</label>
+          <input id="f-nome" type="search" autocomplete="off" placeholder="per esempio: Roma">
+        </form>
+        <p id="f-conteggio" class="conteggio" role="status" aria-live="polite"></p>
+        <ol id="f-risultati" class="vicine"></ol>
       </div>
     </div>
   </section>

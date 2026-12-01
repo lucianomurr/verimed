@@ -295,3 +295,15 @@ h1,h2,h3,.carta-titolo{hyphens:auto;-webkit-hyphens:auto}
   .pannello{padding:16px}
   .scelta{flex-wrap:wrap}
 }
+
+/* ---------- ricerca farmacie ---------- */
+select{width:100%;font:inherit;color:inherit;min-height:54px;padding:10px 14px;border:2px solid var(--linea);border-radius:12px;background:#fff}
+select:focus{border-color:var(--blu)}
+.titolo-sezione{font-size:1.2rem;margin:0 0 10px;color:var(--blu-scuro)}
+.conteggio{font-weight:700;margin:16px 0 0;color:var(--blu-scuro)}
+.pannello-interno{margin-top:18px;padding-top:14px;border-top:1px solid var(--linea)}
+.pannello-interno h3{font-size:1.05rem;margin:0 0 8px;color:var(--blu-scuro)}
+#farmacia .griglia{grid-template-columns:none}
+@media (min-width:1024px){ #farmacia .griglia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #f-risultati{max-height:none} }
+@media (min-width:1400px){ #f-risultati{grid-template-columns:1fr 1fr} }
+@media (min-width:1400px){ #vicine{grid-template-columns:1fr} }
