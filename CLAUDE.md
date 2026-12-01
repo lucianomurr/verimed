@@ -164,6 +164,7 @@ Descrizione inviata al programma dell'hackathon: verifica dell'attendibilità di
 - Tutto si usa da tastiera, con il fuoco visibile.
 - Il risultato è in una regione `aria-live`.
 - Dimensione minima del testo: quella attuale. Non ridurla.
+- Barra di accessibilità in testata: testo A− A A+ (100-150%, mai sotto il 100%), alto contrasto bianco/nero, "Più leggibile" (spaziatura), "Leggi ad alta voce" con la sintesi vocale del dispositivo, preferendo le voci locali. Legge solo i testi dell'app, mai i campi compilati dall'utente. Preferenze salvate in `localStorage`. Al 150% a 360px non deve comparire lo scorrimento orizzontale.
 - Una cosa per schermata. Niente menu nascosti, niente finestre modali.
 - Gli avvisi (nuova versione, invito a installare l'app) sono note in basso non modali: non bloccano la pagina e si chiudono. L'invito a installare compare solo se l'app non è installata e, se chiuso, torna dopo 7 giorni.
 

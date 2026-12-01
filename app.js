@@ -208,6 +208,67 @@
   window.addEventListener("hashchange", mostra); mostra();
 
   // ---------- installazione e uso senza rete ----------
+  // ---------- accessibilità: testo, contrasto, leggibilità, lettura ad alta voce ----------
+  var SCALE = [1, 1.15, 1.3, 1.5];            // mai sotto la dimensione attuale (CLAUDE.md, sezione 9)
+  var pref = { scala: 1, contrasto: false, leggibile: false };
+  try { var salvate = JSON.parse(localStorage.getItem("verimed-a11y") || "{}"); for (var k in salvate) pref[k] = salvate[k]; } catch (e) {}
+  function applica() {
+    var h = document.documentElement;
+    h.style.fontSize = (112.5 * pref.scala) + "%";
+    h.classList.toggle("contrasto", !!pref.contrasto); h.classList.toggle("leggibile", !!pref.leggibile);
+    $("contrasto").setAttribute("aria-pressed", String(!!pref.contrasto));
+    $("leggibile").setAttribute("aria-pressed", String(!!pref.leggibile));
+    var i = SCALE.indexOf(pref.scala);
+    $("testo-meno").disabled = i <= 0; $("testo-piu").disabled = i >= SCALE.length - 1;
+    $("testo-normale").setAttribute("aria-pressed", String(i === 0));
+    try { localStorage.setItem("verimed-a11y", JSON.stringify(pref)); } catch (e) {}
+  }
+  function scala(passo) {
+    var i = Math.max(0, SCALE.indexOf(pref.scala)); pref.scala = SCALE[Math.min(SCALE.length - 1, Math.max(0, i + passo))]; applica();
+  }
+  if (SCALE.indexOf(pref.scala) < 0) pref.scala = 1;
+  $("testo-meno").addEventListener("click", function () { scala(-1); });
+  $("testo-piu").addEventListener("click", function () { scala(1); });
+  $("testo-normale").addEventListener("click", function () { pref.scala = 1; applica(); });
+  $("contrasto").addEventListener("click", function () { pref.contrasto = !pref.contrasto; applica(); });
+  $("leggibile").addEventListener("click", function () { pref.leggibile = !pref.leggibile; applica(); });
+  applica();
+
+  // Lettura ad alta voce con la voce del telefono. Legge solo i testi dell'app: i campi in cui l'utente
+  // scrive o incolla (annuncio, sito) non vengono mai letti. Preferisce le voci che funzionano sul dispositivo.
+  var voce = window.speechSynthesis, parla = false;
+  function voceItaliana() {
+    var tutte = voce.getVoices().filter(function (v) { return /^it/i.test(v.lang); });
+    return tutte.filter(function (v) { return v.localService; })[0] || tutte[0] || null;
+  }
+  function fermaLettura() { if (voce) voce.cancel(); parla = false; $("leggi-testo").textContent = "Leggi ad alta voce"; }
+  function leggiTesto(testo, quando) {
+    voce.cancel();
+    var pezzi = testo.replace(/([.!?:])\s+/g, "$1\n").split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
+    var v = voceItaliana(); parla = true; $("leggi-testo").textContent = "Ferma la lettura";
+    pezzi.forEach(function (s, n) {
+      var u = new SpeechSynthesisUtterance(s); u.lang = "it-IT"; u.rate = 0.95; if (v) u.voice = v;
+      if (n === pezzi.length - 1) u.onend = function () { fermaLettura(); if (quando) quando(); };
+      voce.speak(u);
+    });
+  }
+  function testoVisibile(radice) {
+    var copia = radice.cloneNode(true);
+    copia.querySelectorAll("textarea, input, button, svg, .sr, [hidden], [data-non-leggere]").forEach(function (n) { n.remove(); });
+    // innerText ignora il CSS sulle copie fuori pagina: usiamo il testo e togliamo gli spazi in eccesso
+    return copia.textContent.replace(/[ \t]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+  }
+  window.leggiAdAltaVoce = leggiTesto;   // usato anche dalla scheda del farmaco
+  if (voce && window.SpeechSynthesisUtterance) {
+    $("leggi").hidden = false;
+    $("leggi").addEventListener("click", function () {
+      if (parla) { fermaLettura(); return; }
+      var vista = document.querySelector(".vista:not([hidden])");
+      if (vista) leggiTesto(testoVisibile(vista));
+    });
+    window.addEventListener("hashchange", fermaLettura);
+  }
+
   // ---------- installazione sul telefono: nota in basso, non modale ----------
   // Chrome e Android: il nostro pulsante al posto del suggerimento automatico, che spesso non compare.
   // iPhone: non esiste un pulsante, spieghiamo il passaggio da Condividi.

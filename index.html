@@ -11,6 +11,12 @@
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
+<script>
+  // Preferenze di accessibilità salvate sul telefono: si applicano prima di disegnare la pagina.
+  try { var a11y = JSON.parse(localStorage.getItem("verimed-a11y") || "{}"), h = document.documentElement;
+    if (a11y.scala) h.style.fontSize = (112.5 * a11y.scala) + "%";
+    if (a11y.contrasto) h.classList.add("contrasto"); if (a11y.leggibile) h.classList.add("leggibile"); } catch (e) {}
+</script>
 </head>
 <body>
 <!-- Icone disegnate qui, nessun file esterno -->
@@ -66,6 +72,18 @@
       <a href="#integratori">Integratori</a>
       <a href="#aiuto">Non lo trovi?</a>
     </nav>
+  </div>
+  <div class="contenitore">
+    <div class="a11y" role="group" aria-label="Accessibilità: dimensione del testo, contrasto, lettura">
+      <div class="a11y-gruppo" role="group" aria-label="Dimensione del testo">
+        <button type="button" id="testo-meno" aria-label="Testo più piccolo">A<span aria-hidden="true">−</span></button>
+        <button type="button" id="testo-normale" aria-label="Testo normale">A</button>
+        <button type="button" id="testo-piu" aria-label="Testo più grande">A<span aria-hidden="true">+</span></button>
+      </div>
+      <button type="button" id="contrasto" aria-pressed="false"><span aria-hidden="true" class="a11y-segno">◐</span> Contrasto</button>
+      <button type="button" id="leggibile" aria-pressed="false"><span aria-hidden="true" class="a11y-segno">Aa</span> Più leggibile</button>
+      <button type="button" id="leggi" hidden><span aria-hidden="true" class="a11y-segno">🔊</span> <span id="leggi-testo">Leggi ad alta voce</span></button>
+    </div>
   </div>
 </header>
 
