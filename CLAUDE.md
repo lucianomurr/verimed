@@ -165,6 +165,7 @@ Descrizione inviata al programma dell'hackathon: verifica dell'attendibilità di
 - Il risultato è in una regione `aria-live`.
 - Dimensione minima del testo: quella attuale. Non ridurla.
 - Una cosa per schermata. Niente menu nascosti, niente finestre modali.
+- Gli avvisi (nuova versione, invito a installare l'app) sono note in basso non modali: non bloccano la pagina e si chiudono. L'invito a installare compare solo se l'app non è installata e, se chiuso, torna dopo 7 giorni.
 
 ## 10. Cosa non fare
 

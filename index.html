@@ -30,6 +30,19 @@
 
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 
+<!-- Nota in basso, non modale: suggerisce di installare l'app se non è già installata -->
+<aside id="installa" class="installa" aria-label="Installa VeriMed" hidden>
+  <button type="button" id="installa-chiudi" class="installa-x" aria-label="Chiudi il suggerimento">✕</button>
+  <div class="installa-testa">
+    <svg class="installa-icona" aria-hidden="true"><use href="#i-croce"/></svg>
+    <p><strong>Tieni VeriMed sul telefono</strong><br>La trovi tra le tue app e funziona anche senza internet.</p>
+  </div>
+  <button type="button" id="installa-btn" class="primario" hidden>Installa l'app</button>
+  <p id="installa-android" hidden>Apri il menu del browser (i tre puntini in alto a destra) e scegli "Installa app" o "Aggiungi a schermata Home".</p>
+  <p id="installa-ios" hidden>Tocca il pulsante Condividi (il quadrato con la freccia in su), poi "Aggiungi alla schermata Home".</p>
+  <button type="button" id="installa-dopo" class="secondario">Non ora</button>
+</aside>
+
 <div id="nuova-versione" class="nuova-versione" role="status" hidden>
   <p><strong>È disponibile una nuova versione di VeriMed.</strong></p>
   <button type="button" id="aggiorna" class="primario">Aggiorna ora</button>
@@ -64,12 +77,6 @@
       <div class="eroe">
         <h1 id="t-home" tabindex="-1">Medicinali online: <span class="accento">controlla prima</span> di comprare</h1>
         <p class="sottotitolo">Scopri se un farmaco si può vendere online, trova una farmacia vicina e leggi informazioni chiare sui medicinali.</p>
-        <div id="installa" class="installa" hidden>
-          <p><strong>Tieni VeriMed sul telefono.</strong> La trovi tra le tue app e funziona anche senza internet.</p>
-          <button type="button" id="installa-btn" class="primario" hidden>Installa l'app</button>
-          <p id="installa-android" class="nota" hidden>Apri il menu del browser (i tre puntini in alto a destra) e scegli "Installa app" o "Aggiungi a schermata Home".</p>
-          <p id="installa-ios" class="nota" hidden>Su iPhone: tocca il pulsante Condividi (il quadrato con la freccia in su), poi "Aggiungi alla schermata Home".</p>
-        </div>
       </div>
       <a class="fonti" href="https://www.aifa.gov.it/" target="_blank" rel="noopener">
         <span class="fonti-icona"><svg aria-hidden="true"><use href="#i-scudo"/></svg></span>

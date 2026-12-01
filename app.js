@@ -208,28 +208,33 @@
   window.addEventListener("hashchange", mostra); mostra();
 
   // ---------- installazione e uso senza rete ----------
-  // ---------- installazione sul telefono ----------
-  // Chrome e i browser Android: pulsante nostro al posto del suggerimento automatico, che spesso non compare.
+  // ---------- installazione sul telefono: nota in basso, non modale ----------
+  // Chrome e Android: il nostro pulsante al posto del suggerimento automatico, che spesso non compare.
   // iPhone: non esiste un pulsante, spieghiamo il passaggio da Condividi.
-  var richiesta = null;
+  // Chi la chiude non la rivede per 7 giorni (salvato sul telefono, con try/catch).
+  var richiesta = null, SETTE_GIORNI = 7 * 24 * 3600 * 1000;
   var installata = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); richiesta = e;
-    $("installa").hidden = false; $("installa-btn").hidden = false; $("installa-android").hidden = true;
-  });
+  function rimandata() { try { return Date.now() - Number(localStorage.getItem("verimed-installa-no") || 0) < SETTE_GIORNI; } catch (e) { return false; } }
+  function mostraNota(cosa) {
+    if (installata || rimandata() || !$("nuova-versione").hidden) return;
+    ["installa-btn", "installa-android", "installa-ios"].forEach(function (id) { $(id).hidden = id !== cosa; });
+    setTimeout(function () { if ($("nuova-versione").hidden) $("installa").hidden = false; }, 2500);  // dopo un attimo, non subito
+  }
+  function chiudiNota(ricorda) {
+    $("installa").hidden = true;
+    if (ricorda) { try { localStorage.setItem("verimed-installa-no", String(Date.now())); } catch (e) { /* senza memoria: si ripresenterà */ } }
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); richiesta = e; mostraNota("installa-btn"); });
   $("installa-btn").addEventListener("click", function () {
     if (!richiesta) return;
     richiesta.prompt();
-    richiesta.userChoice.then(function () { richiesta = null; $("installa-btn").hidden = true; });
+    richiesta.userChoice.then(function (scelta) { richiesta = null; chiudiNota(scelta.outcome !== "accepted"); });
   });
-  window.addEventListener("appinstalled", function () { $("installa").hidden = true; });
-  if (!installata) {
-    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { $("installa").hidden = false; $("installa-ios").hidden = false; }
-    else if (/android/i.test(navigator.userAgent)) {
-      // se il browser non offre il pulsante, diamo le istruzioni dal menu
-      setTimeout(function () { if (!richiesta) { $("installa").hidden = false; $("installa-android").hidden = false; } }, 3000);
-    }
-  }
+  $("installa-chiudi").addEventListener("click", function () { chiudiNota(true); });
+  $("installa-dopo").addEventListener("click", function () { chiudiNota(true); });
+  window.addEventListener("appinstalled", function () { installata = true; chiudiNota(false); });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) mostraNota("installa-ios");
+  else if (/android/i.test(navigator.userAgent)) setTimeout(function () { if (!richiesta) mostraNota("installa-android"); }, 3000);
 
   // Quando pubblichiamo una versione nuova (VERSIONE in sw.js), chi ha l'app aperta vede un avviso, non una finestra.
   $("aggiorna").addEventListener("click", function () { location.reload(); });
@@ -237,7 +242,7 @@
     window.addEventListener("load", function () {
       var avevaVersione = !!navigator.serviceWorker.controller; // al primo avvio non c'è niente da aggiornare
       navigator.serviceWorker.addEventListener("controllerchange", function () {
-        if (avevaVersione) $("nuova-versione").hidden = false;
+        if (avevaVersione) { $("nuova-versione").hidden = false; $("installa").hidden = true; }
         avevaVersione = true;
       });
       navigator.serviceWorker.register("sw.js").then(function (reg) {

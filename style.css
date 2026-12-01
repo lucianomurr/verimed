@@ -236,7 +236,13 @@ a.bottone.primario{background:var(--blu);color:#fff}
 .nuova-versione button{background:#fff;color:var(--blu-scuro);border-color:#fff;margin-top:10px}
 @media (min-width:720px){ .nuova-versione{display:flex;align-items:center;gap:16px} .nuova-versione button{width:auto;margin:0;padding:0 22px;flex:none} }
 .nuova-versione[hidden]{display:none!important}
-.installa{margin:0 0 22px;padding:14px 16px;border:1px solid var(--blu-medio);border-radius:var(--raggio);background:var(--blu-chiaro)}
+.installa{position:fixed;left:12px;right:12px;bottom:12px;z-index:19;max-width:420px;margin:0 auto;padding:16px 16px 14px;
+  background:#fffbe8;border:1px solid #f1d98a;border-radius:16px;box-shadow:0 10px 32px rgba(13,42,74,.22);transform:rotate(-.6deg)}
 .installa p{margin:0}
-.installa .nota{margin-top:8px}
-@media (min-width:1024px){ .installa{margin:20px 0 0;max-width:40rem} }
+.installa-testa{display:flex;gap:12px;align-items:flex-start;padding-right:34px}
+.installa-icona{flex:none;width:40px;height:40px;color:var(--blu)}
+#installa-android,#installa-ios{margin-top:10px;font-size:.95rem}
+.installa button.secondario{background:transparent}
+.installa-x{position:absolute;top:6px;right:6px;width:44px;min-height:44px;margin:0;border:0;background:transparent;color:var(--tenue);font-size:1.1rem}
+@media (min-width:1024px){ .installa{left:auto;right:28px;bottom:28px;margin:0} }
+@media (prefers-reduced-motion: reduce){ .installa{transform:none} }
