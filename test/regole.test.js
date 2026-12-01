@@ -38,4 +38,11 @@ r = valuta("Integratore di magnesio e potassio, 30 bustine", "");
 assert.strictEqual(r.colore, "neutro"); assert.strictEqual(r.motivo, "integratore");
 // 10. Un "integratore" che dichiara un principio attivo con ricetta è rosso.
 assert.strictEqual(valuta("integratore naturale con sildenafil", "").motivo, "ricetta");
+// 11. Farmacie autorizzate: coordinate valide in Italia, nessuna partita IVA o dato di persona.
+const FARMACIE = require("../farmacie.js");
+assert.ok(FARMACIE.length > 0);
+for (const f of FARMACIE) {
+  assert.deepStrictEqual(Object.keys(f).sort(), ["comune", "farmacia", "indirizzo", "lat", "lon", "nome", "provincia", "sito"], "Campi inattesi: " + f.nome);
+  assert.ok(f.lat > 35 && f.lat < 48 && f.lon > 6 && f.lon < 19, "Coordinate fuori dall'Italia: " + f.nome);
+}
 console.log("Tutte le regole passano.");

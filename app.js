@@ -89,14 +89,47 @@
   function mappa(lat, lon) {
     var l = $("farmacia-link");
     l.href = "https://www.openstreetmap.org/search?query=farmacia" + (lat ? "#map=16/" + lat.toFixed(4) + "/" + lon.toFixed(4) : "");
-    l.hidden = false; l.focus();
+    l.hidden = false;
+  }
+  // distanza in linea d'aria, in km (formula dell'emisenoverso)
+  function distanza(lat1, lon1, lat2, lon2) {
+    var r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2), b = Math.sin((lon2 - lon1) * r / 2);
+    return 12742 * Math.asin(Math.sqrt(a * a + Math.cos(lat1 * r) * Math.cos(lat2 * r) * b * b));
+  }
+  function km(d) { return d < 1 ? Math.round(d * 1000) + " m" : (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km"; }
+  // le 3 farmacie autorizzate più vicine, calcolate sul telefono
+  function vicine(lat, lon) {
+    var elenco = (window.FARMACIE || []).filter(function (f) { return typeof f.lat === "number"; }).map(function (f) {
+      return { f: f, d: distanza(lat, lon, f.lat, f.lon) };
+    }).sort(function (a, b) { return a.d - b.d; }).slice(0, 3);
+    var ol = $("vicine"); ol.textContent = "";
+    elenco.forEach(function (x) {
+      var li = document.createElement("li"), f = x.f;
+      var testa = document.createElement("div"); testa.className = "vicina-testa";
+      var nome = document.createElement("strong"); nome.textContent = f.nome;
+      var dist = document.createElement("span"); dist.className = "vicina-km"; dist.textContent = km(x.d);
+      testa.appendChild(nome); testa.appendChild(dist);
+      var dove = document.createElement("p"); dove.textContent = f.indirizzo + ", " + f.comune;
+      var tipo = document.createElement("p"); tipo.className = "nota";
+      tipo.textContent = (f.farmacia ? "Farmacia" : "Parafarmacia: solo farmaci senza ricetta") + ". Sito autorizzato: " + f.sito;
+      var vai = document.createElement("a"); vai.className = "bottone primario"; vai.target = "_blank"; vai.rel = "noopener";
+      vai.href = "https://www.google.com/maps/dir/?api=1&destination=" + f.lat + "," + f.lon;
+      vai.textContent = "Portami qui"; vai.setAttribute("aria-label", "Portami qui: " + f.nome + ", apre Google Maps");
+      li.appendChild(testa); li.appendChild(dove); li.appendChild(tipo); li.appendChild(vai); ol.appendChild(li);
+    });
+    ol.hidden = !elenco.length;
+    var lontana = elenco.length && elenco[0].d > 30;
+    $("vicine-nota").hidden = !lontana;
+    $("vicine-nota").textContent = lontana ? "Nel nostro elenco di prova non ci sono venditori vicino a te. Per le altre farmacie usa la mappa qui sotto." : "";
   }
   $("farmacia-cerca").addEventListener("click", function () {
     if (!navigator.geolocation) { $("farmacia-esito").textContent = "Non riesco a leggere la posizione. Apri la mappa e cerca la tua zona."; mappa(); return; }
     $("farmacia-esito").textContent = "Cerco la tua posizione...";
     navigator.geolocation.getCurrentPosition(function (pos) {
-      $("farmacia-esito").textContent = "Posizione trovata.";
+      $("farmacia-esito").textContent = "Ecco le farmacie autorizzate più vicine a te.";
+      vicine(pos.coords.latitude, pos.coords.longitude);
       mappa(pos.coords.latitude, pos.coords.longitude);
+      $("vicine").scrollIntoView({ behavior: "smooth", block: "start" });
     }, function () {
       $("farmacia-esito").textContent = "Posizione non disponibile. Apri la mappa e cerca la tua zona.";
       mappa();

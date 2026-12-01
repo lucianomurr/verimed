@@ -182,11 +182,14 @@
     <div class="griglia">
       <div class="pannello">
         <h2 id="t-farmacia" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-farmacia"/></svg></span>Trova una farmacia</h2>
-        <p>Apriamo una mappa con le farmacie vicino a te.</p>
+        <p>Ti mostriamo le farmacie e parafarmacie autorizzate dal Ministero della Salute più vicine a te. Hanno anche un negozio: puoi andarci di persona.</p>
         <button type="button" id="farmacia-cerca" class="primario">Trova una farmacia vicino a te</button>
         <p id="farmacia-esito" class="nota" role="status"></p>
-        <a id="farmacia-link" class="bottone secondario" target="_blank" rel="noopener" hidden>Apri la mappa delle farmacie</a>
-        <p class="nota">La posizione la legge il tuo telefono e la usa solo per aprire la mappa (OpenStreetMap). VeriMed non la riceve e non la salva.</p>
+        <ol id="vicine" class="vicine" hidden></ol>
+        <p id="vicine-nota" class="nota" hidden></p>
+        <a id="farmacia-link" class="bottone secondario" target="_blank" rel="noopener" hidden>Vedi tutte le farmacie sulla mappa</a>
+        <p class="nota">La posizione resta sul telefono: VeriMed calcola qui le distanze e non la riceve né la salva. Se tocchi "Portami qui", Google Maps riceve la destinazione.</p>
+        <p class="nota">Elenco della demo: 20 venditori autorizzati del Lazio e del Piemonte, presi dall'elenco ufficiale del Ministero della Salute.</p>
       </div>
       <div class="pannello pannello-tenue">
         <h3>Perché in farmacia</h3>
@@ -329,6 +332,7 @@
 </footer>
 
 <script src="dati.js"></script>
+<script src="farmacie.js"></script>
 <script src="regole.js"></script>
 <script src="app.js"></script>
 </body>

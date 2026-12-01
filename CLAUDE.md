@@ -16,7 +16,7 @@ Una progressive web app statica. Chi sta per comprare un farmaco online incolla 
 ## 2. Vincoli del regolamento (violarli significa squalifica)
 
 1. **Non commerciale e open source.** Nessun modello di business, nessuna vendita, nessun link di affiliazione, nessuna pubblicità. Licenza CC BY-NC 4.0.
-2. **Nessun marchio.** Solo nomi dei principi attivi (INN). Mai nomi commerciali di farmaci, mai nomi di aziende farmaceutiche, farmacie o siti reali.
+2. **Nessun marchio.** Solo nomi dei principi attivi (INN). Mai nomi commerciali di farmaci, mai nomi di aziende farmaceutiche, farmacie o siti reali. Unica eccezione, decisa dal team il 1 dicembre: l'elenco ufficiale dei venditori online autorizzati del Ministero della Salute in `farmacie.js` (vedi 5 ter), mostrato in modo neutro, in ordine di distanza, senza promozione.
 3. **Non diagnostica.** L'app non interpreta sintomi, non consiglia farmaci, non dice se un farmaco è adatto a qualcuno.
 4. **Accanto a medico e farmacista.** Ogni schermata rimanda a medico, farmacista del SSN e, per le emergenze, al 112. Il piè di pagina con questi contatti non si toglie.
 5. **Nessun dato reale.** Nessun dato sanitario. Annunci e siti di esempio sono inventati e usano solo domini `*-esempio.it`. Non accusare mai siti reali.
@@ -39,6 +39,7 @@ Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dill
 | `index.html` | Pagina unica con quattro sezioni: `#controlla`, `#palestra`, `#integratori`, `#aiuto` |
 | `style.css` | Stile. Testo grande, pulsanti alti almeno 54px, contrasto alto |
 | `dati.js` | Database locale: principi attivi, whitelist simulata, annunci della palestra |
+| `farmacie.js` | Venditori online autorizzati (estratto dall'elenco del Ministero), con coordinate, per "Trova farmacia" |
 | `regole.js` | Regole del semaforo, senza interfaccia. Usato dal browser e dai test |
 | `app.js` | Interfaccia: navigazione, semaforo, segnalazione, palestra, registrazione del service worker |
 | `sw.js` | Service worker, prima la rete poi la copia salvata |
@@ -101,6 +102,13 @@ Regole per i dati:
 - Se il team fornisce un file JSON esportato da un'altra fonte, convertilo in questo schema invece di cambiare le regole.
 - Niente dati su persone, nessun dato sanitario individuale.
 
+## 5 ter. Farmacie autorizzate (deciso dal team il 1 dicembre)
+
+- Fonte: elenco ufficiale dei venditori online autorizzati del Ministero della Salute, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm. Il team ha fornito `farmacie_database.json` (20 venditori del Lazio e del Piemonte).
+- Il file originale contiene partita IVA e nomi di persone: resta in locale, escluso da git. In `farmacie.js` vanno solo nome dell'esercizio, tipo (farmacia o parafarmacia), indirizzo, comune, provincia, sito, coordinate. Il test 11 lo controlla.
+- Coordinate ricavate una volta sola dagli indirizzi con Nominatim (OpenStreetMap). Nel file del team "via di Torrevicchia" è un refuso per via di Torrevecchia. Da controllare a campione.
+- I siti di questo elenco NON sono nella whitelist della verifica: la whitelist resta simulata (`*-esempio.it`) finché il team non decide diversamente.
+
 ## 6. Comandi
 
 ```bash
@@ -138,7 +146,7 @@ Fai un punto alla volta. Dopo ognuno, verifica e fermati a riferire.
 | Funzione | Stato |
 |---|---|
 | Verifica di un annuncio o sito, rosso o verde | Scritta, test superati |
-| Farmacia vicina | Scritta: chiede la posizione al telefono e apre una ricerca su OpenStreetMap. VeriMed non riceve né salva la posizione |
+| Farmacia vicina | Scritta: chiede la posizione al telefono, calcola sul telefono le 3 farmacie autorizzate più vicine da `farmacie.js` e per ognuna offre "Portami qui" (link a Google Maps, solo la destinazione). Resta il link a OpenStreetMap per tutte le farmacie. VeriMed non riceve né salva la posizione. Niente mappa incorporata: servirebbero chiave API e script esterni |
 | Scheda del farmaco | Scritta: principio attivo, a cosa serve, serve la ricetta, link al foglio illustrativo ufficiale AIFA con la fonte ben visibile |
 | Farmaco o integratore | Scritta: sezione fissa, esito neutro nella verifica, un annuncio in palestra. Le definizioni vanno rilette sulle pagine del Ministero della Salute |
 | Scheda leggibile del foglietto illustrativo | Solo per i 2 o 3 principi attivi della demo (oggi paracetamolo e atorvastatina). Bozza preparata da Claude dal foglio illustrativo ufficiale AIFA, punto per punto con il paragrafo di origine (`foglietti/sintesi_bozza.md`). Deciso dal team il 1 dicembre: per la demo va in app senza il controllo di un farmacista, con la dicitura "Sintesi non ufficiale"; prima di un uso reale serve il controllo di un farmacista. Mai dosi in numeri: rimando al foglietto della propria confezione. Mai nomi commerciali o aziende |

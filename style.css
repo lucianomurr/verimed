@@ -214,3 +214,14 @@ blockquote{margin:0 0 6px;padding:14px;background:var(--bg);border-left:5px soli
   .scheda-dati{grid-template-columns:repeat(3,1fr)}
   .sintesi-griglia{grid-template-columns:1fr 1fr}
 }
+
+/* ---------- farmacie vicine ---------- */
+.vicine{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.vicine li{border:1px solid var(--linea);border-radius:14px;padding:14px;background:var(--bg);margin:0}
+.vicine p{margin:4px 0 0}
+.vicina-testa{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.vicina-testa strong{font-size:1.08rem;color:var(--blu-scuro)}
+.vicina-km{flex:none;font-weight:800;color:var(--blu);background:var(--blu-chiaro);border-radius:999px;padding:2px 10px;font-size:.92rem}
+.vicine a.bottone{margin-top:10px}
+a.bottone.primario{background:var(--blu);color:#fff}
+@media (min-width:1400px){ .vicine{grid-template-columns:repeat(3,1fr)} }
