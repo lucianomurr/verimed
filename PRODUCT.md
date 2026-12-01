@@ -39,7 +39,7 @@ Nato per l'hackathon Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "C
 - Regolamento: non commerciale (codice PolyForm Noncommercial 1.0.0, materiali CC BY-NC 4.0, vedi `LICENSE.md`), non diagnostica, nessun dato sanitario. Nomi commerciali solo per riconoscere ciò che scrive l'utente, mai mostrati o suggeriti.
 - Tecnica: HTML, CSS e JavaScript semplici, nessun framework, nessun build, nessuna dipendenza o font remoto, nessuna chiamata di rete con il testo dell'utente.
 - Mai testi che promettono sicurezza ("sito sicuro"): il verde significa solo "vendita consentita secondo le nostre regole".
-- **Solo demo:** VeriMed è un prototipo per la giuria, non un progetto da continuare. Le scorciatoie della demo sono accettate e dichiarate: 20 venditori autorizzati su tutto l'elenco, 19 principi attivi, sintesi dei foglietti non controllata da un farmacista.
+- **Solo demo:** VeriMed è un prototipo per la giuria, non un progetto da continuare. Le scorciatoie della demo sono accettate e dichiarate: 20 venditori autorizzati su tutto l'elenco, 20 principi attivi, sintesi dei foglietti non controllata da un farmacista.
 
 ## Brand Commitments
 
@@ -48,7 +48,7 @@ Nato per l'hackathon Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "C
 
 ## Evidence on Hand
 
-- Dati: `dati.js` (19 principi attivi da Open Data AIFA), `farmacie.js` (20 venditori dall'elenco del Ministero), `nomi.js` (nomi commerciali, solo per il riconoscimento), foglietti AIFA di paracetamolo e atorvastatina con sintesi in `foglietti/sintesi_bozza.md`.
+- Dati: `dati.js` (20 principi attivi da Open Data AIFA), `farmacie.js` (20 venditori dall'elenco del Ministero), `nomi.js` (nomi commerciali, solo per il riconoscimento), foglietti AIFA di paracetamolo e atorvastatina con sintesi in `foglietti/sintesi_bozza.md`.
 - Numeri per testi e pitch: solo quelli in `CLAUDE.md` sezione 12 (AIFA, progetto CAPSULE, 2024), con la fonte.
 - Assenti, da non inventare: testimonianze, utenti reali, statistiche d'uso, partner, regimi di fornitura senza fonte AIFA.
 

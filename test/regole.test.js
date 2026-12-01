@@ -79,6 +79,7 @@ assert.strictEqual(R4.valutaFarmaco("atorvastatina").motivo, "ricetta");
 assert.strictEqual(R4.valutaFarmaco("paracetamolo").colore, "verde");
 assert.ok(/Trova una farmacia/.test(R4.valutaFarmaco("paracetamolo").fare));
 assert.strictEqual(R4.valutaFarmaco("pillola magica").motivo, "sconosciuto");
+assert.strictEqual(R4.valutaFarmaco("tirzepatide").motivo, "ricetta"); // aggiunto il 1 dicembre, tutte le confezioni con ricetta
 assert.strictEqual(R4.valutaFarmaco("integratore di magnesio").colore, "neutro");
 // 17. Solo il sito: in elenco verde, fuori elenco rosso senza dire "non autorizzato", vuoto rosso.
 assert.strictEqual(R4.valutaSito("https://www." + FARMACIE[0].sito + "/carrello").colore, "verde");

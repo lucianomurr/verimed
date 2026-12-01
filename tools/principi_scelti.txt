@@ -19,3 +19,4 @@ cetirizina
 loratadina
 acido acetilsalicilico
 plozasiran
+tirzepatide

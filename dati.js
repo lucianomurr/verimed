@@ -23,6 +23,7 @@ var DATI = {
     { nome: "rosuvastatina", ricetta: true, uso: "colesterolo" },
     { nome: "simvastatina", ricetta: true, uso: "colesterolo" },
     { nome: "semaglutide", ricetta: true, uso: "diabete e peso" },
+    { nome: "tirzepatide", ricetta: true, uso: "diabete e peso", scheda: "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1230/farmaci/50357/stampati?ts=FI" },
     { nome: "sildenafil", ricetta: true, uso: "disfunzione erettile" },
     { nome: "tadalafil", ricetta: true, uso: "disfunzione erettile e prostata" },
     { nome: "amoxicillina", ricetta: true, uso: "infezioni (antibiotico)" },

@@ -135,7 +135,7 @@ Esegui i test dopo ogni modifica a `dati.js` o `regole.js`. Se aggiungi una rego
 
 **Scritto ma mai provato in un browser:** tutta l'interfaccia, compresi la scheda del farmaco, il pulsante "Trova una farmacia vicino a te" (geolocalizzazione e link a una mappa aperta), la sezione sugli integratori, l'installazione come app, l'uso senza rete. La prima cosa da fare è aprirla e correggere quello che non funziona.
 
-**Dati:** i 19 principi attivi in `dati.js` vengono dagli Open Data AIFA con `tools/converti_aifa.py`, riepilogo confermato dal team il 1 dicembre. Il campo `uso` è scritto a mano. Plozasiran è stato tolto: non è nell'anagrafica AIFA e la lista Cnn non riporta il regime di fornitura.
+**Dati:** i 20 principi attivi in `dati.js` vengono dagli Open Data AIFA con `tools/converti_aifa.py`, riepilogo confermato dal team il 1 dicembre. Il campo `uso` è scritto a mano. Tirzepatide aggiunto il 1 dicembre su richiesta del team: 60 confezioni nell'anagrafica AIFA, tutte con ricetta (in parte limitativa, da centri ospedalieri o specialisti), quindi `ricetta: true`; nome commerciale in `nomi.js`. Plozasiran è stato tolto: non è nell'anagrafica AIFA e la lista Cnn non riporta il regime di fornitura.
 
 ## 8. Lavoro da fare, in ordine
 
@@ -187,7 +187,7 @@ Descrizione inviata al programma dell'hackathon: verifica dell'attendibilità di
 ## 11. Limiti da dichiarare, anche nel README e nel pitch
 
 - L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco ufficiale del Ministero della Salute. In produzione si userebbe l'elenco completo.
-- L'elenco dei principi attivi è piccolo (19), estratto dagli Open Data AIFA. In produzione si userebbe l'anagrafica completa.
+- L'elenco dei principi attivi è piccolo (20), estratto dagli Open Data AIFA. In produzione si userebbe l'anagrafica completa.
 - Le regole sulla vendita online vanno rilette sulla pagina del Ministero della Salute e sul D.Lgs. 17/2014: durante la preparazione non è stato possibile leggerle direttamente.
 
 ## 12. Numeri per i testi e il pitch

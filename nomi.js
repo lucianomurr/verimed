@@ -313,6 +313,7 @@ var NOMI = {
 "momentfene": "ibuprofene",
 "momentkid": "ibuprofene",
 "mondex": "amoxicillina",
+"mounjaro": "tirzepatide",
 "mullusiem": "atorvastatina",
 "muscadvance": "diclofenac",
 "muscopocket": "ibuprofene",

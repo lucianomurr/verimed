@@ -82,7 +82,7 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 ## File
 - `index.html`, `style.css`, `app.js`: interfaccia, una pagina con più schermate.
 - `regole.js`: regole del semaforo, senza interfaccia (browser e test).
-- `dati.js`: 19 principi attivi dagli Open Data AIFA, whitelist simulata per la palestra, annunci inventati.
+- `dati.js`: 20 principi attivi dagli Open Data AIFA, whitelist simulata per la palestra, annunci inventati.
 - `farmacie.js`: 20 venditori online autorizzati dall'elenco del Ministero della Salute, con coordinate. Niente partita IVA, niente nomi di persone.
 - `nomi.js`: nomi commerciali -> principio attivo. Solo per riconoscere quello che scrive l'utente: l'app risponde sempre con il principio attivo e non suggerisce mai farmaci o marchi.
 - `sw.js`, `manifest.webmanifest`, icone: installazione e uso senza rete. Cambia `VERSIONE` in `sw.js` a ogni pubblicazione.
@@ -92,7 +92,7 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 
 ## Limiti dichiarati
 - L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco del Ministero della Salute: un sito che non c'è risulta "non nel mio elenco", non "non autorizzato". In produzione va usato l'elenco completo.
-- L'elenco dei principi attivi è ridotto (19), estratto dagli Open Data AIFA. L'app non distingue i dosaggi: per i principi "misti" rimanda al farmacista.
+- L'elenco dei principi attivi è ridotto (20), estratto dagli Open Data AIFA. L'app non distingue i dosaggi: per i principi "misti" rimanda al farmacista.
 - La sintesi dei foglietti (paracetamolo, atorvastatina) non è stata controllata da un farmacista.
 - Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.
 - Solo nomi di principi attivi, nessun marchio.
