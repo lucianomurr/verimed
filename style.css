@@ -307,3 +307,20 @@ select:focus{border-color:var(--blu)}
 @media (min-width:1024px){ #farmacia .griglia{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} #f-risultati{max-height:none} }
 @media (min-width:1400px){ #f-risultati{grid-template-columns:1fr 1fr} }
 @media (min-width:1400px){ #vicine{grid-template-columns:1fr} }
+
+/* ---------- fisarmonica della scheda ---------- */
+.fisarmonica{align-items:start}
+.fisa{padding:0}
+.fisa h4{margin:0}
+.fisa-titolo{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;margin:0;padding:10px 14px;
+  border:0;border-radius:12px;background:transparent;color:var(--blu-scuro);font-size:1.02rem;text-align:left}
+.blocco-medico .fisa-titolo{color:var(--rosso)}
+.fisa-segno{flex:none;width:28px;height:28px;border-radius:50%;background:#fff;position:relative}
+.fisa-segno::before,.fisa-segno::after{content:"";position:absolute;left:8px;right:8px;top:13px;height:2.5px;background:currentColor;border-radius:2px}
+.fisa-segno::after{transform:rotate(90deg);transition:transform .2s}
+.fisa-titolo[aria-expanded="true"] .fisa-segno::after{transform:rotate(0)}
+.fisa-corpo{padding:0 14px 12px}
+.ascolta{width:auto;min-height:44px;margin:10px 0 0;padding:0 14px;font-size:.9rem;background:#fff;color:var(--blu);border:2px solid var(--blu)}
+.apri-tutto{grid-column:1 / -1;margin-top:0}
+@media (prefers-reduced-motion: reduce){ .fisa-segno::after{transition:none} }
+html.contrasto .fisa-segno{border:2px solid #000}

@@ -280,11 +280,36 @@
     </dl>
     <div id="sintesi" hidden>
       <p class="etichetta">Il foglietto in parole semplici. Sintesi non ufficiale.</p>
-      <div class="sintesi-griglia">
-        <div class="blocco"><h4>A cosa serve</h4><ul id="z-serve"></ul></div>
-        <div class="blocco blocco-attenzione"><h4>Attenzione</h4><ul id="z-attenzione"></ul></div>
-        <div class="blocco blocco-medico"><h4>Chiama subito il medico se</h4><ul id="z-medico"></ul></div>
-        <div class="blocco"><h4>Come conservarlo</h4><p id="z-conservare"></p></div>
+      <div class="sintesi-griglia fisarmonica">
+        <div class="blocco fisa ">
+          <h4><button type="button" class="fisa-titolo" aria-expanded="true" aria-controls="p-serve" id="b-serve">A cosa serve<span class="fisa-segno" aria-hidden="true"></span></button></h4>
+          <div class="fisa-corpo" id="p-serve" role="region" aria-labelledby="b-serve">
+            <ul id="z-serve"></ul>
+            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+          </div>
+        </div>
+        <div class="blocco fisa blocco-attenzione">
+          <h4><button type="button" class="fisa-titolo" aria-expanded="false" aria-controls="p-attenzione" id="b-attenzione">Attenzione<span class="fisa-segno" aria-hidden="true"></span></button></h4>
+          <div class="fisa-corpo" id="p-attenzione" role="region" aria-labelledby="b-attenzione" hidden>
+            <ul id="z-attenzione"></ul>
+            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+          </div>
+        </div>
+        <div class="blocco fisa blocco-medico">
+          <h4><button type="button" class="fisa-titolo" aria-expanded="true" aria-controls="p-medico" id="b-medico">Chiama subito il medico se<span class="fisa-segno" aria-hidden="true"></span></button></h4>
+          <div class="fisa-corpo" id="p-medico" role="region" aria-labelledby="b-medico">
+            <ul id="z-medico"></ul>
+            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+          </div>
+        </div>
+        <div class="blocco fisa ">
+          <h4><button type="button" class="fisa-titolo" aria-expanded="false" aria-controls="p-conservare" id="b-conservare">Come conservarlo<span class="fisa-segno" aria-hidden="true"></span></button></h4>
+          <div class="fisa-corpo" id="p-conservare" role="region" aria-labelledby="b-conservare" hidden>
+            <p id="z-conservare"></p>
+            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+          </div>
+        </div>
+        <button type="button" id="apri-tutto" class="secondario apri-tutto">Apri tutte le sezioni</button>
       </div>
       <p class="nota">Le dosi cambiano da una confezione all'altra: segui il foglietto della tua confezione o chiedi al farmacista.</p>
     </div>

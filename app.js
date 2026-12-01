@@ -47,6 +47,30 @@
     }
   }
 
+  // ---------- scheda a fisarmonica: sezioni apribili, ognuna si può ascoltare ----------
+  function apriSezione(b, aperta) { b.setAttribute("aria-expanded", String(aperta)); $(b.getAttribute("aria-controls")).hidden = !aperta; }
+  function titoliSezioni() { return [].slice.call(document.querySelectorAll(".fisa-titolo")); }
+  function aggiornaApriTutto() {
+    var tutte = titoliSezioni().every(function (b) { return b.getAttribute("aria-expanded") === "true"; });
+    $("apri-tutto").textContent = tutte ? "Chiudi le sezioni" : "Apri tutte le sezioni";
+  }
+  titoliSezioni().forEach(function (b) {
+    b.addEventListener("click", function () { apriSezione(b, b.getAttribute("aria-expanded") !== "true"); aggiornaApriTutto(); });
+  });
+  $("apri-tutto").addEventListener("click", function () {
+    var apri = titoliSezioni().some(function (b) { return b.getAttribute("aria-expanded") !== "true"; });
+    titoliSezioni().forEach(function (b) { apriSezione(b, apri); }); aggiornaApriTutto();
+  });
+  [].slice.call(document.querySelectorAll(".ascolta")).forEach(function (b) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+    b.hidden = false;
+    b.addEventListener("click", function () {
+      var corpo = b.parentNode, titolo = $(corpo.getAttribute("aria-labelledby")).textContent;
+      var voci = [].slice.call(corpo.querySelectorAll("li, p")).map(function (n) { return n.textContent; });
+      window.leggiAdAltaVoce(titolo + ".\n" + voci.join("\n"));
+    });
+  });
+
   // ---------- semaforo ----------
   var ICONE = { rosso: "✕", verde: "✓", neutro: "i" };
   var ultimo = null, ultimoMed = null;
