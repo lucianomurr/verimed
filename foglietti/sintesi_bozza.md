@@ -3,7 +3,7 @@
 **Stato: da controllare da un farmacista prima di entrare nell'app.**
 Testo semplificato a partire dal foglietto ufficiale pubblicato da AIFA. Ogni punto indica il
 paragrafo del foglietto da cui viene. Niente nomi commerciali né aziende.
-Nell'app ogni scheda porterà la dicitura "Sintesi non ufficiale" e il link al foglietto originale.
+Nell'app ogni scheda porta la dicitura "Sintesi del foglietto in parole semplici" e il link al foglietto originale.
 
 Scelte fatte apposta:
 - **Nessuna dose in numeri.** Le dosi cambiano da confezione a confezione e l'app non distingue i
