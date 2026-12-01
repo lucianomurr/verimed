@@ -101,8 +101,15 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 - Solo nomi di principi attivi, nessun marchio.
 
 ## Fonti
-- Dati sui medicinali: Open Data AIFA, licenza CC BY 4.0.
-- Venditori autorizzati: elenco del Ministero della Salute, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm
+| Dato | Fonte | Uso nell'app |
+|---|---|---|
+| Principi attivi e regime di fornitura (ricetta sì/no) | AIFA, Open Data "Liste dei farmaci", https://www.aifa.gov.it/it/liste-dei-farmaci (licenza CC BY 4.0) | `dati.js`, `nomi.js` |
+| Foglietti illustrativi ufficiali (PDF) | AIFA, Banca dati farmaci, https://api.aifa.gov.it | Link nella scheda del farmaco, sintesi in `foglietti/sintesi_bozza.md` |
+| Farmacie e parafarmacie autorizzate alla vendita online | Ministero della Salute, ricerca ufficiale dei siti autorizzati, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm | `farmacie.js`, verifica del sito, "Trova farmacia" |
+| Coordinate degli indirizzi delle farmacie | Nominatim, © OpenStreetMap contributors (ODbL), https://nominatim.openstreetmap.org | `farmacie.js`, calcolate una sola volta |
+| Regole sulla vendita online di medicinali | Ministero della Salute, https://www.salute.gov.it/new/it/tema/farmacie/autorizzazione-alla-vendita-line/ ; D.Lgs. 19 febbraio 2014, n. 17, https://www.gazzettaufficiale.it/eli/id/2014/03/07/14G00027/sg | Regole in `regole.js`, da rileggere (vedi Limiti) |
+| Numeri per il pitch | AIFA, progetto CAPSULE (Transcrime, Università Cattolica), 2024, https://www.aifa.gov.it/-/farmaci-contraffatti-sei-annunci-online-illeciti-su-dieci-non-vengono-riconosciuti | Solo testi e presentazione |
+| Contrasto al crimine farmaceutico e segnalazioni | AIFA, https://www.aifa.gov.it/it/web/guest/contrasto-al-crimine-farmaceutico | Testo della segnalazione |
 
 ## Licenza
 Non commerciale: CC BY-NC 4.0 (aggiungere il file LICENSE).

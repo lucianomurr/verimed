@@ -1,5 +1,5 @@
 // Cambia il numero a ogni pubblicazione, altrimenti i telefoni tengono la versione vecchia.
-const VERSIONE = "verimed-v19";
+const VERSIONE = "verimed-v20";
 const FILE = ["./", "index.html", "style.css", "app.js", "dati.js", "farmacie.js", "nomi.js", "regole.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.svg", "favicon-32.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
