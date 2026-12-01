@@ -1,30 +1,97 @@
 # VeriMed
 
-Prima di comprare un farmaco online, incolli l'annuncio e vedi rosso o verde, perché, e cosa fare.
+**Verifica, informa, orienta.** Prima di comprare un farmaco online, incolli l'annuncio (o scrivi il farmaco, o il sito) e vedi rosso o verde, perché, e cosa fare.
 
-Prototipo per Beautiful Hack (challenge "Cure più veloci e sicure"). Progressive web app statica: nessun server, nessuna registrazione, nessun dato lascia il telefono.
+**Prova l'app: https://lucianomurr.github.io/verimed/**
 
-## Provarla
-- In locale: `python3 -m http.server 8000` nella cartella, poi apri http://localhost:8000
-- Pubblica: carica la cartella su GitHub Pages (Settings > Pages > branch main). Serve HTTPS perché sia installabile e funzioni senza rete.
+Prototipo per Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "Cure più veloci e sicure". Progressive web app statica: nessun server, nessuna registrazione, nessun dato lascia il telefono.
 
-## File
-- `dati.js`: il database locale dell'app: 19 principi attivi dagli Open Data AIFA, whitelist simulata per gli annunci della palestra, annunci inventati. Le API pubbliche non sono utilizzabili da privati, quindi i dati stanno in questo file.
-- `farmacie.js`: 20 venditori online autorizzati dall'elenco ufficiale del Ministero della Salute, con coordinate.
-- `nomi.js`: nomi commerciali -> principio attivo, dall'anagrafica AIFA (`tools/nomi_commerciali.py`). Serve solo a riconoscere quello che scrive l'utente: l'app risponde sempre con il principio attivo e non suggerisce mai farmaci o marchi.
-- `tools/converti_aifa.py`: estrae i principi attivi dall'anagrafica AIFA.
-- `regole.js`: regole del semaforo, senza interfaccia.
-- `app.js`: interfaccia, palestra, segnalazione.
-- `test/regole.test.js`: test delle regole (`node test/regole.test.js`).
-- `CLAUDE.md`: istruzioni per continuare lo sviluppo con Claude Code.
-- `sw.js` e `manifest.webmanifest`: installazione e uso senza rete. Cambia `VERSIONE` in `sw.js` a ogni pubblicazione.
+## Cosa fa
+- **Verifica:** l'annuncio intero (farmaco + venditore), solo il farmaco (si compra online o serve la ricetta?) o solo il sito (è nell'elenco dei venditori autorizzati?).
+- **Trova farmacia:** le farmacie e parafarmacie autorizzate alla vendita online più vicine, con "Portami qui" su Google Maps. La distanza si calcola sul telefono.
+- **Info sul medicinale:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo e atorvastatina, il foglietto in parole semplici.
+- **Allenati:** riconoscere gli annunci illeciti. **Farmaco o integratore?** e **Non lo trovi?**: pagine informative.
+- **Accessibilità:** testo fino al 150%, alto contrasto, modalità "Più leggibile", lettura ad alta voce, uso da tastiera, nessuna finestra modale.
+
+## Stack
+| Parte | Scelta | Perché |
+|---|---|---|
+| Interfaccia | HTML, CSS e JavaScript semplici (ES5: `var`, funzioni classiche) | Nessun framework, nessun passo di build: si apre con un server statico e gira sui telefoni meno recenti |
+| Regole | `regole.js`, deterministico | Leggibile e testabile; nessun modello linguistico |
+| Dati | File JavaScript locali (`dati.js`, `farmacie.js`, `nomi.js`) | Le API pubbliche non sono utilizzabili da privati; nessuna chiamata di rete con il testo dell'utente |
+| Offline e installazione | Service worker (prima la rete, poi la copia salvata) + Web App Manifest | Installabile su Android e iPhone, funziona senza rete dopo la prima visita |
+| Icone | SVG disegnati a mano; PNG generati da `tools/icone.py` (Python puro) | Nessuna libreria esterna, nessun font remoto |
+| Strumenti dati | Python 3 (`tools/converti_aifa.py`, `tools/nomi_commerciali.py`) | Conversione una tantum degli Open Data AIFA |
+| Test | Node.js, `assert` integrato | Nessuna dipendenza |
+| Pubblicazione | GitHub Pages dal branch `main` | Ogni push aggiorna il sito in 1-2 minuti |
+
+## Architettura
+
+```mermaid
+flowchart LR
+  subgraph Fonti["Fonti ufficiali (una tantum, fuori dall'app)"]
+    AIFA["Open Data AIFA<br/>confezioni_fornitura.csv"]
+    MIN["Ministero della Salute<br/>venditori online autorizzati"]
+    OSM["Nominatim / OpenStreetMap<br/>coordinate degli indirizzi"]
+  end
+
+  subgraph Strumenti["tools/ (Python)"]
+    CONV["converti_aifa.py"]
+    NOMI["nomi_commerciali.py"]
+  end
+
+  AIFA --> CONV --> DATI["dati.js<br/>principi attivi, ricetta, foglietti"]
+  AIFA --> NOMI --> NOMIJS["nomi.js<br/>nome commerciale → principio<br/>(solo per riconoscere)"]
+  MIN --> FARM["farmacie.js<br/>venditori + coordinate"]
+  OSM --> FARM
+
+  subgraph Telefono["Sul telefono (GitHub Pages + service worker)"]
+    DATI --> REG["regole.js<br/>valuta · valutaFarmaco · valutaSito"]
+    NOMIJS --> REG
+    FARM --> REG
+    REG --> APP["app.js<br/>schermate, esito, farmacie vicine,<br/>accessibilità, lettura vocale"]
+    FARM --> APP
+    APP --> UI["index.html + style.css"]
+    SW["sw.js<br/>cache offline, avviso nuova versione"] -.-> UI
+  end
+
+  UTENTE(["Utente"]) -- "annuncio, farmaco o sito<br/>(non lascia il telefono)" --> UI
+  GPS(["Posizione del telefono"]) -. "solo calcolo locale" .-> APP
+  APP -. "Portami qui: solo la destinazione" .-> GMAPS["Google Maps"]
+  TEST["test/regole.test.js (Node)"] -.-> REG
+```
+
+Flusso di una verifica: l'utente scrive il testo, `regole.js` riconosce il principio attivo (anche dal nome commerciale, che non viene mai mostrato), legge il dominio e lo confronta con l'elenco dei venditori, poi restituisce `colore`, `motivo`, `titolo`, `perche`, `fare`. `app.js` mostra l'esito in una regione `aria-live` e, se c'è, la scheda del farmaco.
 
 ## Regole della verifica
-Due soli esiti. Verde solo se tutto torna, altrimenti rosso con il motivo.
+Due soli esiti per i farmaci, rosso o verde; "neutro" solo per gli integratori.
+
+**Annuncio** (farmaco + venditore). Verde solo se tutto torna:
 1. Farmaco non riconosciuto: rosso ("non posso confermare").
 2. Il principio attivo richiede la ricetta o è a uso ospedaliero: rosso.
 3. Non richiede la ricetta ma il venditore manca o non è nell'elenco autorizzato: rosso.
 4. Non richiede la ricetta e il venditore è nell'elenco autorizzato: verde.
+
+**Solo il farmaco:** con ricetta rosso ("non si compra online"); senza ricetta verde, solo da farmacie autorizzate, con rimando a "Trova farmacia".
+
+**Solo il sito:** nell'elenco verde ("venditore autorizzato"); fuori elenco rosso ("non nel nostro elenco", mai "non autorizzato").
+
+## Provarla in locale
+```bash
+python3 -m http.server 8000     # poi http://localhost:8000
+node test/regole.test.js        # deve stampare "Tutte le regole passano."
+```
+
+## File
+- `index.html`, `style.css`, `app.js`: interfaccia, una pagina con più schermate.
+- `regole.js`: regole del semaforo, senza interfaccia (browser e test).
+- `dati.js`: 19 principi attivi dagli Open Data AIFA, whitelist simulata per la palestra, annunci inventati.
+- `farmacie.js`: 20 venditori online autorizzati dall'elenco del Ministero della Salute, con coordinate. Niente partita IVA, niente nomi di persone.
+- `nomi.js`: nomi commerciali -> principio attivo. Solo per riconoscere quello che scrive l'utente: l'app risponde sempre con il principio attivo e non suggerisce mai farmaci o marchi.
+- `sw.js`, `manifest.webmanifest`, icone: installazione e uso senza rete. Cambia `VERSIONE` in `sw.js` a ogni pubblicazione.
+- `tools/`: conversione dati AIFA, nomi commerciali, generazione icone.
+- `test/regole.test.js`: test delle regole.
+- `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`: vincoli, prodotto e sistema visivo.
 
 ## Limiti dichiarati
 - L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco del Ministero della Salute: un sito che non c'è risulta "non nel nostro elenco", non "non autorizzato". In produzione va usato l'elenco completo.
@@ -32,6 +99,10 @@ Due soli esiti. Verde solo se tutto torna, altrimenti rosso con il motivo.
 - La sintesi dei foglietti (paracetamolo, atorvastatina) non è stata controllata da un farmacista.
 - Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.
 - Solo nomi di principi attivi, nessun marchio.
+
+## Fonti
+- Dati sui medicinali: Open Data AIFA, licenza CC BY 4.0.
+- Venditori autorizzati: elenco del Ministero della Salute, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm
 
 ## Licenza
 Non commerciale: CC BY-NC 4.0 (aggiungere il file LICENSE).
