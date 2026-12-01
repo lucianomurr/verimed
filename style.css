@@ -236,3 +236,7 @@ a.bottone.primario{background:var(--blu);color:#fff}
 .nuova-versione button{background:#fff;color:var(--blu-scuro);border-color:#fff;margin-top:10px}
 @media (min-width:720px){ .nuova-versione{display:flex;align-items:center;gap:16px} .nuova-versione button{width:auto;margin:0;padding:0 22px;flex:none} }
 .nuova-versione[hidden]{display:none!important}
+.installa{margin:0 0 22px;padding:14px 16px;border:1px solid var(--blu-medio);border-radius:var(--raggio);background:var(--blu-chiaro)}
+.installa p{margin:0}
+.installa .nota{margin-top:8px}
+@media (min-width:1024px){ .installa{margin:20px 0 0;max-width:40rem} }

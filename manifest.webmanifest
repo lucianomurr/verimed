@@ -1,7 +1,7 @@
 {
   "name": "VeriMed",
   "short_name": "VeriMed",
-  "description": "Prima di comprare un farmaco online, controlla se la vendita è legale.",
+  "description": "Prima di comprare un farmaco online, controlla se la vendita è consentita.",
   "lang": "it",
   "start_url": "./",
   "scope": "./",
@@ -9,7 +9,30 @@
   "background_color": "#f2f7fd",
   "theme_color": "#1565c0",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
-  ]
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./"
 }

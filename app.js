@@ -208,6 +208,29 @@
   window.addEventListener("hashchange", mostra); mostra();
 
   // ---------- installazione e uso senza rete ----------
+  // ---------- installazione sul telefono ----------
+  // Chrome e i browser Android: pulsante nostro al posto del suggerimento automatico, che spesso non compare.
+  // iPhone: non esiste un pulsante, spieghiamo il passaggio da Condividi.
+  var richiesta = null;
+  var installata = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); richiesta = e;
+    $("installa").hidden = false; $("installa-btn").hidden = false; $("installa-android").hidden = true;
+  });
+  $("installa-btn").addEventListener("click", function () {
+    if (!richiesta) return;
+    richiesta.prompt();
+    richiesta.userChoice.then(function () { richiesta = null; $("installa-btn").hidden = true; });
+  });
+  window.addEventListener("appinstalled", function () { $("installa").hidden = true; });
+  if (!installata) {
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent)) { $("installa").hidden = false; $("installa-ios").hidden = false; }
+    else if (/android/i.test(navigator.userAgent)) {
+      // se il browser non offre il pulsante, diamo le istruzioni dal menu
+      setTimeout(function () { if (!richiesta) { $("installa").hidden = false; $("installa-android").hidden = false; } }, 3000);
+    }
+  }
+
   // Quando pubblichiamo una versione nuova (VERSIONE in sw.js), chi ha l'app aperta vede un avviso, non una finestra.
   $("aggiorna").addEventListener("click", function () { location.reload(); });
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
