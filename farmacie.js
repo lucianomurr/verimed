@@ -1,5 +1,6 @@
 // Venditori online autorizzati: estratto dall'elenco ufficiale del Ministero della Salute
-// (https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm), fornito dal team il 1 dicembre.
+// (https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm): 20 venditori del Lazio e del Piemonte forniti dal team
+// il 1 dicembre, più 10 farmacie di Lombardia, Toscana e Campania prese dalla ricerca ufficiale lo stesso giorno.
 // Solo nome dell'esercizio, indirizzo, comune e sito (con l'indirizzo ufficiale): niente partita IVA, niente nomi di persone.
 // Coordinate ricavate una volta sola dagli indirizzi con OpenStreetMap (Nominatim): da controllare a campione.
 // "farmacia: false" = parafarmacia (esercizio commerciale): vende online solo farmaci senza ricetta, come le farmacie.
@@ -23,6 +24,16 @@ var FARMACIE = [
   {"nome": "Farmacia Internazionale", "farmacia": true, "indirizzo": "Via Arnaud 14", "comune": "Torre Pellice", "regione": "Piemonte", "provincia": "Torino", "sito": "farmaciaimberti.com", "url": "http://www.farmaciaimberti.com", "lat": 44.82048, "lon": 7.22277},
   {"nome": "Farmacia Bellone", "farmacia": true, "indirizzo": "Via Martiri Libertà 101", "comune": "Brusasco", "regione": "Piemonte", "provincia": "Torino", "sito": "farmaactive.it", "url": "http://www.farmaactive.it", "lat": 45.15327, "lon": 8.05501},
   {"nome": "Farmacia Santa Maria Maddalena", "farmacia": true, "indirizzo": "Via Nazionale 50", "comune": "Mercenasco", "regione": "Piemonte", "provincia": "Torino", "sito": "hellofarma.it", "url": "http://www.hellofarma.it", "lat": 45.3615, "lon": 7.88045},
-  {"nome": "Parafarmacia Prola", "farmacia": false, "indirizzo": "Via Torino", "comune": "Ivrea", "regione": "Piemonte", "provincia": "Torino", "sito": "parafarmaciaprola.it", "url": "http://www.parafarmaciaprola.it", "lat": 45.43247, "lon": 7.88086}
+  {"nome": "Parafarmacia Prola", "farmacia": false, "indirizzo": "Via Torino", "comune": "Ivrea", "regione": "Piemonte", "provincia": "Torino", "sito": "parafarmaciaprola.it", "url": "http://www.parafarmaciaprola.it", "lat": 45.43247, "lon": 7.88086},
+  {"nome": "Farmacia Sant'Anna", "farmacia": true, "indirizzo": "Piazza Sant'Anna 2", "comune": "Bergamo", "regione": "Lombardia", "provincia": "Bergamo", "sito": "farmaciadiscount.it", "url": "http://www.farmaciadiscount.it", "lat": 45.69635, "lon": 9.68321},
+  {"nome": "Farmacia Ferrarini", "farmacia": true, "indirizzo": "Piazza Cinque Giornate 6", "comune": "Milano", "regione": "Lombardia", "provincia": "Milano", "sito": "farmaciaferrarinisnc.it", "url": "https://www.farmaciaferrarinisnc.it", "lat": 45.46174, "lon": 9.20742},
+  {"nome": "Farmacia Beata Giuliana", "farmacia": true, "indirizzo": "Via Quintino Sella 126", "comune": "Busto Arsizio", "regione": "Lombardia", "provincia": "Varese", "sito": "farmaciabeatagiuliana.it", "url": "http://www.farmaciabeatagiuliana.it", "lat": 45.62928, "lon": 8.82822},
+  {"nome": "Farmacia Galeno", "farmacia": true, "indirizzo": "Via Grande 62", "comune": "Livorno", "regione": "Toscana", "provincia": "Livorno", "sito": "farmaciagaleno.it", "url": "https://www.farmaciagaleno.it", "lat": 43.55127, "lon": 10.31042},
+  {"nome": "Farmacia Lavorini", "farmacia": true, "indirizzo": "Piazza Giuseppe Mazzini 83", "comune": "Pescia", "regione": "Toscana", "provincia": "Pistoia", "sito": "farmacialavorini.it", "url": "https://www.farmacialavorini.it", "lat": 43.9031, "lon": 10.6886},
+  {"nome": "Farmacia Riosa", "farmacia": true, "indirizzo": "Via Diaz 145", "comune": "San Miniato", "regione": "Toscana", "provincia": "Pisa", "sito": "shopfarma.it", "url": "http://www.shopfarma.it", "lat": 43.68647, "lon": 10.7947},
+  {"nome": "Farmacia Savorani", "farmacia": true, "indirizzo": "Via Tosco Romagnola 1991", "comune": "Cascina", "regione": "Toscana", "provincia": "Pisa", "sito": "farmaciasavorani.it", "url": "http://www.farmaciasavorani.it", "lat": 43.69263, "lon": 10.45632},
+  {"nome": "Farmacie Vigorito", "farmacia": true, "indirizzo": "Via Francesco Petrarca 173", "comune": "Napoli", "regione": "Campania", "provincia": "Napoli", "sito": "farmacievigorito.it", "url": "https://farmacievigorito.it", "lat": 40.82166, "lon": 14.21306},
+  {"nome": "Farmacia Mascia", "farmacia": true, "indirizzo": "Corso Umberto I 2", "comune": "Colle Sannita", "regione": "Campania", "provincia": "Benevento", "sito": "farmaciamascia.it", "url": "https://www.farmaciamascia.it", "lat": 41.36355, "lon": 14.83381},
+  {"nome": "Farmacia Maggiore", "farmacia": true, "indirizzo": "Via Salvator Rosa 80", "comune": "Napoli", "regione": "Campania", "provincia": "Napoli", "sito": "farmaciamaggiore.it", "url": "https://www.farmaciamaggiore.it", "lat": 40.85299, "lon": 14.24585}
 ];
 if (typeof module !== "undefined" && module.exports) module.exports = FARMACIE; else window.FARMACIE = FARMACIE;

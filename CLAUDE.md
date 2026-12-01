@@ -112,11 +112,11 @@ Regole per i dati:
 
 ## 5 ter. Farmacie autorizzate (deciso dal team il 1 dicembre)
 
-- Fonte: elenco ufficiale dei venditori online autorizzati del Ministero della Salute, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm. Il team ha fornito `farmacie_database.json` (20 venditori del Lazio e del Piemonte).
+- Fonte: elenco ufficiale dei venditori online autorizzati del Ministero della Salute, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm. Il team ha fornito `farmacie_database.json` (20 venditori del Lazio e del Piemonte). Il 1 dicembre si sono aggiunte 10 farmacie di Lombardia, Toscana e Campania, prese a mano dalla ricerca ufficiale (prima pagina dei risultati, filtro Farmacia), scartando quelle con nomi di persone nel nome dell'esercizio, sottodomini o sito non raggiungibile. Coordinate da Nominatim: Lavorini, Mascia, Maggiore e Savorani solo al livello della via.
 - Il file originale contiene partita IVA e nomi di persone: resta in locale, escluso da git. In `farmacie.js` vanno solo nome dell'esercizio, tipo (farmacia o parafarmacia), indirizzo, comune, provincia, sito, coordinate. Il test 11 lo controlla.
 - Coordinate ricavate una volta sola dagli indirizzi con Nominatim (OpenStreetMap). Nel file del team "via di Torrevicchia" è un refuso per via di Torrevecchia. Da controllare a campione.
 - I siti di questo elenco valgono come venditori autorizzati nella verifica (deciso dal team il 1 dicembre): `regole.js` li aggiunge alla whitelist simulata di `dati.js`, che resta solo per gli annunci inventati della palestra. Test 12.
-- L'elenco è parziale (20 venditori): per un sito che non c'è, il testo dice "non è nel mio elenco", mai "non è autorizzato".
+- L'elenco è parziale (30 venditori): per un sito che non c'è, il testo dice "non è nel mio elenco", mai "non è autorizzato".
 
 ## 6. Comandi
 
@@ -186,7 +186,7 @@ Descrizione inviata al programma dell'hackathon: verifica dell'attendibilità di
 
 ## 11. Limiti da dichiarare, anche nel README e nel pitch
 
-- L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco ufficiale del Ministero della Salute. In produzione si userebbe l'elenco completo.
+- L'elenco dei venditori autorizzati contiene solo 30 venditori presi dall'elenco ufficiale del Ministero della Salute. In produzione si userebbe l'elenco completo.
 - L'elenco dei principi attivi è piccolo (20), estratto dagli Open Data AIFA. In produzione si userebbe l'anagrafica completa.
 - Le regole sulla vendita online vanno rilette sulla pagina del Ministero della Salute e sul D.Lgs. 17/2014: durante la preparazione non è stato possibile leggerle direttamente.
 
