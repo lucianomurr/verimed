@@ -17,9 +17,12 @@
     // la scheda del farmaco è una sola: la rimettiamo nella schermata che la mostra
     if (h === "controlla") mostraScheda(ultimo && principioDi(ultimo.principio), "posto-scheda-risultato");
     if (h === "medicinale") mostraScheda(ultimoMed, "posto-scheda-med");
-    if (!primaVolta) { window.scrollTo(0, 0); var t = $(h).querySelector("h1, h2"); if (t) t.focus(); }
+    if (!primaVolta) { window.scrollTo(0, 0); var t = $(h).querySelector("h1, h2"); if (t) t.focus({ preventScroll: true }); }
     primaVolta = false;
   }
+
+  // scorrimento animato solo se l'utente non ha chiesto di ridurre il movimento
+  function liscio() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"; }
 
   // ---------- scheda del farmaco ----------
   function principioDi(nome) { return D.principi.filter(function (x) { return x.nome === nome; })[0]; }
@@ -72,7 +75,7 @@
   });
 
   // ---------- semaforo ----------
-  var ICONE = { rosso: "✕", verde: "✓", neutro: "i" };
+  var ICONE = { rosso: "#i-x", verde: "#i-spunta", neutro: "#i-info" };
   var ultimo = null, ultimoMed = null;
   $("form").addEventListener("submit", function (e) {
     e.preventDefault();
@@ -82,14 +85,14 @@
     ultimo = valuta(testo, $("sito").value); ultimo.testo = testo;
     var r = $("risultato"); r.className = "risultato " + ultimo.colore; r.hidden = false;
     $("attesa").hidden = true;
-    $("r-icona").textContent = ICONE[ultimo.colore];
+    $("r-icona").setAttribute("href", ICONE[ultimo.colore]);
     $("r-titolo").textContent = ultimo.titolo;
     $("r-perche").textContent = ultimo.perche;
     $("r-fare").textContent = ultimo.fare;
     $("segnala-box").hidden = ultimo.motivo !== "ricetta"; // si segnala solo il caso certo
     $("segnala-testo").hidden = true;
     mostraScheda(principioDi(ultimo.principio), "posto-scheda-risultato");
-    r.scrollIntoView({ behavior: "smooth", block: "start" }); r.focus();
+    r.focus({ preventScroll: true }); r.scrollIntoView({ behavior: liscio(), block: "start" });
   });
   $("annuncio").addEventListener("input", function () { $("errore").textContent = ""; });
   $("esempio").addEventListener("click", function () { $("annuncio").value = D.annunci[0].testo; $("sito").value = ""; $("form").requestSubmit ? $("form").requestSubmit() : $("form").dispatchEvent(new Event("submit", { cancelable: true })); });
@@ -175,7 +178,7 @@
       $("farmacia-esito").textContent = "Ecco le farmacie autorizzate più vicine a te.";
       vicine(pos.coords.latitude, pos.coords.longitude);
       mappa(pos.coords.latitude, pos.coords.longitude);
-      $("vicine").scrollIntoView({ behavior: "smooth", block: "start" });
+      $("vicine").scrollIntoView({ behavior: liscio(), block: "start" });
     }, function () {
       $("farmacia-esito").textContent = "Posizione non disponibile. Apri la mappa e cerca la tua zona.";
       mappa();
@@ -211,7 +214,7 @@
     ultimoMed = p || null;
     $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel nostro elenco. Prova con il principio attivo, scritto sulla confezione sotto il nome, oppure chiedi al farmacista.";
     mostraScheda(ultimoMed, "posto-scheda-med");
-    if (p) { $("scheda").scrollIntoView({ behavior: "smooth", block: "start" }); }
+    if (p) { $("scheda").scrollIntoView({ behavior: liscio(), block: "start" }); }
     else $("med-nome").focus();
   });
   $("med-nome").addEventListener("input", function () { $("med-errore").textContent = ""; });
@@ -278,6 +281,10 @@
   $("contrasto").addEventListener("click", function () { pref.contrasto = !pref.contrasto; applica(); });
   $("leggibile").addEventListener("click", function () { pref.leggibile = !pref.leggibile; applica(); });
   applica();
+  function misuraTestata() { document.documentElement.style.setProperty("--testata", document.querySelector(".testata").offsetHeight + "px"); }
+  window.addEventListener("resize", misuraTestata);
+  [$("testo-meno"), $("testo-normale"), $("testo-piu"), $("leggibile")].forEach(function (b) { b.addEventListener("click", misuraTestata); });
+  misuraTestata();
 
   // Lettura ad alta voce con la voce del telefono. Legge solo i testi dell'app: i campi in cui l'utente
   // scrive o incolla (annuncio, sito) non vengono mai letti. Preferisce le voci che funzionano sul dispositivo.
@@ -286,11 +293,13 @@
     var tutte = voce.getVoices().filter(function (v) { return /^it/i.test(v.lang); });
     return tutte.filter(function (v) { return v.localService; })[0] || tutte[0] || null;
   }
-  function fermaLettura() { if (voce) voce.cancel(); parla = false; $("leggi-testo").textContent = "Leggi ad alta voce"; }
+  function statoLettura(attiva) { parla = attiva; $("leggi-testo").textContent = attiva ? "Ferma la lettura" : "Leggi ad alta voce";
+    $("leggi-icona").setAttribute("href", attiva ? "#i-ferma" : "#i-voce"); $("leggi").title = $("leggi-testo").textContent; $("leggi").setAttribute("aria-pressed", String(attiva)); }
+  function fermaLettura() { if (voce) voce.cancel(); statoLettura(false); }
   function leggiTesto(testo, quando) {
     voce.cancel();
     var pezzi = testo.replace(/([.!?:])\s+/g, "$1\n").split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
-    var v = voceItaliana(); parla = true; $("leggi-testo").textContent = "Ferma la lettura";
+    var v = voceItaliana(); statoLettura(true);
     pezzi.forEach(function (s, n) {
       var u = new SpeechSynthesisUtterance(s); u.lang = "it-IT"; u.rate = 0.95; if (v) u.voice = v;
       if (n === pezzi.length - 1) u.onend = function () { fermaLettura(); if (quando) quando(); };

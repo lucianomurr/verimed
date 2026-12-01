@@ -31,6 +31,12 @@
   <symbol id="i-esterno" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-bersaglio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
   <symbol id="i-foglia" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-spunta" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 11v6M12 7.2v.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-contrasto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  <symbol id="i-voce" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-ferma" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
   <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
@@ -44,7 +50,7 @@
 
 <!-- Nota in basso, non modale: suggerisce di installare l'app se non è già installata -->
 <aside id="installa" class="installa" aria-label="Installa VeriMed" hidden>
-  <button type="button" id="installa-chiudi" class="installa-x" aria-label="Chiudi il suggerimento">✕</button>
+  <button type="button" id="installa-chiudi" class="installa-x" aria-label="Chiudi il suggerimento"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
   <div class="installa-testa">
     <svg class="installa-icona" aria-hidden="true"><use href="#i-croce"/></svg>
     <p><strong>Tieni VeriMed sul telefono</strong><br>La trovi tra le tue app e funziona anche senza internet.</p>
@@ -69,6 +75,16 @@
         <span class="logo-motto">Verifica, informa, orienta.</span>
       </span>
     </a>
+    <div class="a11y" role="group" aria-label="Accessibilità">
+      <div class="a11y-gruppo" role="group" aria-label="Dimensione del testo">
+        <button type="button" id="testo-meno" aria-label="Testo più piccolo" title="Testo più piccolo">A<span aria-hidden="true">−</span></button>
+        <button type="button" id="testo-normale" aria-label="Testo normale" title="Testo normale">A</button>
+        <button type="button" id="testo-piu" aria-label="Testo più grande" title="Testo più grande">A<span aria-hidden="true">+</span></button>
+      </div>
+      <button type="button" id="contrasto" class="a11y-btn" aria-pressed="false" title="Alto contrasto"><svg aria-hidden="true"><use href="#i-contrasto"/></svg><span class="a11y-nome">Contrasto</span></button>
+      <button type="button" id="leggibile" class="a11y-btn" aria-pressed="false" title="Testo più leggibile"><span class="a11y-aa" aria-hidden="true">Aa</span><span class="a11y-nome">Più leggibile</span></button>
+      <button type="button" id="leggi" class="a11y-btn" hidden title="Leggi ad alta voce"><svg aria-hidden="true"><use href="#i-voce" id="leggi-icona"/></svg><span class="a11y-nome" id="leggi-testo">Leggi ad alta voce</span></button>
+    </div>
     <nav class="nav" aria-label="Sezioni">
       <a href="#home">Inizio</a>
       <a href="#controlla">Verifica</a>
@@ -78,18 +94,6 @@
       <a href="#integratori">Integratori</a>
       <a href="#aiuto">Non lo trovi?</a>
     </nav>
-  </div>
-  <div class="contenitore">
-    <div class="a11y" role="group" aria-label="Accessibilità: dimensione del testo, contrasto, lettura">
-      <div class="a11y-gruppo" role="group" aria-label="Dimensione del testo">
-        <button type="button" id="testo-meno" aria-label="Testo più piccolo">A<span aria-hidden="true">−</span></button>
-        <button type="button" id="testo-normale" aria-label="Testo normale">A</button>
-        <button type="button" id="testo-piu" aria-label="Testo più grande">A<span aria-hidden="true">+</span></button>
-      </div>
-      <button type="button" id="contrasto" aria-pressed="false"><span aria-hidden="true" class="a11y-segno">◐</span> Contrasto</button>
-      <button type="button" id="leggibile" aria-pressed="false"><span aria-hidden="true" class="a11y-segno">Aa</span> Più leggibile</button>
-      <button type="button" id="leggi" hidden><span aria-hidden="true" class="a11y-segno">🔊</span> <span id="leggi-testo">Leggi ad alta voce</span></button>
-    </div>
   </div>
 </header>
 
@@ -190,16 +194,16 @@
         <div id="attesa" class="pannello attesa">
           <h3>Come decidiamo</h3>
           <ul class="regole">
-            <li><span class="pallino rosso-p" aria-hidden="true">✕</span><span><strong>Rosso</strong> se il farmaco richiede la ricetta: online non si può vendere, da nessun sito.</span></li>
-            <li><span class="pallino rosso-p" aria-hidden="true">✕</span><span><strong>Rosso</strong> se il venditore non è nel nostro elenco dei venditori autorizzati.</span></li>
-            <li><span class="pallino rosso-p" aria-hidden="true">✕</span><span><strong>Rosso</strong> se non riconosciamo il farmaco: non possiamo confermare la vendita.</span></li>
-            <li><span class="pallino verde-p" aria-hidden="true">✓</span><span><strong>Verde</strong> solo se il farmaco è senza ricetta e il venditore è nell'elenco.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il farmaco richiede la ricetta: online non si può vendere, da nessun sito.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il venditore non è nel nostro elenco dei venditori autorizzati.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se non riconosciamo il farmaco: non possiamo confermare la vendita.</span></li>
+            <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Verde</strong> solo se il farmaco è senza ricetta e il venditore è nell'elenco.</span></li>
           </ul>
           <p class="nota">Il controllo avviene sul tuo telefono: il testo che incolli non viene inviato a nessuno.</p>
         </div>
 
         <div id="risultato" class="risultato" hidden tabindex="-1" aria-live="polite">
-          <div class="luce"><span id="r-icona" aria-hidden="true"></span></div>
+          <div class="luce" aria-hidden="true"><svg><use id="r-icona" href="#i-info"/></svg></div>
           <h3 id="r-titolo"></h3>
           <p id="r-perche"></p>
           <p class="fare"><strong>Cosa fare:</strong> <span id="r-fare"></span></p>
@@ -291,28 +295,28 @@
           <h4><button type="button" class="fisa-titolo" aria-expanded="true" aria-controls="p-serve" id="b-serve">A cosa serve<span class="fisa-segno" aria-hidden="true"></span></button></h4>
           <div class="fisa-corpo" id="p-serve" role="region" aria-labelledby="b-serve">
             <ul id="z-serve"></ul>
-            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+            <button type="button" class="ascolta" hidden><svg aria-hidden="true"><use href="#i-voce"/></svg>Ascolta sezione</button>
           </div>
         </div>
         <div class="blocco fisa blocco-attenzione">
           <h4><button type="button" class="fisa-titolo" aria-expanded="false" aria-controls="p-attenzione" id="b-attenzione">Attenzione<span class="fisa-segno" aria-hidden="true"></span></button></h4>
           <div class="fisa-corpo" id="p-attenzione" role="region" aria-labelledby="b-attenzione" hidden>
             <ul id="z-attenzione"></ul>
-            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+            <button type="button" class="ascolta" hidden><svg aria-hidden="true"><use href="#i-voce"/></svg>Ascolta sezione</button>
           </div>
         </div>
         <div class="blocco fisa blocco-medico">
           <h4><button type="button" class="fisa-titolo" aria-expanded="true" aria-controls="p-medico" id="b-medico">Chiama subito il medico se<span class="fisa-segno" aria-hidden="true"></span></button></h4>
           <div class="fisa-corpo" id="p-medico" role="region" aria-labelledby="b-medico">
             <ul id="z-medico"></ul>
-            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+            <button type="button" class="ascolta" hidden><svg aria-hidden="true"><use href="#i-voce"/></svg>Ascolta sezione</button>
           </div>
         </div>
         <div class="blocco fisa ">
           <h4><button type="button" class="fisa-titolo" aria-expanded="false" aria-controls="p-conservare" id="b-conservare">Come conservarlo<span class="fisa-segno" aria-hidden="true"></span></button></h4>
           <div class="fisa-corpo" id="p-conservare" role="region" aria-labelledby="b-conservare" hidden>
             <p id="z-conservare"></p>
-            <button type="button" class="ascolta" hidden><span aria-hidden="true">🔊</span> Ascolta sezione</button>
+            <button type="button" class="ascolta" hidden><svg aria-hidden="true"><use href="#i-voce"/></svg>Ascolta sezione</button>
           </div>
         </div>
         <button type="button" id="apri-tutto" class="secondario apri-tutto">Apri tutte le sezioni</button>
@@ -320,7 +324,7 @@
       <p class="nota">Le dosi cambiano da una confezione all'altra: segui il foglietto della tua confezione o chiedi al farmacista.</p>
     </div>
     <div class="fonte">
-      <p><span aria-hidden="true">✓ </span><strong>Fonte ufficiale: AIFA, Agenzia Italiana del Farmaco</strong></p>
+      <p class="fonte-titolo"><svg aria-hidden="true"><use href="#i-scudo"/></svg><strong>Fonte ufficiale: AIFA, Agenzia Italiana del Farmaco</strong></p>
       <p id="s-fonte" class="nota"></p>
       <a id="s-link" class="bottone secondario" href="https://www.aifa.gov.it/" target="_blank" rel="noopener"></a>
     </div>
