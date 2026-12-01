@@ -94,7 +94,7 @@ a.bottone.secondario{background:#fff;color:var(--blu)}
 .modi legend{font-weight:700;padding:0;margin-bottom:8px}
 .modi-scelte{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;background:var(--blu-chiaro);border-radius:14px}
 .modi-scelte input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
-.modi-scelte label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px 8px;border-radius:11px;font-size:.95rem;line-height:1.2;color:var(--blu-scuro);cursor:pointer;border:2px solid transparent;overflow-wrap:anywhere}
+.modi-scelte label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:6px 8px;border-radius:11px;font-size:.95rem;line-height:1.2;color:var(--blu-scuro);cursor:pointer;border:2px solid transparent;overflow-wrap:break-word}
 .modi-scelte label:hover{background:#fff}
 .modi-scelte input:checked+label{background:var(--blu);color:#fff}
 .modi-scelte input:focus-visible+label{outline:4px solid #f0a500;outline-offset:2px}
@@ -297,13 +297,20 @@ html.contrasto :focus-visible{outline:4px solid #000;outline-offset:3px;box-shad
 
 /* ---------- testo grande su schermi stretti: niente scorrimento orizzontale ---------- */
 body{overflow-wrap:break-word}
-h1,h2,h3,.carta-titolo{hyphens:auto;-webkit-hyphens:auto}
+/* niente sillabazione automatica: "con-trolla" si legge male. Le parole intere vanno a capo; una parola più larga dello schermo si spezza solo se serve. */
+h1,h2,h3,h4,.carta-titolo{hyphens:manual;-webkit-hyphens:manual;text-wrap:balance}
+p,li,dd,.carta-desc{text-wrap:pretty}
 .griglia > *,.carta-testo,.fonti-testo,.colonna-esito,.vista{min-width:0}
 .scelta > button{min-width:0}
+/* nomi di siti lunghi (farmaciamazziniroma.it) nelle schede delle farmacie: si spezzano invece di allargare la pagina */
+.vicine li{min-width:0;overflow-wrap:anywhere}
 @media (max-width:420px){
-  .carta{gap:10px;padding:14px}
-  .carta-icona{width:52px;height:52px;border-radius:14px}
-  .carta-icona svg{width:28px;height:28px}
+  .carta{gap:12px;padding:14px 12px 14px 14px}
+  .carta-icona,.carte-piccole .carta-icona{width:46px;height:46px;border-radius:12px}
+  .carta-icona svg,.carte-piccole .carta-icona svg{width:26px;height:26px}
+  .carta-testo{padding-left:0}
+  .carta-titolo{font-size:1.12rem}
+  .carta-freccia{width:20px;height:20px}
   .pannello{padding:16px}
   .scelta{flex-wrap:wrap}
 }
