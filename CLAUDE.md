@@ -120,7 +120,7 @@ node test/regole.test.js        # test delle regole: deve stampare "Tutte le reg
 
 Esegui i test dopo ogni modifica a `dati.js` o `regole.js`. Se aggiungi una regola, aggiungi il suo test.
 
-**Pubblicazione:** GitHub Pages dal branch principale (Settings > Pages). Serve HTTPS perché il service worker si registri. A ogni pubblicazione aumenta `VERSIONE` in `sw.js` e, se aggiungi file, inseriscili nell'elenco `FILE`.
+**Pubblicazione:** GitHub Pages dal branch principale, già attivo: https://lucianomurr.github.io/verimed/. Ogni push su `main` aggiorna il sito in 1-2 minuti. **Dopo ogni modifica verificata (test e browser), fai commit e push su `main`** (deciso dal team il 1 dicembre). A ogni pubblicazione aumenta `VERSIONE` in `sw.js`: è quello che fa comparire a chi ha l'app aperta l'avviso "È disponibile una nuova versione". Se aggiungi file, inseriscili nell'elenco `FILE`. Le icone si rigenerano con `python3 tools/icone.py`.
 
 ## 7. Stato
 

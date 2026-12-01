@@ -226,3 +226,13 @@ blockquote{margin:0 0 6px;padding:14px;background:var(--bg);border-left:5px soli
 .vicine a.bottone{margin-top:10px}
 a.bottone.primario{background:var(--blu);color:#fff}
 @media (min-width:1400px){ .vicine{grid-template-columns:repeat(3,1fr)} }
+
+/* ---------- sito esterno e nuova versione ---------- */
+.avviso-esterno{margin-top:10px;padding:12px;border:2px solid #f0a500;border-radius:12px;background:#fff8e6}
+.avviso-esterno p{margin:0}
+.nuova-versione{position:fixed;left:12px;right:12px;bottom:12px;z-index:20;max-width:560px;margin:0 auto;padding:14px 16px;
+  background:var(--blu-scuro);color:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(13,42,74,.3)}
+.nuova-versione p{margin:0}
+.nuova-versione button{background:#fff;color:var(--blu-scuro);border-color:#fff;margin-top:10px}
+@media (min-width:720px){ .nuova-versione{display:flex;align-items:center;gap:16px} .nuova-versione button{width:auto;margin:0;padding:0 22px;flex:none} }
+.nuova-versione[hidden]{display:none!important}

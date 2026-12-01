@@ -97,6 +97,26 @@
     return 12742 * Math.asin(Math.sqrt(a * a + Math.cos(lat1 * r) * Math.cos(lat2 * r) * b * b));
   }
   function km(d) { return d < 1 ? Math.round(d * 1000) + " m" : (d < 10 ? d.toFixed(1).replace(".", ",") : Math.round(d)) + " km"; }
+  // sito ufficiale: prima un avviso, nella pagina e senza finestre, che si sta lasciando VeriMed
+  var contaSiti = 0;
+  function sitoEsterno(f) {
+    var box = document.createElement("div"), id = "lascia-" + (++contaSiti);
+    var apri = document.createElement("button"); apri.type = "button"; apri.className = "secondario";
+    apri.textContent = "Visita il sito ufficiale"; apri.setAttribute("aria-expanded", "false"); apri.setAttribute("aria-controls", id);
+    var avviso = document.createElement("div"); avviso.className = "avviso-esterno"; avviso.id = id; avviso.hidden = true;
+    var testo = document.createElement("p");
+    testo.innerHTML = "<strong>Stai lasciando VeriMed.</strong> "; testo.appendChild(document.createTextNode("Il sito di " + f.nome + " si apre in una nuova pagina. VeriMed non è responsabile dei suoi contenuti."));
+    var vai = document.createElement("a"); vai.className = "bottone primario"; vai.href = f.url; vai.target = "_blank"; vai.rel = "noopener noreferrer";
+    vai.textContent = "Continua su " + f.sito;
+    var resta = document.createElement("button"); resta.type = "button"; resta.className = "secondario"; resta.textContent = "Resta su VeriMed";
+    function chiudi() { avviso.hidden = true; apri.hidden = false; apri.setAttribute("aria-expanded", "false"); }
+    apri.addEventListener("click", function () { avviso.hidden = false; apri.hidden = true; apri.setAttribute("aria-expanded", "true"); vai.focus(); });
+    resta.addEventListener("click", function () { chiudi(); apri.focus(); });
+    vai.addEventListener("click", function () { setTimeout(chiudi, 300); });
+    avviso.appendChild(testo); avviso.appendChild(vai); avviso.appendChild(resta);
+    box.appendChild(apri); box.appendChild(avviso);
+    return box;
+  }
   // le 3 farmacie autorizzate più vicine, calcolate sul telefono
   function vicine(lat, lon) {
     var elenco = (window.FARMACIE || []).filter(function (f) { return typeof f.lat === "number"; }).map(function (f) {
@@ -112,10 +132,11 @@
       var dove = document.createElement("p"); dove.textContent = f.indirizzo + ", " + f.comune;
       var tipo = document.createElement("p"); tipo.className = "nota";
       tipo.textContent = (f.farmacia ? "Farmacia" : "Parafarmacia: solo farmaci senza ricetta") + ". Sito autorizzato: " + f.sito;
+      var esterno = sitoEsterno(f);
       var vai = document.createElement("a"); vai.className = "bottone primario"; vai.target = "_blank"; vai.rel = "noopener";
       vai.href = "https://www.google.com/maps/dir/?api=1&destination=" + f.lat + "," + f.lon;
       vai.textContent = "Portami qui"; vai.setAttribute("aria-label", "Portami qui: " + f.nome + ", apre Google Maps");
-      li.appendChild(testa); li.appendChild(dove); li.appendChild(tipo); li.appendChild(vai); ol.appendChild(li);
+      li.appendChild(testa); li.appendChild(dove); li.appendChild(tipo); li.appendChild(vai); li.appendChild(esterno); ol.appendChild(li);
     });
     ol.hidden = !elenco.length;
     var lontana = elenco.length && elenco[0].d > 30;
@@ -187,7 +208,19 @@
   window.addEventListener("hashchange", mostra); mostra();
 
   // ---------- installazione e uso senza rete ----------
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+  // Quando pubblichiamo una versione nuova (VERSIONE in sw.js), chi ha l'app aperta vede un avviso, non una finestra.
+  $("aggiorna").addEventListener("click", function () { location.reload(); });
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    window.addEventListener("load", function () {
+      var avevaVersione = !!navigator.serviceWorker.controller; // al primo avvio non c'è niente da aggiornare
+      navigator.serviceWorker.addEventListener("controllerchange", function () {
+        if (avevaVersione) $("nuova-versione").hidden = false;
+        avevaVersione = true;
+      });
+      navigator.serviceWorker.register("sw.js").then(function (reg) {
+        setInterval(function () { reg.update(); }, 5 * 60 * 1000);    // controlla ogni 5 minuti
+        document.addEventListener("visibilitychange", function () { if (!document.hidden) reg.update(); });
+      });
+    });
   }
 })();

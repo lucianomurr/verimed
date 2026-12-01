@@ -1,6 +1,6 @@
 // Cambia il numero a ogni pubblicazione, altrimenti i telefoni tengono la versione vecchia.
-const VERSIONE = "verimed-v9";
-const FILE = ["./", "index.html", "style.css", "app.js", "dati.js", "farmacie.js", "nomi.js", "regole.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
+const VERSIONE = "verimed-v10";
+const FILE = ["./", "index.html", "style.css", "app.js", "dati.js", "farmacie.js", "nomi.js", "regole.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "favicon.svg", "favicon-32.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSIONE).then(c => c.addAll(FILE))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSIONE).map(n => caches.delete(n)))));
