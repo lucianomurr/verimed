@@ -1,0 +1,468 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T13:33:14+00:00",
+  "title": "Design System: VeriMed",
+  "extensions": {
+    "colorMeta": {
+      "blu-medico": {
+        "role": "primary",
+        "displayName": "Blu Medico",
+        "canonical": "#1565c0",
+        "tonalRamp": [
+          "#08284d",
+          "#0d3d73",
+          "#11519a",
+          "#1565c0",
+          "#679bd6",
+          "#a1c1e6",
+          "#d0e0f2",
+          "#ecf3fa"
+        ]
+      },
+      "blu-medico-scuro": {
+        "role": "primary",
+        "displayName": "Blu Medico Scuro",
+        "canonical": "#0f56a8",
+        "tonalRamp": [
+          "#062243",
+          "#093465",
+          "#0c4586",
+          "#0f56a8",
+          "#6391c6",
+          "#9fbbdc",
+          "#cfddee",
+          "#ecf1f8"
+        ]
+      },
+      "blu-profondo": {
+        "role": "secondary",
+        "displayName": "Blu Profondo",
+        "canonical": "#0d2a4a",
+        "tonalRamp": [
+          "#05111e",
+          "#08192c",
+          "#0a223b",
+          "#0d2a4a",
+          "#627589",
+          "#9eaab7",
+          "#cfd4db",
+          "#eceef1"
+        ]
+      },
+      "azzurro-aria": {
+        "role": "neutral",
+        "displayName": "Azzurro Aria",
+        "canonical": "#f2f7fd",
+        "tonalRamp": [
+          "#616365",
+          "#919498",
+          "#c2c6ca",
+          "#f2f7fd",
+          "#f7fafe",
+          "#fafcfe",
+          "#fcfdff",
+          "#fefeff"
+        ]
+      },
+      "azzurro-tenue": {
+        "role": "neutral",
+        "displayName": "Azzurro Tenue",
+        "canonical": "#e6f1fc",
+        "tonalRamp": [
+          "#5c6065",
+          "#8a9197",
+          "#b8c1ca",
+          "#e6f1fc",
+          "#eff6fd",
+          "#f5f9fe",
+          "#fafcfe",
+          "#fdfeff"
+        ]
+      },
+      "azzurro-bordo": {
+        "role": "neutral",
+        "displayName": "Azzurro Bordo",
+        "canonical": "#bcd8f6",
+        "tonalRamp": [
+          "#4b5662",
+          "#718294",
+          "#96adc5",
+          "#bcd8f6",
+          "#d3e6f9",
+          "#e4effb",
+          "#f2f7fd",
+          "#fafcfe"
+        ]
+      },
+      "onda": {
+        "role": "neutral",
+        "displayName": "Onda",
+        "canonical": "#dcecfc",
+        "tonalRamp": [
+          "#585e65",
+          "#848e97",
+          "#b0bdca",
+          "#dcecfc",
+          "#e8f3fd",
+          "#f1f7fe",
+          "#f8fbfe",
+          "#fcfdff"
+        ]
+      },
+      "carta": {
+        "role": "neutral",
+        "displayName": "Carta",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#666666",
+          "#999999",
+          "#cccccc",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff",
+          "#ffffff"
+        ]
+      },
+      "inchiostro": {
+        "role": "neutral",
+        "displayName": "Inchiostro",
+        "canonical": "#0d1b2e",
+        "tonalRamp": [
+          "#050b12",
+          "#08101c",
+          "#0a1625",
+          "#0d1b2e",
+          "#626b77",
+          "#9ea4ab",
+          "#cfd1d5",
+          "#ecedee"
+        ]
+      },
+      "grigio-ardesia": {
+        "role": "neutral",
+        "displayName": "Grigio Ardesia",
+        "canonical": "#475a71",
+        "tonalRamp": [
+          "#1c242d",
+          "#2b3644",
+          "#39485a",
+          "#475a71",
+          "#8794a3",
+          "#b5bdc6",
+          "#dadee3",
+          "#f0f2f4"
+        ]
+      },
+      "linea": {
+        "role": "neutral",
+        "displayName": "Linea",
+        "canonical": "#d5e2f1",
+        "tonalRamp": [
+          "#555a60",
+          "#808891",
+          "#aab5c1",
+          "#d5e2f1",
+          "#e4ecf6",
+          "#eef3f9",
+          "#f7f9fc",
+          "#fcfdfe"
+        ]
+      },
+      "rosso-esito": {
+        "role": "tertiary",
+        "displayName": "Rosso Esito",
+        "canonical": "#b3202a",
+        "tonalRamp": [
+          "#480d11",
+          "#6b1319",
+          "#8f1a22",
+          "#b3202a",
+          "#ce6e75",
+          "#e1a6aa",
+          "#f0d2d4",
+          "#f9edee"
+        ]
+      },
+      "rosso-velo": {
+        "role": "tertiary",
+        "displayName": "Velo Rosso",
+        "canonical": "#fdecec",
+        "tonalRamp": [
+          "#655e5e",
+          "#988e8e",
+          "#cabdbd",
+          "#fdecec",
+          "#fef3f3",
+          "#fef7f7",
+          "#fffbfb",
+          "#fffdfd"
+        ]
+      },
+      "verde-esito": {
+        "role": "tertiary",
+        "displayName": "Verde Esito",
+        "canonical": "#17683f",
+        "tonalRamp": [
+          "#092a19",
+          "#0e3e26",
+          "#125332",
+          "#17683f",
+          "#689d82",
+          "#a2c3b2",
+          "#d1e1d9",
+          "#ecf3f0"
+        ]
+      },
+      "verde-velo": {
+        "role": "tertiary",
+        "displayName": "Velo Verde",
+        "canonical": "#e3f4ea",
+        "tonalRamp": [
+          "#5b625e",
+          "#88928c",
+          "#b6c3bb",
+          "#e3f4ea",
+          "#edf8f1",
+          "#f4fbf7",
+          "#f9fdfb",
+          "#fdfefd"
+        ]
+      },
+      "ambra-focus": {
+        "role": "tertiary",
+        "displayName": "Ambra Focus",
+        "canonical": "#f0a500",
+        "tonalRamp": [
+          "#604200",
+          "#906300",
+          "#c08400",
+          "#f0a500",
+          "#f5c459",
+          "#f9db99",
+          "#fcedcc",
+          "#fef8eb"
+        ]
+      },
+      "crema-avviso": {
+        "role": "tertiary",
+        "displayName": "Crema Avviso",
+        "canonical": "#fff6e5",
+        "tonalRamp": [
+          "#66625c",
+          "#999489",
+          "#ccc5b7",
+          "#fff6e5",
+          "#fff9ee",
+          "#fffbf5",
+          "#fffdfa",
+          "#fffefd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Solo il titolo della pagina iniziale; 1.9rem mobile, 2.5rem tablet, 3.2rem desktop."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Titolo di ogni schermata, con icona in riquadro azzurro; 1.7rem su desktop."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nomi delle carte e titolo dell'esito (1.7–2rem)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Testo corrente, base 18px (html 112.5%), mai ridotto."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Etichette dei campi e testo dei pulsanti."
+      },
+      "nota": {
+        "displayName": "Nota",
+        "purpose": "Privacy, fonti, istruzioni secondarie: la dimensione minima."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sollevamento",
+        "value": "0 12px 28px -8px rgba(21,101,192,.28)",
+        "purpose": "Carta in hover o focus, con translateY(-3px)."
+      },
+      {
+        "name": "nota-fluttuante",
+        "value": "0 8px 30px rgba(13,42,74,.3)",
+        "purpose": "Avviso di nuova versione in basso."
+      },
+      {
+        "name": "foglietto-adesivo",
+        "value": "0 10px 32px rgba(13,42,74,.22)",
+        "purpose": "Invito a installare l'app, inclinato di -0.6°."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sollevamento",
+        "value": "transform .25s cubic-bezier(.16,1,.3,1)",
+        "purpose": "Carte e frecce al passaggio o al focus."
+      },
+      {
+        "name": "onde",
+        "value": "26s / 32s ease-in-out infinite",
+        "purpose": "Onde dello sfondo; ferme con prefers-reduced-motion e in alto contrasto."
+      },
+      {
+        "name": "fisarmonica",
+        "value": "transform .2s",
+        "purpose": "Segno + / − delle sezioni della scheda."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stretto",
+        "value": "420px"
+      },
+      {
+        "name": "riga-testata",
+        "value": "600px"
+      },
+      {
+        "name": "tablet",
+        "value": "720px"
+      },
+      {
+        "name": "menu",
+        "value": "760px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      },
+      {
+        "name": "etichette",
+        "value": "1280px"
+      },
+      {
+        "name": "largo",
+        "value": "1400px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Pulsante primario",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "L'unica azione principale della schermata, per esempio Controlla.",
+      "html": "<button class=\"ds-btn-primario\">Controlla</button>",
+      "css": ".ds-btn-primario{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;font-weight:700;min-height:54px;padding:12px 24px;border-radius:12px;border:2px solid #1565c0;background:#1565c0;color:#fff;cursor:pointer;transition:background .2s}.ds-btn-primario:hover{background:#0f56a8;border-color:#0f56a8}.ds-btn-primario:focus-visible{outline:4px solid #f0a500;outline-offset:2px}"
+    },
+    {
+      "name": "Pulsante secondario",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Azioni accessorie: Prova con un esempio, Visita il sito ufficiale.",
+      "html": "<button class=\"ds-btn-secondario\">Prova con un esempio</button>",
+      "css": ".ds-btn-secondario{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;font-weight:700;min-height:54px;padding:12px 24px;border-radius:12px;border:2px solid #1565c0;background:#fff;color:#1565c0;cursor:pointer;transition:background .2s}.ds-btn-secondario:hover{background:#e6f1fc}.ds-btn-secondario:focus-visible{outline:4px solid #f0a500;outline-offset:2px}"
+    },
+    {
+      "name": "Campo di testo",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Annuncio, sito, nome del farmaco: etichetta sempre visibile sopra il campo.",
+      "html": "<label class=\"ds-etichetta\">Sito che lo vende (se lo sai)<input class=\"ds-campo\" placeholder=\"nome-del-sito.it\"></label>",
+      "css": ".ds-etichetta{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;display:block;font-weight:700;color:#0d1b2e}.ds-campo{display:block;width:100%;margin-top:6px;font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;font-weight:400;padding:12px 14px;border:2px solid #d5e2f1;border-radius:12px;background:#fff;color:#0d1b2e;box-sizing:border-box}.ds-campo:focus{border-color:#1565c0;outline:4px solid #f0a500;outline-offset:2px}"
+    },
+    {
+      "name": "Chip principio attivo",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Elenco dei principi attivi cliccabili; mai nomi commerciali.",
+      "html": "<button class=\"ds-chip\">paracetamolo</button>",
+      "css": ".ds-chip{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;font-size:16.5px;font-weight:600;min-height:44px;padding:6px 14px;border-radius:999px;border:1px solid #bcd8f6;background:#fff;color:#0d2a4a;cursor:pointer}.ds-chip:hover{background:#e6f1fc}.ds-chip:focus-visible{outline:4px solid #f0a500;outline-offset:2px}"
+    },
+    {
+      "name": "Carta di navigazione",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Le carte della pagina iniziale: piatte a riposo, si sollevano al passaggio.",
+      "html": "<a class=\"ds-carta\" href=\"#\"><span class=\"ds-carta-icona\"><svg viewBox=\"0 0 24 24\" width=\"30\" height=\"30\"><path d=\"M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></span><span class=\"ds-carta-testo\"><strong>Verifica un annuncio</strong><span>Incolla l'annuncio o il sito: ti diciamo se quella vendita è consentita.</span></span><svg class=\"ds-freccia\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\"><path d=\"M9 5l7 7-7 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></a>",
+      "css": ".ds-carta{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;display:flex;align-items:center;gap:14px;min-height:88px;padding:14px 16px;background:#fff;border:1px solid #d5e2f1;border-radius:16px;text-decoration:none;color:#0d1b2e;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .2s,box-shadow .25s cubic-bezier(.16,1,.3,1)}.ds-carta:hover,.ds-carta:focus-visible{transform:translateY(-3px);border-color:#1565c0;box-shadow:0 12px 28px -8px rgba(21,101,192,.28)}.ds-carta:focus-visible{outline:4px solid #f0a500;outline-offset:2px}.ds-carta-icona{flex:none;width:56px;height:56px;border-radius:14px;background:#e6f1fc;color:#1565c0;display:flex;align-items:center;justify-content:center}.ds-carta-testo{flex:1;display:flex;flex-direction:column}.ds-carta-testo strong{font-size:21.6px;font-weight:800;color:#0d2a4a;letter-spacing:-.01em}.ds-carta-testo span{font-size:17px;color:#475a71;line-height:1.4}.ds-freccia{flex:none;color:#1565c0;transition:transform .25s cubic-bezier(.16,1,.3,1)}.ds-carta:hover .ds-freccia{transform:translateX(5px)}"
+    },
+    {
+      "name": "Menu a schede",
+      "kind": "nav",
+      "description": "Menu delle sezioni da 760px: scheda attiva sottolineata in Blu Medico.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Inizio</a><a href=\"#\">Verifica</a><a href=\"#\">Farmacia</a><a href=\"#\">Medicinale</a></nav>",
+      "css": ".ds-nav{display:flex;gap:2px;border-bottom:1px solid #d5e2f1}.ds-nav a{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;font-size:16.2px;font-weight:700;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#475a71;text-decoration:none;border-bottom:3px solid transparent}.ds-nav a:hover{color:#0d2a4a;background:#e6f1fc}.ds-nav a[aria-current=page]{color:#1565c0;border-bottom-color:#1565c0}.ds-nav a:focus-visible{outline:4px solid #f0a500;outline-offset:2px}"
+    },
+    {
+      "name": "Barra di accessibilità",
+      "kind": "custom",
+      "refersTo": "a11y-button",
+      "description": "Testo A− A A+, contrasto, leggibilità, lettura ad alta voce; stato attivo in Blu Profondo.",
+      "html": "<div class=\"ds-a11y\"><span class=\"ds-gruppo\"><button aria-label=\"Testo più piccolo\">A−</button><button aria-pressed=\"true\">A</button><button aria-label=\"Testo più grande\">A+</button></span><button aria-pressed=\"false\" aria-label=\"Alto contrasto\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\"><circle cx=\"12\" cy=\"12\" r=\"8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 3.5a8.5 8.5 0 0 1 0 17z\" fill=\"currentColor\"/></svg></button><button class=\"ds-leggi\" aria-label=\"Leggi ad alta voce\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\"><path d=\"M4 9.5h3.5L12 5.5v13l-4.5-4H4z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></button></div>",
+      "css": ".ds-a11y{display:flex;gap:6px;align-items:center}.ds-a11y button{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;font-size:15.8px;font-weight:700;min-width:44px;min-height:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #d5e2f1;border-radius:12px;background:#fff;color:#0d2a4a;cursor:pointer}.ds-a11y button:hover{border-color:#1565c0;background:#e6f1fc}.ds-a11y button[aria-pressed=true]{background:#0d2a4a;color:#fff;border-color:#0d2a4a}.ds-gruppo{display:flex}.ds-gruppo button{border-radius:0}.ds-gruppo button+button{margin-left:-1.5px}.ds-gruppo button:first-child{border-radius:12px 0 0 12px}.ds-gruppo button:last-child{border-radius:0 12px 12px 0}.ds-a11y .ds-leggi{border-color:#1565c0;color:#1565c0}.ds-a11y button:focus-visible{outline:4px solid #f0a500;outline-offset:2px}"
+    },
+    {
+      "name": "Esito della verifica",
+      "kind": "custom",
+      "refersTo": "result-red",
+      "description": "Il momento forte: cerchio con icona, titolo, perché, cosa fare. Rosso o verde.",
+      "html": "<div class=\"ds-esito\" role=\"status\"><div class=\"ds-luce\"><svg viewBox=\"0 0 24 24\" width=\"46\" height=\"46\"><path d=\"M6 6l12 12M18 6L6 18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\"/></svg></div><h3>Non comprare</h3><p>Il principio attivo è sildenafil. Il farmaco con sildenafil richiede la ricetta: online non si può vendere, da nessun sito.</p><p><strong>Cosa fare:</strong> parlane con il medico o il farmacista.</p></div>",
+      "css": ".ds-esito{font-family:system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif;font-size:18px;max-width:420px;padding:20px;border:3px solid #b3202a;border-radius:16px;background:#fdecec;color:#0d1b2e;text-align:center}.ds-luce{width:88px;height:88px;margin:0 auto 12px;border-radius:50%;background:#b3202a;color:#fff;display:flex;align-items:center;justify-content:center}.ds-esito h3{margin:0 0 8px;font-size:30.6px;font-weight:800;color:#b3202a}.ds-esito p{text-align:left;line-height:1.5;margin:0 0 10px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Il foglietto spiegato bene",
+    "overview": "VeriMed prende un'informazione ufficiale, fitta e intimidatoria (il foglietto illustrativo, il regime di fornitura, l'elenco dei venditori autorizzati) e la restituisce come la spiegherebbe una persona paziente: carta pulita, una cosa alla volta, la parola giusta al posto giusto. Il sistema è chiaro e luminoso, costruito su un azzurro d'aria e un blu medico, con superfici bianche come fogli appoggiati sul banco.\n\nLa densità è bassa per scelta. Testo grande (base 18px), pulsanti alti, molto spazio tra i gruppi: l'utente di riferimento ha 68 anni e non legge testi lunghi. L'unico momento forte è l'esito della verifica, un cerchio rosso o verde con icona, titolo e spiegazione: tutto il resto è morbido e accogliente perché quel momento risalti. Le onde azzurre sullo sfondo si muovono lentissime e si fermano con \"riduci movimento\".\n\nIl carattere è morbido e accogliente: angoli arrotondati, colori chiari, tono amichevole. Mai allarmistico, mai \"tecnologico\": nessun effetto vetro, nessun gradiente sul testo, nessun bagliore.",
+    "keyCharacteristics": [
+      "Un solo accento cromatico (Blu Medico) per azioni e stato attivo; rosso e verde riservati agli esiti.",
+      "Superfici piatte a riposo, con bordo sottile; l'ombra compare solo quando una carta si solleva.",
+      "Testo grande e regolabile fino al 150%, alto contrasto bianco/nero, lettura ad alta voce.",
+      "Font di sistema: niente font remoti, funziona senza rete.",
+      "Icone SVG disegnate a tratto (2–2.5), mai emoji o simboli Unicode."
+    ],
+    "rules": [
+      {
+        "name": "La regola dell'esito",
+        "body": "Rosso e verde esistono solo per dire un esito (o una sezione di sicurezza). Mai per decorare, mai per un pulsante.",
+        "section": "colors"
+      },
+      {
+        "name": "La regola del colore mai da solo",
+        "body": "Ogni esito è colore + icona + parola + spiegazione. In alto contrasto i colori si spengono e il significato resta.",
+        "section": "colors"
+      },
+      {
+        "name": "La regola del 18",
+        "body": "Il testo base è 18px (html 112.5%) e non si riduce: l'utente può solo ingrandirlo, fino al 150%.",
+        "section": "typography"
+      },
+      {
+        "name": "La regola di un solo livello",
+        "body": "Bordo oppure ombra, mai tutti e due a riposo. Niente carte dentro carte con ombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usare Blu Medico (#1565c0) per l'unica azione principale di ogni schermata.",
+      "**Do** accompagnare ogni esito con icona, parola e spiegazione, oltre al colore.",
+      "**Do** tenere i pulsanti alti almeno 54px (44px per la barra di accessibilità e le chip).",
+      "**Do** disegnare le icone in SVG a tratto, nello stesso stile del simbolo `#i-croce`.",
+      "**Do** fermare ogni movimento con `prefers-reduced-motion` e spegnere le onde in alto contrasto.",
+      "**Do** citare la fonte ufficiale (AIFA, Ministero della Salute) accanto a ogni dato sui medicinali o sui venditori."
+    ],
+    "donts": [
+      "**Don't** usare rosso o verde fuori dagli esiti e dalle sezioni di sicurezza.",
+      "**Don't** usare emoji o simboli Unicode come icone.",
+      "**Don't** mettere bordo e ombra insieme su una carta a riposo, né carte dentro carte con ombra.",
+      "**Don't** usare finestre modali: avvisi e inviti sono note in basso, non bloccanti e chiudibili.",
+      "**Don't** caricare font remoti o ridurre il testo sotto i 18px di base.",
+      "**Don't** usare gradienti sul testo, effetti vetro decorativi, bagliori colorati o bordi laterali colorati spessi."
+    ]
+  }
+}
