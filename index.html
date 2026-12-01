@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VeriMed</title>
+<meta name="description" content="Prima di comprare un farmaco online, controlla se la vendita è legale.">
+<meta name="theme-color" content="#0f4a5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>VeriMed</h1>
+  <p>Controlla prima di comprare un farmaco online.</p>
+</header>
+
+<nav aria-label="Sezioni">
+  <a href="#controlla">Controlla</a>
+  <a href="#palestra">Allenati</a>
+  <a href="#integratori">Farmaco o integratore?</a>
+  <a href="#aiuto">Non lo trovi?</a>
+</nav>
+
+<main>
+  <section id="controlla">
+    <form id="form" novalidate>
+      <label for="annuncio">Incolla l'annuncio o scrivi il nome del farmaco</label>
+      <textarea id="annuncio" rows="5" autocomplete="off"></textarea>
+      <p id="errore" class="errore" role="alert"></p>
+      <label for="sito">Sito che lo vende (se lo sai)</label>
+      <input id="sito" type="text" inputmode="url" autocomplete="off" placeholder="nome-del-sito.it">
+      <button type="submit" class="primario">Controlla</button>
+      <button type="button" id="esempio" class="secondario">Prova con un esempio</button>
+    </form>
+
+    <div id="risultato" class="risultato" hidden tabindex="-1" aria-live="polite">
+      <div class="luce"><span id="r-icona" aria-hidden="true"></span></div>
+      <h2 id="r-titolo"></h2>
+      <p id="r-perche"></p>
+      <p class="fare"><strong>Cosa fare:</strong> <span id="r-fare"></span></p>
+      <div id="scheda" class="scheda" hidden>
+        <h3>Scheda del farmaco</h3>
+        <dl>
+          <dt>Principio attivo</dt><dd id="s-nome"></dd>
+          <dt>A cosa serve</dt><dd id="s-uso"></dd>
+          <dt>Serve la ricetta?</dt><dd id="s-ricetta"></dd>
+        </dl>
+        <p class="nota">Scheda sintetica, non ufficiale. Per il foglietto illustrativo completo usa il servizio "Cerca un farmaco" sul sito di AIFA: <a id="s-link" href="https://www.aifa.gov.it/" target="_blank" rel="noopener">www.aifa.gov.it</a></p>
+      </div>
+      <div id="farmacia-box">
+        <button type="button" id="farmacia" class="secondario">Trova una farmacia vicino a te</button>
+        <p id="farmacia-esito" class="nota" role="status"></p>
+        <a id="farmacia-link" class="bottone primario" target="_blank" rel="noopener" hidden>Apri la mappa delle farmacie</a>
+      </div>
+      <div id="segnala-box" hidden>
+        <button type="button" id="segnala" class="secondario">Prepara la segnalazione</button>
+        <div id="segnala-testo" hidden>
+          <label for="segnala-area">Testo da inviare ad AIFA</label>
+          <textarea id="segnala-area" rows="9" readonly></textarea>
+          <button type="button" id="copia" class="primario">Copia il testo</button>
+          <p class="nota">Le segnalazioni su farmacie online illegali vanno ad AIFA, Ufficio Qualità dei prodotti e contrasto al crimine farmaceutico. Sul sito di AIFA trovi il modulo e l'indirizzo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="palestra" hidden>
+    <h2>Riconosci l'annuncio illecito</h2>
+    <p>Alcuni annunci inventati. Per ognuno, decidi se la vendita è consentita.</p>
+    <div id="p-corpo">
+      <p id="p-num" class="nota"></p>
+      <blockquote id="p-testo"></blockquote>
+      <div class="scelta">
+        <button type="button" id="p-legale" class="secondario">Consentito</button>
+        <button type="button" id="p-illegale" class="secondario">Illecito</button>
+      </div>
+      <p id="p-esito" class="esito" hidden role="status"></p>
+      <button type="button" id="p-avanti" class="primario" hidden>Avanti</button>
+    </div>
+    <div id="p-fine" hidden>
+      <h2 id="p-punti"></h2>
+      <p>La regola da ricordare: se serve la ricetta, online non si può vendere.</p>
+      <button type="button" id="p-ricomincia" class="primario">Ricomincia</button>
+    </div>
+  </section>
+
+  <section id="integratori" hidden>
+    <h2>Farmaco o integratore?</h2>
+    <p>Sembrano simili, ma non sono la stessa cosa.</p>
+    <ul>
+      <li><strong>Un farmaco</strong> cura o previene una malattia. È autorizzato e sulla confezione ha un codice di autorizzazione (AIC).</li>
+      <li><strong>Un integratore</strong> è un alimento. Può integrare la dieta, ma non cura.</li>
+    </ul>
+    <p><strong>Due segnali d'allarme:</strong></p>
+    <ul>
+      <li>un integratore che promette di curare o guarire una malattia;</li>
+      <li>un "integratore" che dichiara di contenere un principio attivo da farmaco.</li>
+    </ul>
+    <p><strong>Cosa fare:</strong> se hai un dubbio su un prodotto, mostralo al farmacista prima di comprarlo.</p>
+  </section>
+
+  <section id="aiuto" hidden>
+    <h2>Il farmaco che ti serve non si trova?</h2>
+    <p>Può succedere che un farmaco nuovo sia approvato in Europa ma non ancora disponibile in Italia. Comprarlo online non è la soluzione: rischi un prodotto falso o conservato male.</p>
+    <p>Esistono strade legali per averlo prima, e passano tutte dal tuo medico:</p>
+    <ul>
+      <li>l'uso compassionevole, con il farmaco fornito gratis dal produttore;</li>
+      <li>l'elenco della Legge 648/96, a carico del Servizio Sanitario;</li>
+      <li>il Fondo AIFA 5% per malattie rare e gravi;</li>
+      <li>la partecipazione a uno studio clinico.</li>
+    </ul>
+    <p><strong>Cosa fare:</strong> chiedi al medico specialista quale di queste strade è possibile nel tuo caso.</p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Hai un dubbio?</strong> Chiedi al tuo medico o al farmacista. Per un'emergenza chiama il <strong>112</strong>.</p>
+  <p class="nota">Prototipo dimostrativo, non commerciale. Non dà consigli medici. Annunci e siti usati negli esempi sono inventati.</p>
+</footer>
+
+<script src="dati.js"></script>
+<script src="regole.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

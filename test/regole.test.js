@@ -1,0 +1,41 @@
+// Esegui con: node test/regole.test.js
+const assert = require("assert");
+const DATI = require("../dati.js");
+const { valuta, trovaDominio } = require("../regole.js")(DATI);
+const colori = new Set();
+
+// 1. Palestra e verifica non devono contraddirsi: verde se e solo se l'annuncio è consentito.
+for (const a of DATI.annunci) {
+  const r = valuta(a.testo, ""); colori.add(r.colore);
+  assert.strictEqual(r.colore === "verde", a.legale, "Incoerenza su: " + a.testo);
+}
+// 2. Con ricetta è sempre rosso, anche se il sito è in elenco.
+let r = valuta("ATORVASTATINA 20 mg", "farmacia-verde-esempio.it");
+assert.strictEqual(r.colore, "rosso"); assert.strictEqual(r.motivo, "ricetta");
+// 3. Senza ricetta: verde solo con sito in elenco. Senza sito o con sito non in elenco: rosso per il venditore.
+assert.strictEqual(valuta("paracetamolo", "www.farmacia-verde-esempio.it").colore, "verde");
+r = valuta("Paracetamolo", ""); assert.strictEqual(r.colore, "rosso"); assert.strictEqual(r.motivo, "venditore");
+assert.strictEqual(valuta("paracetamolo", "super-offerte-esempio.it").motivo, "venditore");
+// 4. Farmaco non riconosciuto: rosso, mai verde, e il testo non dice che è illegale.
+r = valuta("vitamina miracolosa", "farmacia-verde-esempio.it");
+assert.strictEqual(r.colore, "rosso"); assert.strictEqual(r.motivo, "sconosciuto");
+assert.ok(!/illegal|illecit|vietat/i.test(r.perche));
+// 5. Il dominio si legge anche dal testo, senza www.
+assert.strictEqual(trovaDominio("compra su www.super-offerte-esempio.it oggi"), "super-offerte-esempio.it");
+// 6. Regolamento: solo domini simulati nei dati.
+for (const d of DATI.whitelist) assert.ok(d.endsWith("-esempio.it"), "Dominio non simulato: " + d);
+// 7. Principio attivo "misto": verde solo dal venditore in elenco, con l'avviso sulla ricetta.
+const D2 = { principi: [{ nome: "ibuprofene", ricetta: false, misto: true }], whitelist: ["farmacia-verde-esempio.it"], annunci: [] };
+const R2 = require("../regole.js")(D2);
+assert.strictEqual(R2.valuta("ibuprofene", "").colore, "rosso");
+const v = R2.valuta("ibuprofene", "farmacia-verde-esempio.it");
+assert.strictEqual(v.colore, "verde"); assert.ok(/ricetta/.test(v.fare));
+// 8. Per i farmaci esistono solo due colori.
+for (const t of ["", "x", "tramadolo", "ibuprofene parafarmacia-sole-esempio.it"]) colori.add(valuta(t, "").colore);
+assert.deepStrictEqual([...colori].sort(), ["rosso", "verde"]);
+// 9. Un integratore senza principi attivi noti non riceve un verdetto: esito neutro.
+r = valuta("Integratore di magnesio e potassio, 30 bustine", "");
+assert.strictEqual(r.colore, "neutro"); assert.strictEqual(r.motivo, "integratore");
+// 10. Un "integratore" che dichiara un principio attivo con ricetta è rosso.
+assert.strictEqual(valuta("integratore naturale con sildenafil", "").motivo, "ricetta");
+console.log("Tutte le regole passano.");

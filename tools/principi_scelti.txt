@@ -1,0 +1,21 @@
+# Un principio attivo per riga (INN in italiano). Modificate liberamente.
+atorvastatina
+rosuvastatina
+simvastatina
+semaglutide
+sildenafil
+tadalafil
+amoxicillina
+tramadolo
+metformina
+levotiroxina
+omeprazolo
+pantoprazolo
+paracetamolo
+ibuprofene
+ketoprofene
+diclofenac
+cetirizina
+loratadina
+acido acetilsalicilico
+plozasiran

@@ -1,0 +1,33 @@
+# VeriMed
+
+Prima di comprare un farmaco online, incolli l'annuncio e vedi rosso o verde, perché, e cosa fare.
+
+Prototipo per Beautiful Hack (challenge "Cure più veloci e sicure"). Progressive web app statica: nessun server, nessuna registrazione, nessun dato lascia il telefono.
+
+## Provarla
+- In locale: `python3 -m http.server 8000` nella cartella, poi apri http://localhost:8000
+- Pubblica: carica la cartella su GitHub Pages (Settings > Pages > branch main). Serve HTTPS perché sia installabile e funzioni senza rete.
+
+## File
+- `dati.js`: il database locale dell'app (principi attivi, whitelist simulata, annunci della palestra). Le API pubbliche non sono utilizzabili da privati, quindi i dati stanno in questo file. **Dati di esempio da verificare su fonte AIFA.**
+- `regole.js`: regole del semaforo, senza interfaccia.
+- `app.js`: interfaccia, palestra, segnalazione.
+- `test/regole.test.js`: test delle regole (`node test/regole.test.js`).
+- `CLAUDE.md`: istruzioni per continuare lo sviluppo con Claude Code.
+- `sw.js` e `manifest.webmanifest`: installazione e uso senza rete. Cambia `VERSIONE` in `sw.js` a ogni pubblicazione.
+
+## Regole della verifica
+Due soli esiti. Verde solo se tutto torna, altrimenti rosso con il motivo.
+1. Farmaco non riconosciuto: rosso ("non posso confermare").
+2. Il principio attivo richiede la ricetta o è a uso ospedaliero: rosso.
+3. Non richiede la ricetta ma il venditore manca o non è nell'elenco autorizzato: rosso.
+4. Non richiede la ricetta e il venditore è nell'elenco autorizzato: verde.
+
+## Limiti dichiarati
+- La whitelist dei venditori è simulata, con domini `*-esempio.it`. In produzione va usato l'elenco ufficiale del Ministero della Salute.
+- L'elenco dei principi attivi è ridotto e inserito a mano.
+- Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.
+- Solo nomi di principi attivi, nessun marchio.
+
+## Licenza
+Non commerciale: CC BY-NC 4.0 (aggiungere il file LICENSE).

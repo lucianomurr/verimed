@@ -1,0 +1,197 @@
+# VeriMed: istruzioni per Claude Code
+
+Leggi tutto questo file prima di toccare il codice. Contiene il contesto, i vincoli che non si discutono e l'elenco ordinato del lavoro da fare.
+
+## 1. Cos'è
+
+Il nome dell'app è **VeriMed** (con la i, da "verifica"). La funzione principale è la verifica, con due soli esiti: rosso o verde.
+
+Una progressive web app statica. Chi sta per comprare un farmaco online incolla l'annuncio (o scrive il nome del farmaco) e riceve un esito rosso o verde, con il perché e cosa fare.
+
+- **Contesto:** hackathon Beautiful Hack, 1 dicembre 2026, MAXXI Roma. Challenge "Cure più veloci e sicure: accelerare l'accesso alle nuove cure e assicurare l'acquisto di farmaci da canali sicuri, non illegali".
+- **Scadenza:** consegna alle 16:00 di oggi. Obiettivo interno: app pubblica e stabile entro le 14:00, poi solo rifinitura, video e pitch.
+- **Utente principale:** Giorgio, 68 anni, prende farmaci ogni giorno, usa il telefono per i messaggi e poco altro, non legge testi lunghi. Se una schermata funziona per lui, va bene per tutti.
+- **Altri utenti:** Sara (27, compra tutto online), Lucia (45, gestisce i farmaci dei genitori), il farmacista al banco che vuole uno strumento da mostrare al cliente.
+
+## 2. Vincoli del regolamento (violarli significa squalifica)
+
+1. **Non commerciale e open source.** Nessun modello di business, nessuna vendita, nessun link di affiliazione, nessuna pubblicità. Licenza CC BY-NC 4.0.
+2. **Nessun marchio.** Solo nomi dei principi attivi (INN). Mai nomi commerciali di farmaci, mai nomi di aziende farmaceutiche, farmacie o siti reali.
+3. **Non diagnostica.** L'app non interpreta sintomi, non consiglia farmaci, non dice se un farmaco è adatto a qualcuno.
+4. **Accanto a medico e farmacista.** Ogni schermata rimanda a medico, farmacista del SSN e, per le emergenze, al 112. Il piè di pagina con questi contatti non si toglie.
+5. **Nessun dato reale.** Nessun dato sanitario. Annunci e siti di esempio sono inventati e usano solo domini `*-esempio.it`. Non accusare mai siti reali.
+
+Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dillo.
+
+## 3. Vincoli tecnici
+
+- **Nessun backend, nessun framework, nessun passo di build.** HTML, CSS e JavaScript semplici. Deve funzionare aprendo la cartella con un server statico.
+- **Nessuna dipendenza esterna** a runtime: niente CDN, niente font remoti. Deve funzionare senza rete dopo la prima visita.
+- **Nessun dato lascia il telefono.** Niente analytics, niente chiamate di rete con il testo incollato. È un argomento del pitch.
+- **Nessun modello linguistico.** Le regole sono deterministiche e leggibili. Non chiamarle "AI" in nessun testo.
+- **Testi in italiano**, frasi corte, parole comuni, niente gergo regolatorio nelle schermate.
+- **JavaScript compatibile** con browser mobili comuni: niente sintassi sperimentale. `app.js` e `regole.js` usano `var` e funzioni classiche; mantieni lo stile del file che modifichi.
+
+## 4. File
+
+| File | Contenuto |
+|---|---|
+| `index.html` | Pagina unica con quattro sezioni: `#controlla`, `#palestra`, `#integratori`, `#aiuto` |
+| `style.css` | Stile. Testo grande, pulsanti alti almeno 54px, contrasto alto |
+| `dati.js` | Database locale: principi attivi, whitelist simulata, annunci della palestra |
+| `regole.js` | Regole del semaforo, senza interfaccia. Usato dal browser e dai test |
+| `app.js` | Interfaccia: navigazione, semaforo, segnalazione, palestra, registrazione del service worker |
+| `sw.js` | Service worker, prima la rete poi la copia salvata |
+| `manifest.webmanifest`, `icon-*.png` | Installazione come app |
+| `test/regole.test.js` | Test delle regole, si esegue con Node |
+| `tools/converti_aifa.py` | Converte il CSV dell'anagrafica AIFA nei principi attivi per `dati.js` |
+| `tools/principi_scelti.txt` | I principi attivi da estrarre, uno per riga |
+
+## 5. Regole della verifica (in `regole.js`)
+
+**Due soli esiti: rosso o verde. Il giallo non esiste** (deciso dal team il 1 dicembre alle 11:47). Verde solo se tutto torna; in ogni altro caso rosso, con il motivo. Si applicano in quest'ordine:
+
+1. Nessun principio attivo riconosciuto: **rosso**, `motivo: "sconosciuto"`. Il testo dice "non posso confermare", mai "illegale".
+2. Il principio attivo ha `ricetta: true`: **rosso**, `motivo: "ricetta"`, qualunque sia il sito.
+3. `ricetta: false` e dominio assente o non in whitelist: **rosso**, `motivo: "venditore"`.
+4. `ricetta: false` e dominio in whitelist: **verde**, `motivo: "ok"`.
+
+Il rosso ha quindi tre significati diversi: il titolo e il perché devono sempre farlo capire. Non scrivere mai che una vendita è illegale nei casi 1 e 3 senza che sia vero: nel caso 1 non lo sappiamo.
+
+Il pulsante di segnalazione compare solo con `motivo: "ricetta"`, l'unico caso certo.
+
+**Eccezione, gli integratori.** Se il testo parla di un integratore e non contiene principi attivi noti, l'esito è `colore: "neutro"`, `motivo: "integratore"`: non è un verdetto, perché un integratore non è un farmaco e VeriMed verifica solo i farmaci. Se invece un "integratore" dichiara un principio attivo con ricetta, vale la regola 2: rosso. Il team ha chiesto solo rosso e verde per i farmaci: se chiede di togliere anche il neutro, sostituiscilo con il rosso "sconosciuto" e aggiorna i test 9 e 10.
+
+Il dominio si legge dal campo "sito" o, se vuoto, dal testo dell'annuncio. Il confronto ignora maiuscole, accenti e `www.`.
+
+Ogni risultato ha: `colore`, `motivo`, `titolo`, `perche`, `fare`, più `principio` e `dominio` quando disponibili.
+
+## 5 bis. Dati: database locale, nessuna API
+
+Le API pubbliche trovate dal team non sono utilizzabili da privati. Su indicazione dei tutor, tutti i dati stanno in un database locale dentro `dati.js`. Non aggiungere chiamate di rete per recuperare dati.
+
+Schema attuale e campi previsti:
+
+```js
+principi: [{
+  nome: "atorvastatina",      // INN, minuscolo, obbligatorio
+  ricetta: true,               // true = serve la ricetta o uso ospedaliero, obbligatorio
+  uso: "colesterolo",          // poche parole, linguaggio comune
+  misto: true,                 // facoltativo: alcune confezioni richiedono la ricetta, altre no
+  scheda: "https://..."        // facoltativo: link alla scheda ufficiale AIFA, fornito dal team
+}],
+whitelist: ["farmacia-verde-esempio.it"],   // solo domini *-esempio.it
+annunci: [{ testo: "...", legale: false, perche: "..." }]
+```
+
+Importazione dagli Open Data AIFA (deciso dal team il 1 dicembre alle 11:39, solo per la demo):
+
+1. Il team scarica a mano `confezioni_fornitura.csv` da https://www.aifa.gov.it/it/liste-dei-farmaci, sezione "Anagrafica dei farmaci". Il file non è stato ancora visto da nessuno: nomi delle colonne e valori sono da scoprire.
+2. `python3 tools/converti_aifa.py confezioni_fornitura.csv` cerca le colonne del principio attivo e della fornitura, stampa un riepilogo per ogni nome in `tools/principi_scelti.txt` e scrive `tools/principi.json`. Se non trova le colonne, stampa l'intestazione: rilancia con `--col-principio` e `--col-fornitura`.
+3. Fai controllare il riepilogo a una persona del team prima di copiare i dati in `dati.js`. Aggiungi a mano il campo `uso`.
+4. Solo dopo l'importazione, aggiungi nel piè di pagina di `index.html`: "Dati sui medicinali: Open Data AIFA, licenza CC BY 4.0".
+5. Non committare il CSV: contiene nomi commerciali e aziende. Aggiungilo a `.gitignore`.
+
+Un principio attivo con confezioni sia con ricetta sia senza (per esempio per dosaggi diversi) è "misto": `ricetta: false, misto: true`. Un misto dà verde solo dal venditore in elenco, con l'avviso di chiedere conferma al farmacista; altrimenti rosso per il venditore. L'app non distingue i dosaggi.
+
+Regole per i dati:
+- Ogni principio attivo aggiunto deve avere `ricetta` confermato dal team su fonte AIFA.
+- Il campo `scheda` si mostra solo se presente e solo se inizia con `https://`.
+- Se il team fornisce un file JSON esportato da un'altra fonte, convertilo in questo schema invece di cambiare le regole.
+- Niente dati su persone, nessun dato sanitario individuale.
+
+## 6. Comandi
+
+```bash
+python3 -m http.server 8000     # avvio in locale, poi http://localhost:8000
+node test/regole.test.js        # test delle regole: deve stampare "Tutte le regole passano."
+```
+
+Esegui i test dopo ogni modifica a `dati.js` o `regole.js`. Se aggiungi una regola, aggiungi il suo test.
+
+**Pubblicazione:** GitHub Pages dal branch principale (Settings > Pages). Serve HTTPS perché il service worker si registri. A ogni pubblicazione aumenta `VERSIONE` in `sw.js` e, se aggiungi file, inseriscili nell'elenco `FILE`.
+
+## 7. Stato
+
+**Fatto e verificato con i test:** le quattro regole con i due soli esiti, la coerenza tra palestra e semaforo, il controllo che la whitelist contenga solo domini simulati.
+
+**Scritto ma mai provato in un browser:** tutta l'interfaccia, compresi la scheda del farmaco, il pulsante "Trova una farmacia vicino a te" (geolocalizzazione e link a una mappa aperta), la sezione sugli integratori, l'installazione come app, l'uso senza rete. La prima cosa da fare è aprirla e correggere quello che non funziona.
+
+**Dati non verificati:** i nove principi attivi in `dati.js` e il loro campo `ricetta` sono stati inseriti a memoria. Non considerarli affidabili.
+
+## 8. Lavoro da fare, in ordine
+
+Fai un punto alla volta. Dopo ognuno, verifica e fermati a riferire.
+
+1. **Prova in browser.** Avvia in locale, percorri le quattro sezioni, prova il pulsante della farmacia con e senza permesso di posizione, controlla la console. Correggi gli errori. Criterio: nessun errore in console, ogni pulsante fa quello che dice.
+2. **Prova a larghezza telefono (360px).** Criterio: nessuno scorrimento orizzontale, il risultato del semaforo si vede senza scorrere dopo aver premuto "Controlla".
+3. **Controlla le parole.** Il rosso copre tre casi diversi (ricetta, venditore non in elenco, farmaco non riconosciuto). Verifica che titolo e spiegazione li distinguano bene, e che la palestra usi le stesse parole.
+4. **Dati.** Importa i principi attivi dagli Open Data AIFA con la procedura della sezione 5 bis. Sostituisci quelli di esempio. Non aggiungerne di tuoi senza una fonte indicata dal team.
+5. **Segnalazione.** Chiedi al team quale canale AIFA può usare un cittadino (l'indirizzo noto è una casella PEC). Solo dopo la conferma, mostra l'indirizzo come testo. Non usare `mailto:` come unica via.
+6. **Palestra: prima e dopo.** A fine quiz mostra il punteggio e la regola da ricordare (già presente). Se avanza tempo: salva il miglior punteggio in `localStorage`, con `try/catch`.
+7. **Pubblicazione e prova di installazione** su un telefono Android e uno iPhone. Criterio: si apre dal link, si aggiunge alla schermata Home, si riapre in modalità aereo.
+8. **Solo se tutto il resto è fatto:** lista illustrata per controllare la confezione (codice Data Matrix, sigillo integro, bollino con codice AIC), come quarta sezione statica.
+
+## 8 bis. Funzioni decise dal team e loro stato
+
+| Funzione | Stato |
+|---|---|
+| Verifica di un annuncio o sito, rosso o verde | Scritta, test superati |
+| Farmacia vicina | Scritta: chiede la posizione al telefono e apre una ricerca su OpenStreetMap. VeriMed non riceve né salva la posizione |
+| Scheda del farmaco | Scritta in forma minima: principio attivo, a cosa serve, serve la ricetta, rimando ad AIFA. Nessun testo medico scritto da noi |
+| Farmaco o integratore | Scritta: sezione fissa, esito neutro nella verifica, un annuncio in palestra. Le definizioni vanno rilette sulle pagine del Ministero della Salute |
+| Scheda leggibile del foglietto illustrativo | Da fare solo per i 2 o 3 principi attivi della demo, con testo fornito dal team e controllato da un farmacista. Mai generata in automatico |
+| Foto della confezione | Rinviata, solo nel pitch come sviluppo futuro |
+| Area privata, login, allergie | Rinviati: dati sanitari e regola "non diagnostica" |
+
+Descrizione inviata al programma dell'hackathon: verifica dell'attendibilità di un sito di vendita, ricerca di una farmacia autorizzata, informazioni comprensibili sul medicinale. Queste tre cose devono funzionare in demo.
+
+## 9. Accessibilità (è un criterio della giuria)
+
+- Il colore non è mai l'unico segnale: ogni esito ha icona, parola e spiegazione.
+- Tutti i campi hanno una `label`. Gli errori sono testo accanto al campo, non `alert()`.
+- Tutto si usa da tastiera, con il fuoco visibile.
+- Il risultato è in una regione `aria-live`.
+- Dimensione minima del testo: quella attuale. Non ridurla.
+- Una cosa per schermata. Niente menu nascosti, niente finestre modali.
+
+## 10. Cosa non fare
+
+- Non aggiungere React, Vue, Tailwind, bundler o TypeScript.
+- Non aggiungere login, account, database o chiamate a servizi esterni.
+- Non aggiungere l'analisi di immagini, foto o screenshot: la foto della confezione è rinviata (serve un server, e sulla confezione c'è un marchio).
+- Non riscrivere file che funzionano per "migliorarne lo stile".
+- Non inventare statistiche, indirizzi, norme o regimi di fornitura. Se un dato manca, chiedilo.
+- Non scrivere testi che promettono sicurezza ("sito sicuro", "farmaco garantito"). Il verde significa solo "vendita consentita secondo le nostre due regole".
+
+## 11. Limiti da dichiarare, anche nel README e nel pitch
+
+- La whitelist è simulata. In produzione si userebbe l'elenco ufficiale dei venditori autorizzati del Ministero della Salute.
+- L'elenco dei principi attivi è piccolo e compilato a mano. In produzione verrebbe dalle banche dati AIFA.
+- Le regole sulla vendita online vanno rilette sulla pagina del Ministero della Salute e sul D.Lgs. 17/2014: durante la preparazione non è stato possibile leggerle direttamente.
+
+## 12. Numeri per i testi e il pitch
+
+Usa solo questi, con la fonte. Non arrotondare in modo diverso.
+
+- 69% degli utenti internet intervistati in Italia ha comprato farmaci online. Il campione era di persone che già conoscevano l'acquisto online: non scrivere "il 69% degli italiani".
+- 85% ha visto almeno un annuncio di farmaci online.
+- Solo il 43% degli annunci illeciti viene riconosciuto in Italia.
+- 73% sa che online si possono vendere solo i farmaci senza ricetta.
+- Le persone anziane riconoscono peggio gli annunci illegali; i più giovani si fidano meno di medico e farmacista.
+- In Italia online si comprano soprattutto antinfluenzali, poi farmaci per dolore cronico e colesterolo.
+
+Fonte: AIFA, progetto CAPSULE (Transcrime, Università Cattolica), rilevazione gennaio 2024, pubblicato il 3 luglio 2024.
+https://www.aifa.gov.it/-/farmaci-contraffatti-sei-annunci-online-illeciti-su-dieci-non-vengono-riconosciuti
+
+Altre fonti utili:
+- AIFA, contrasto al crimine farmaceutico: https://www.aifa.gov.it/it/web/guest/contrasto-al-crimine-farmaceutico
+- Ministero della Salute, vendita online di medicinali senza ricetta: https://www.salute.gov.it/new/it/tema/farmacie/autorizzazione-alla-vendita-line/
+- D.Lgs. 19 febbraio 2014, n. 17: https://www.gazzettaufficiale.it/eli/id/2014/03/07/14G00027/sg
+
+## 13. Come lavorare con il team
+
+- Il tempo è poco: proponi sempre la soluzione più semplice che funziona.
+- Prima di una modifica che tocca più di un file, di' in una riga cosa farai.
+- Se qualcosa non è verificabile (per esempio l'installazione su iPhone), dillo invece di darlo per fatto.
+- I messaggi di commit in italiano, una riga, al presente.
