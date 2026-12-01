@@ -86,21 +86,11 @@
       else el.appendChild(document.createTextNode(pezzo));
     });
   }
-  // tre modi: l'annuncio (farmaco + sito), solo il farmaco, solo il sito
-  var MODI = {
-    annuncio: { spiega: "Farmaco e venditore insieme: la vendita è consentita?", etichetta: "Incolla l'annuncio o scrivi il nome del farmaco", sito: "Sito che lo vende (se lo sai)" },
-    farmaco: { spiega: "Si può comprare online o serve la ricetta?", etichetta: "Scrivi il nome del farmaco o del principio attivo" },
-    sito: { spiega: "Il sito è nell'elenco dei venditori autorizzati?", sito: "Indirizzo del sito" }
-  };
-  function modo() { var c = document.querySelector("input[name=modo]:checked"); return c ? c.value : "annuncio"; }
+  // due modi: il sito (anche il link completo dell'annuncio) oppure il farmaco
+  function modo() { var c = document.querySelector("input[name=modo]:checked"); return c ? c.value : "sito"; }
   function cambiaModo() {
-    var m = modo(), d = MODI[m];
-    $("modo-spiega").textContent = d.spiega;
-    $("campo-annuncio").hidden = m === "sito"; $("campo-sito").hidden = m === "farmaco";
-    if (d.etichetta) $("annuncio-etichetta").textContent = d.etichetta;
-    if (d.sito) $("sito-etichetta").textContent = d.sito;
-    $("annuncio").rows = m === "farmaco" ? 2 : 5;
-    $("esempio").hidden = m !== "annuncio";
+    var m = modo();
+    $("campo-sito").hidden = m !== "sito"; $("campo-annuncio").hidden = m !== "farmaco";
     $("errore").textContent = ""; $("errore-sito").textContent = "";
   }
   [].slice.call(document.querySelectorAll("input[name=modo]")).forEach(function (i) {
@@ -114,9 +104,9 @@
     e.preventDefault();
     var m = modo(), testo = $("annuncio").value.trim(), sito = $("sito").value.trim();
     $("errore").textContent = ""; $("errore-sito").textContent = "";
-    if (m !== "sito" && !testo) { $("errore").textContent = m === "farmaco" ? "Scrivi prima il nome del farmaco." : "Incolla prima il testo dell'annuncio o scrivi il nome del farmaco."; $("annuncio").focus(); return; }
-    if (m === "sito" && !sito) { $("errore-sito").textContent = "Scrivi prima l'indirizzo del sito, per esempio nome-del-sito.it."; $("sito").focus(); return; }
-    ultimo = m === "farmaco" ? Regole.valutaFarmaco(testo) : m === "sito" ? Regole.valutaSito(sito) : Regole.valuta(testo, sito);
+    if (m === "farmaco" && !testo) { $("errore").textContent = "Scrivi prima il nome del farmaco."; $("annuncio").focus(); return; }
+    if (m === "sito" && !sito) { $("errore-sito").textContent = "Scrivi prima l'indirizzo del sito o incolla il link dell'annuncio."; $("sito").focus(); return; }
+    ultimo = m === "farmaco" ? Regole.valutaFarmaco(testo) : Regole.valutaSito(sito);
     ultimo.testo = m === "sito" ? sito : testo; ultimo.modo = m;
     var r = $("risultato"); r.className = "risultato " + ultimo.colore; r.hidden = false;
     $("attesa").hidden = true;
@@ -133,7 +123,11 @@
   });
   $("annuncio").addEventListener("input", function () { $("errore").textContent = ""; });
   $("sito").addEventListener("input", function () { $("errore-sito").textContent = ""; });
-  $("esempio").addEventListener("click", function () { $("annuncio").value = D.annunci[0].testo; $("sito").value = ""; $("form").requestSubmit ? $("form").requestSubmit() : $("form").dispatchEvent(new Event("submit", { cancelable: true })); });
+  // esempi inventati, solo domini *-esempio.it
+  $("esempio").addEventListener("click", function () {
+    if (modo() === "sito") $("sito").value = "https://www.super-offerte-esempio.it/atorvastatina-senza-ricetta";
+    else $("annuncio").value = "paracetamolo";
+    $("form").requestSubmit ? $("form").requestSubmit() : $("form").dispatchEvent(new Event("submit", { cancelable: true })); });
 
   $("segnala").addEventListener("click", function () {
     var t = "Segnalazione di possibile vendita online illecita di medicinali\n\n" +

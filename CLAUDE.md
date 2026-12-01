@@ -60,11 +60,12 @@ Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dill
 
 Il rosso ha quindi tre significati diversi: il titolo e il perché devono sempre farlo capire. Non scrivere mai che una vendita è illegale nei casi 1 e 3 senza che sia vero: nel caso 1 non lo sappiamo.
 
-Il pulsante di segnalazione compare solo con `motivo: "ricetta"`, l'unico caso certo. In "Solo il farmaco" non compare: non c'è un annuncio da segnalare.
+Il pulsante di segnalazione compare solo con `motivo: "ricetta"`, l'unico caso certo. Nella scheda "Il farmaco" non compare: non c'è un annuncio da segnalare.
 
-**Verifica esclusiva (deciso dal team il 1 dicembre).** Oltre all'annuncio, l'utente può controllare solo una delle due cose:
+**Due schede nella verifica (deciso dal team il 1 dicembre): "Il sito" e "Il farmaco".** Niente più campo unico per l'annuncio.
+- `valutaSito(sito)`: accetta anche il link completo dell'annuncio. Se nel percorso del link c'è un farmaco riconosciuto, valgono le regole 1-4 qui sopra (`valuta`), quindi la ricetta prima del sito (test 18). Altrimenti: in whitelist verde "Venditore autorizzato" (con nome e comune se è in `farmacie.js`); fuori elenco rosso "Sito non nel nostro elenco", mai "non autorizzato"; senza dominio rosso "Manca il sito del venditore". Test 17.
 - `valutaFarmaco(testo)`: sconosciuto rosso; `ricetta: true` rosso "Non si compra online"; altrimenti verde "Si può comprare online", `motivo: "online"`, solo da farmacie autorizzate, con rimando a "Trova una farmacia" (pulsante primario). Integratore neutro. Test 16.
-- `valutaSito(sito)`: in whitelist verde "Venditore autorizzato" (con nome e comune se è in `farmacie.js`); fuori elenco rosso "Sito non nel nostro elenco", mai "non autorizzato"; senza dominio rosso "Manca il sito del venditore". Test 17.
+- `valuta(testo, sito)` resta per la palestra e per "Info sul medicinale".
 
 Nei testi delle regole `*parola*` diventa grassetto (`app.js`, senza `innerHTML`).
 

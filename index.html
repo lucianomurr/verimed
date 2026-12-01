@@ -123,7 +123,7 @@
         <span class="carta-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>
         <span class="carta-testo">
           <span class="carta-titolo">Verifica un annuncio</span>
-          <span class="carta-desc">Controlla l'annuncio, solo il farmaco o solo il sito: ti diciamo se la vendita è consentita.</span>
+          <span class="carta-desc">Controlla il sito che vende o il farmaco: ti diciamo se la vendita è consentita.</span>
         </span>
         <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
       </a>
@@ -184,21 +184,21 @@
           <fieldset class="modi">
             <legend>Cosa vuoi controllare?</legend>
             <div class="modi-scelte">
-              <input type="radio" name="modo" id="modo-annuncio" value="annuncio" checked><label for="modo-annuncio">L'annuncio</label>
-              <input type="radio" name="modo" id="modo-farmaco" value="farmaco"><label for="modo-farmaco">Solo il farmaco</label>
-              <input type="radio" name="modo" id="modo-sito" value="sito"><label for="modo-sito">Solo il sito</label>
+              <input type="radio" name="modo" id="modo-sito" value="sito" checked><label for="modo-sito">Il sito</label>
+              <input type="radio" name="modo" id="modo-farmaco" value="farmaco"><label for="modo-farmaco">Il farmaco</label>
             </div>
-            <p id="modo-spiega" class="nota">Farmaco e venditore insieme: la vendita è consentita?</p>
           </fieldset>
-          <div id="campo-annuncio">
-            <label for="annuncio" id="annuncio-etichetta">Incolla l'annuncio o scrivi il nome del farmaco</label>
-            <textarea id="annuncio" rows="5" autocomplete="off"></textarea>
-            <p id="errore" class="errore" role="alert"></p>
-          </div>
           <div id="campo-sito">
-            <label for="sito" id="sito-etichetta">Sito che lo vende (se lo sai)</label>
-            <input id="sito" type="text" inputmode="url" autocomplete="off" placeholder="nome-del-sito.it">
+            <label for="sito">Indirizzo del sito o link dell'annuncio</label>
+            <input id="sito" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nome-del-sito.it" aria-describedby="sito-aiuto">
+            <p id="sito-aiuto" class="nota">Puoi incollare anche il <strong>link completo dell'annuncio</strong> che hai trovato: se nel link c'è il nome del farmaco, controlliamo anche quello.</p>
             <p id="errore-sito" class="errore" role="alert"></p>
+          </div>
+          <div id="campo-annuncio" hidden>
+            <label for="annuncio">Nome del farmaco o del principio attivo</label>
+            <input id="annuncio" type="text" autocomplete="off" placeholder="per esempio: paracetamolo" aria-describedby="farmaco-aiuto">
+            <p id="farmaco-aiuto" class="nota">Ti diciamo se <strong>si può comprare online</strong> o se <strong>serve la ricetta</strong>. Il principio attivo è sulla confezione, sotto il nome.</p>
+            <p id="errore" class="errore" role="alert"></p>
           </div>
           <button type="submit" class="primario">Controlla</button>
           <button type="button" id="esempio" class="secondario">Prova con un esempio</button>
@@ -209,12 +209,12 @@
         <div id="attesa" class="pannello attesa">
           <h3>Come decidiamo</h3>
           <ul class="regole">
-            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il farmaco <strong>richiede la ricetta</strong>: online non si può vendere, da nessun sito.</span></li>
-            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se il venditore <strong>non è nel nostro elenco</strong> dei venditori autorizzati.</span></li>
+            <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Il sito:</strong> verde se è <strong>nell'elenco dei venditori autorizzati</strong>, rosso se non c'è.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Il link:</strong> rosso se nomina un farmaco che <strong>richiede la ricetta</strong>, da qualunque sito.</span></li>
+            <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Il farmaco:</strong> verde se <strong>si può comprare online</strong>, rosso se <strong>serve la ricetta</strong>.</span></li>
             <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se <strong>non riconosciamo il farmaco</strong>: non possiamo confermare la vendita.</span></li>
-            <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Verde</strong> solo se il farmaco è <strong>senza ricetta</strong> e il venditore è <strong>nell'elenco</strong>.</span></li>
           </ul>
-          <p class="nota">Il controllo avviene sul tuo telefono: il testo che incolli <strong>non viene inviato a nessuno</strong>.</p>
+          <p class="nota">Il controllo avviene sul tuo telefono: quello che scrivi <strong>non viene inviato a nessuno</strong>.</p>
         </div>
 
         <div id="risultato" class="risultato" hidden tabindex="-1" aria-live="polite">

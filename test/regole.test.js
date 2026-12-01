@@ -90,4 +90,9 @@ assert.ok(!/non è autorizzat|illegal/i.test(fuori.perche + fuori.fare));
 assert.strictEqual(R4.valutaSito("boh").titolo, "Manca il sito del venditore");
 // i testi non promettono sicurezza
 for (const e of [R4.valutaSito(FARMACIE[0].sito), R4.valutaFarmaco("paracetamolo")]) assert.ok(!/sicur|garantit/i.test(e.titolo + e.perche + e.fare));
+// 18. Link completo dell'annuncio nel campo del sito: il farmaco nel link conta, la ricetta prima del sito.
+assert.strictEqual(R4.valutaSito("https://www.super-offerte-esempio.it/atorvastatina-senza-ricetta").motivo, "ricetta");
+assert.strictEqual(R4.valutaSito("https://www." + FARMACIE[0].sito + "/prodotti/paracetamolo-500").colore, "verde");
+assert.strictEqual(R4.valutaSito("https://super-offerte-esempio.it/ibuprofene-400").titolo, "Non comprare qui");
+assert.strictEqual(R4.valutaSito("https://www." + FARMACIE[0].sito + "/carrello?id=42").titolo, "Venditore autorizzato");
 console.log("Tutte le regole passano.");

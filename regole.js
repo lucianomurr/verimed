@@ -80,6 +80,8 @@
     // Solo il sito: è nell'elenco dei venditori autorizzati? Non guarda il farmaco.
     function valutaSito(sito) {
       var dominio = trovaDominio(sito);
+      // link completo dell'annuncio: se nomina un farmaco, valgono le regole dell'annuncio (la ricetta prima del sito)
+      if (dominio && riconosci(norm(sito).replace(/^[a-z]+:\/\/[^\/]+/, "")).p) return valuta(sito, sito);
       if (!dominio) return { colore: "rosso", motivo: "venditore", titolo: "Manca il sito del venditore", dominio: "",
         perche: "Non trovo un indirizzo come nome-del-sito.it, quindi *non posso controllare* chi vende.",
         fare: "Copia l'indirizzo dalla barra del browser e premi di nuovo Controlla." };

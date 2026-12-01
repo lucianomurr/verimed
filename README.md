@@ -7,7 +7,7 @@
 Prototipo per Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "Cure più veloci e sicure". Progressive web app statica: nessun server, nessuna registrazione, nessun dato lascia il telefono.
 
 ## Cosa fa
-- **Verifica:** l'annuncio intero (farmaco + venditore), solo il farmaco (si compra online o serve la ricetta?) o solo il sito (è nell'elenco dei venditori autorizzati?).
+- **Verifica:** il sito (anche incollando il link completo dell'annuncio: è nell'elenco dei venditori autorizzati? il farmaco nel link richiede la ricetta?) oppure il farmaco (si compra online o serve la ricetta?).
 - **Trova farmacia:** le farmacie e parafarmacie autorizzate alla vendita online più vicine, con "Portami qui" su Google Maps. La distanza si calcola sul telefono.
 - **Info sul medicinale:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo e atorvastatina, il foglietto in parole semplici.
 - **Allenati:** riconoscere gli annunci illeciti. **Farmaco o integratore?** e **Non lo trovi?**: pagine informative.
@@ -64,17 +64,14 @@ flowchart LR
 Flusso di una verifica: l'utente scrive il testo, `regole.js` riconosce il principio attivo (anche dal nome commerciale, che non viene mai mostrato), legge il dominio e lo confronta con l'elenco dei venditori, poi restituisce `colore`, `motivo`, `titolo`, `perche`, `fare`. `app.js` mostra l'esito in una regione `aria-live` e, se c'è, la scheda del farmaco.
 
 ## Regole della verifica
-Due soli esiti per i farmaci, rosso o verde; "neutro" solo per gli integratori.
+Due schede, due soli esiti per i farmaci (rosso o verde); "neutro" solo per gli integratori.
 
-**Annuncio** (farmaco + venditore). Verde solo se tutto torna:
-1. Farmaco non riconosciuto: rosso ("non posso confermare").
-2. Il principio attivo richiede la ricetta o è a uso ospedaliero: rosso.
-3. Non richiede la ricetta ma il venditore manca o non è nell'elenco autorizzato: rosso.
-4. Non richiede la ricetta e il venditore è nell'elenco autorizzato: verde.
+**Il sito** (indirizzo o link completo dell'annuncio):
+1. Se il link nomina un farmaco che richiede la ricetta: rosso, da qualunque sito.
+2. Se il link nomina un farmaco senza ricetta: verde solo se il venditore è nell'elenco autorizzato, altrimenti rosso.
+3. Senza farmaco nel link: verde se il sito è nell'elenco ("venditore autorizzato"), rosso se non c'è ("non nel nostro elenco", mai "non autorizzato").
 
-**Solo il farmaco:** con ricetta rosso ("non si compra online"); senza ricetta verde, solo da farmacie autorizzate, con rimando a "Trova farmacia".
-
-**Solo il sito:** nell'elenco verde ("venditore autorizzato"); fuori elenco rosso ("non nel nostro elenco", mai "non autorizzato").
+**Il farmaco:** non riconosciuto rosso ("non posso confermare"); con ricetta rosso ("non si compra online"); senza ricetta verde, solo da farmacie autorizzate, con rimando a "Trova farmacia".
 
 ## Provarla in locale
 ```bash
