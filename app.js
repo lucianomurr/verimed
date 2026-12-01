@@ -140,10 +140,10 @@
   $("form-med").addEventListener("submit", function (e) {
     e.preventDefault();
     var testo = $("med-nome").value.trim();
-    if (!testo) { $("med-errore").textContent = "Scrivi prima il nome del principio attivo."; $("med-nome").focus(); return; }
+    if (!testo) { $("med-errore").textContent = "Scrivi prima il nome del farmaco o del principio attivo."; $("med-nome").focus(); return; }
     var p = principioDi(valuta(testo, "").principio);
     ultimoMed = p || null;
-    $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel nostro elenco. Scrivi il principio attivo, non il nome commerciale, oppure chiedi al farmacista.";
+    $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel nostro elenco. Prova con il principio attivo, scritto sulla confezione sotto il nome, oppure chiedi al farmacista.";
     mostraScheda(ultimoMed, "posto-scheda-med");
     if (p) { $("scheda").scrollIntoView({ behavior: "smooth", block: "start" }); }
     else $("med-nome").focus();

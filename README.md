@@ -11,6 +11,7 @@ Prototipo per Beautiful Hack (challenge "Cure più veloci e sicure"). Progressiv
 ## File
 - `dati.js`: il database locale dell'app: 19 principi attivi dagli Open Data AIFA, whitelist simulata per gli annunci della palestra, annunci inventati. Le API pubbliche non sono utilizzabili da privati, quindi i dati stanno in questo file.
 - `farmacie.js`: 20 venditori online autorizzati dall'elenco ufficiale del Ministero della Salute, con coordinate.
+- `nomi.js`: nomi commerciali -> principio attivo, dall'anagrafica AIFA (`tools/nomi_commerciali.py`). Serve solo a riconoscere quello che scrive l'utente: l'app risponde sempre con il principio attivo e non suggerisce mai farmaci o marchi.
 - `tools/converti_aifa.py`: estrae i principi attivi dall'anagrafica AIFA.
 - `regole.js`: regole del semaforo, senza interfaccia.
 - `app.js`: interfaccia, palestra, segnalazione.

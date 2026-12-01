@@ -59,4 +59,17 @@ assert.strictEqual(R3.valuta("vitamina miracolosa", sito).motivo, "sconosciuto")
 // 14. I tre rossi hanno titoli diversi: farmaco sconosciuto, sito mancante, sito non in elenco.
 const titoli = new Set([valuta("vitamina", "").titolo, valuta("paracetamolo", "").titolo, valuta("paracetamolo", "super-offerte-esempio.it").titolo]);
 assert.strictEqual(titoli.size, 3);
+// 15. Nomi commerciali scritti dall'utente: si riconoscono, ma la risposta nomina solo il principio attivo.
+const NOMI = require("../nomi.js");
+const R4 = require("../regole.js")(DATI, FARMACIE, NOMI);
+for (const [marchio, principio] of Object.entries(NOMI).slice(0, 50)) {
+  const e = R4.valuta(marchio + " 500 mg", sito);
+  assert.strictEqual(e.principio, principio, marchio);
+  assert.ok(!new RegExp("\\b" + marchio + "\\b", "i").test(e.titolo + " " + e.perche + " " + e.fare), "Nome commerciale nella risposta: " + marchio);
+}
+// a parola intera: un nome dentro un'altra parola non conta
+const unNome = Object.keys(NOMI).find(k => !k.includes(" "));
+assert.strictEqual(R4.valuta("x" + unNome + "x", sito).motivo, "sconosciuto");
+// gli annunci della palestra restano coerenti anche con i nomi commerciali attivi
+for (const a of DATI.annunci) assert.strictEqual(R4.valuta(a.testo, "").colore === "verde", a.legale, a.testo);
 console.log("Tutte le regole passano.");
