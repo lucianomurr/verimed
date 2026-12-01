@@ -48,7 +48,7 @@ Nato per l'hackathon Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "C
 
 ## Evidence on Hand
 
-- Dati: `dati.js` (20 principi attivi da Open Data AIFA), `farmacie.js` (20 venditori dall'elenco del Ministero), `nomi.js` (nomi commerciali, solo per il riconoscimento), foglietti AIFA di paracetamolo e atorvastatina con sintesi in `foglietti/sintesi_bozza.md`.
+- Dati: `dati.js` (20 principi attivi da Open Data AIFA), `farmacie.js` (20 venditori dall'elenco del Ministero), `nomi.js` (nomi commerciali, solo per il riconoscimento), foglietti AIFA di paracetamolo, atorvastatina e tirzepatide con sintesi in `foglietti/sintesi_bozza.md`.
 - Numeri per testi e pitch: solo quelli in `CLAUDE.md` sezione 12 (AIFA, progetto CAPSULE, 2024), con la fonte.
 - Assenti, da non inventare: testimonianze, utenti reali, statistiche d'uso, partner, regimi di fornitura senza fonte AIFA.
 

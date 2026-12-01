@@ -81,3 +81,37 @@ AIFA, LINK_FI: `organizzazione/813/farmaci/40234/stampati?ts=FI`
 2. Il link al foglietto nell'app: quello di una singola confezione equivalente (scarica un PDF,
    con il nome del prodotto dentro) oppure la ricerca generica sul sito AIFA.
 3. Un terzo principio attivo per la demo? Proposta: ibuprofene, il caso "misto".
+
+---
+
+## Tirzepatide
+
+Fonte: foglio illustrativo ufficiale, con obbligo di ricetta (in parte limitativa: centri
+ospedalieri o specialisti). Documento reso disponibile da AIFA l'11/02/2026. Il documento contiene
+più foglietti, uno per ogni forma: la sintesi segue quello della penna preriempita.
+AIFA, LINK_FI: `organizzazione/1230/farmaci/50357/stampati?ts=FI`
+
+Le frasi sono identiche a quelle in `dati.js`.
+
+**A cosa serve**
+- Cura il diabete di tipo 2 negli adulti e nei ragazzi dai 10 anni in su: abbassa lo zucchero nel sangue quando è alto. *(par. 1)*
+- Negli adulti con obesità, o con sovrappeso e altri problemi di salute legati al peso, aiuta a mangiare meno e a perdere peso, insieme a dieta e attività fisica. *(par. 1)*
+- Si fa con un'iniezione sotto la pelle, una volta alla settimana. *(par. 3)*
+- **Serve la ricetta:** il medico decide la dose e quando aumentarla. *(par. 3)*
+
+**Attenzione**
+- È prescritto solo per te: non darlo ad altre persone. *(apertura del foglietto)*
+- Prima di iniziare, parla con il medico se hai avuto una pancreatite, se hai gravi problemi di digestione o problemi agli occhi dovuti al diabete. *(par. 2, "Avvertenze e precauzioni")*
+- Se usi anche insulina o alcuni altri farmaci per il diabete, lo zucchero può scendere troppo: mal di testa, sonnolenza, debolezza, fame, confusione, battito veloce, sudore. Con questi segni non guidare. Chiedi al medico come comportarti. *(par. 2, "Guida di veicoli" e par. 4)*
+- All'inizio sono frequenti nausea, diarrea e vomito: bevi molti liquidi per non disidratarti. *(par. 2 e 4)*
+- Non usarlo in gravidanza e, durante la cura, usa un metodo per non rimanere incinta. Se allatti, parlane con il medico. *(par. 2, "Gravidanza" e "Allattamento")*
+- Se devi fare un intervento con anestesia, di' al medico che lo usi. *(par. 2)*
+- Se dimentichi una dose, segui il foglietto della tua confezione. Non fare mai una dose doppia. Non cambiare la dose e non smettere la cura senza sentire il medico. *(par. 3)*
+
+**Chiama subito il medico se**
+- hai un dolore forte allo stomaco che non passa e arriva fino alla schiena: può essere un'infiammazione del pancreas. *(par. 4, effetti gravi)*
+- ne hai usato più del dovuto. *(par. 3)*
+- compaiono segni di allergia grave: gonfiore di labbra, lingua o gola, fatica a respirare o a deglutire, battito veloce. In questo caso chiama il 112. *(par. 4, effetti gravi)*
+
+**Come conservarlo**
+- In frigorifero, senza congelarlo (se si è congelato, non usarlo), nella confezione originale per proteggerlo dalla luce. Fuori dal frigorifero si può tenere sotto i 30 °C per al massimo 21 giorni in tutto, poi va eliminato. Non usarlo se è torbido, ha cambiato colore o la penna è danneggiata. Tienilo fuori dalla vista e dalla portata dei bambini. *(par. 5)*

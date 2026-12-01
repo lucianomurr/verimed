@@ -9,7 +9,7 @@ Prototipo per Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "Cure pi�
 ## Cosa fa
 - **Verifica:** il sito (anche incollando il link completo dell'annuncio: è nell'elenco dei venditori autorizzati? il farmaco nel link richiede la ricetta?) oppure il farmaco (si compra online o serve la ricetta?).
 - **Trova una farmacia:** le farmacie e parafarmacie autorizzate alla vendita online più vicine, con "Portami qui" su Google Maps. La distanza si calcola sul telefono.
-- **Info sul farmaco:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo e atorvastatina, il foglietto in parole semplici.
+- **Info sul farmaco:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo, atorvastatina e tirzepatide, il foglietto in parole semplici.
 - **Allenati:** riconoscere gli annunci illeciti. **Farmaco o integratore?** e **Non lo trovi?**: pagine informative.
 - **Accessibilità:** testo fino al 150%, alto contrasto, modalità "Più leggibile", lettura ad alta voce, uso da tastiera, nessuna finestra modale.
 
@@ -93,7 +93,7 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 ## Limiti dichiarati
 - L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco del Ministero della Salute: un sito che non c'è risulta "non nel mio elenco", non "non autorizzato". In produzione va usato l'elenco completo.
 - L'elenco dei principi attivi è ridotto (20), estratto dagli Open Data AIFA. L'app non distingue i dosaggi: per i principi "misti" rimanda al farmacista.
-- La sintesi dei foglietti (paracetamolo, atorvastatina) non è stata controllata da un farmacista.
+- La sintesi dei foglietti (paracetamolo, atorvastatina, tirzepatide) non è stata controllata da un farmacista.
 - Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.
 - Solo nomi di principi attivi, nessun marchio.
 
