@@ -48,6 +48,8 @@ Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dill
 | `test/regole.test.js` | Test delle regole, si esegue con Node |
 | `tools/converti_aifa.py` | Converte il CSV dell'anagrafica AIFA nei principi attivi per `dati.js` |
 | `tools/principi_scelti.txt` | I principi attivi da estrarre, uno per riga |
+| `.claude/skills/verimed/` | Skill di Claude Code: `verimed.cjs` usa gli stessi file dell'app per verificare sito o farmaco e cercare farmacie da riga di comando. Se cambi le regole o i testi, la skill si aggiorna da sola |
+| `.claude/agents/copywriter-it.md` | Agente che rivede i testi italiani |
 
 ## 5. Regole della verifica (in `regole.js`)
 

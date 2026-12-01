@@ -97,6 +97,16 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 - Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.
 - Solo nomi di principi attivi, nessun marchio.
 
+## Usare VeriMed da Claude Code
+Il progetto contiene una skill di Claude Code in `.claude/skills/verimed/`. Aprendo la cartella con Claude Code basta chiedere, per esempio, "posso comprare il paracetamolo online?" o "questo link è di un venditore autorizzato?". Claude usa lo script, che applica le stesse regole e gli stessi dati dell'app, senza chiamate di rete. Si può usare anche da terminale:
+
+```bash
+node .claude/skills/verimed/verimed.cjs sito "https://www.super-offerte-esempio.it/ibuprofene-400"
+node .claude/skills/verimed/verimed.cjs farmaco "paracetamolo"
+node .claude/skills/verimed/verimed.cjs farmacie "napoli"
+node .claude/skills/verimed/verimed.cjs vicine 41.9 12.5
+```
+
 ## Fonti
 | Dato | Fonte | Uso nell'app |
 |---|---|---|
