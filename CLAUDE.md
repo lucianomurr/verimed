@@ -78,7 +78,8 @@ principi: [{
   ricetta: true,               // true = serve la ricetta o uso ospedaliero, obbligatorio
   uso: "colesterolo",          // poche parole, linguaggio comune
   misto: true,                 // facoltativo: alcune confezioni richiedono la ricetta, altre no
-  scheda: "https://..."        // facoltativo: link alla scheda ufficiale AIFA, fornito dal team
+  scheda: "https://...",       // facoltativo: link al foglio illustrativo ufficiale (LINK_FI di AIFA, PDF di una confezione equivalente)
+  sintesi: { fonte, serve, attenzione, medico, conservare }  // facoltativo: foglietto in parole semplici, vedi 8 bis
 }],
 whitelist: ["farmacia-verde-esempio.it"],   // solo domini *-esempio.it
 annunci: [{ testo: "...", legale: false, perche: "..." }]
@@ -138,9 +139,9 @@ Fai un punto alla volta. Dopo ognuno, verifica e fermati a riferire.
 |---|---|
 | Verifica di un annuncio o sito, rosso o verde | Scritta, test superati |
 | Farmacia vicina | Scritta: chiede la posizione al telefono e apre una ricerca su OpenStreetMap. VeriMed non riceve né salva la posizione |
-| Scheda del farmaco | Scritta in forma minima: principio attivo, a cosa serve, serve la ricetta, rimando ad AIFA. Nessun testo medico scritto da noi |
+| Scheda del farmaco | Scritta: principio attivo, a cosa serve, serve la ricetta, link al foglio illustrativo ufficiale AIFA con la fonte ben visibile |
 | Farmaco o integratore | Scritta: sezione fissa, esito neutro nella verifica, un annuncio in palestra. Le definizioni vanno rilette sulle pagine del Ministero della Salute |
-| Scheda leggibile del foglietto illustrativo | Da fare solo per i 2 o 3 principi attivi della demo, con testo fornito dal team e controllato da un farmacista. Mai generata in automatico |
+| Scheda leggibile del foglietto illustrativo | Solo per i 2 o 3 principi attivi della demo (oggi paracetamolo e atorvastatina). Bozza preparata da Claude dal foglio illustrativo ufficiale AIFA, punto per punto con il paragrafo di origine (`foglietti/sintesi_bozza.md`). Deciso dal team il 1 dicembre: per la demo va in app senza il controllo di un farmacista, con la dicitura "Sintesi non ufficiale"; prima di un uso reale serve il controllo di un farmacista. Mai dosi in numeri: rimando al foglietto della propria confezione. Mai nomi commerciali o aziende |
 | Foto della confezione | Rinviata, solo nel pitch come sviluppo futuro |
 | Area privata, login, allergie | Rinviati: dati sanitari e regola "non diagnostica" |
 

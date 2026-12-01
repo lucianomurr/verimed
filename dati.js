@@ -3,14 +3,41 @@
 // Solo nomi di principi attivi (INN), nessun marchio. Solo domini simulati *-esempio.it.
 var DATI = {
   principi: [
-    { nome: "atorvastatina", ricetta: true, uso: "colesterolo" },
+    { nome: "atorvastatina", ricetta: true, uso: "colesterolo",
+      scheda: "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/813/farmaci/40234/stampati?ts=FI",
+      sintesi: {
+        fonte: "Foglio illustrativo di un medicinale equivalente, pubblicato da AIFA il 19/03/2021",
+        serve: ["Abbassa il colesterolo e i trigliceridi nel sangue, quando dieta e stile di vita non bastano.",
+                "Può servire anche a ridurre il rischio di malattie del cuore.",
+                "Serve la ricetta: il medico decide la dose e per quanto tempo prenderlo."],
+        attenzione: ["È prescritto solo per te: non darlo ad altre persone.",
+                     "Non prenderlo se sei incinta, se cerchi una gravidanza o se allatti.",
+                     "Di' al medico quali altri farmaci prendi: alcuni possono dare problemi seri ai muscoli.",
+                     "Non bere più di uno o due bicchieri piccoli di succo di pompelmo al giorno. Evita di bere troppo alcol.",
+                     "Se dimentichi una dose, prendi la successiva all'ora solita. Non prendere una dose doppia."],
+        medico: ["Hai dolori o debolezza ai muscoli che non sai spiegare, soprattutto con febbre o urine scure.",
+                 "Compaiono segni di allergia grave: gonfiore di viso, lingua o gola, fatica a respirare. In questo caso chiama il 112."],
+        conservare: "Fuori dalla vista e dalla portata dei bambini, sotto i 30 °C. Non usarlo dopo la data di scadenza."
+      } },
     { nome: "rosuvastatina", ricetta: true, uso: "colesterolo" },
     { nome: "semaglutide", ricetta: true, uso: "diabete" },
     { nome: "sildenafil", ricetta: true, uso: "disfunzione erettile" },
     { nome: "amoxicillina", ricetta: true, uso: "antibiotico" },
     { nome: "tramadolo", ricetta: true, uso: "dolore" },
     { nome: "plozasiran", ricetta: true, uso: "malattia rara, uso specialistico" },
-    { nome: "paracetamolo", ricetta: false, uso: "febbre e dolore" },
+    { nome: "paracetamolo", ricetta: false, uso: "febbre e dolore",
+      scheda: "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3399/farmaci/29811/stampati?ts=FI",
+      sintesi: {
+        fonte: "Foglio illustrativo di un medicinale equivalente, pubblicato da AIFA il 28/03/2025",
+        serve: ["Abbassa la febbre e calma il dolore: mal di testa, dolori muscolari, febbre da influenza."],
+        attenzione: ["Non prendere più della dose scritta sul foglietto della tua confezione: troppo paracetamolo danneggia il fegato.",
+                     "Molti farmaci per raffreddore e influenza contengono paracetamolo. Prima di prenderne un altro, controlla che non ci sia anche lì.",
+                     "Se dopo 3 giorni non stai meglio, o stai peggio, senti il medico.",
+                     "Parla prima con il medico o il farmacista se hai problemi al fegato o ai reni, bevi alcolici ogni giorno, prendi altri farmaci, sei in gravidanza o allatti."],
+        medico: ["Ne hai preso troppo, anche se ti senti bene: vai al pronto soccorso più vicino.",
+                 "Compaiono segni di allergia: pelle rossa con prurito, gonfiore di viso, labbra o gola, fatica a respirare. In questo caso chiama il 112."],
+        conservare: "Fuori dalla vista e dalla portata dei bambini. Non usarlo dopo la data di scadenza."
+      } },
     { nome: "ibuprofene", ricetta: false, uso: "dolore e infiammazione" }
   ],
   // Whitelist SIMULATA dei venditori autorizzati. In produzione: elenco ufficiale del Ministero della Salute.

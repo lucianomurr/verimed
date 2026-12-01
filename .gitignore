@@ -1,3 +1,5 @@
 confezioni_fornitura.csv
 *.csv
 tools/principi.json
+.DS_Store
+foglietti/*.pdf

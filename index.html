@@ -4,121 +4,328 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VeriMed</title>
-<meta name="description" content="Prima di comprare un farmaco online, controlla se la vendita è legale.">
-<meta name="theme-color" content="#0f4a5c">
+<meta name="description" content="Prima di comprare un farmaco online, controlla se la vendita è consentita.">
+<meta name="theme-color" content="#1565c0">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>VeriMed</h1>
-  <p>Controlla prima di comprare un farmaco online.</p>
+<!-- Icone disegnate qui, nessun file esterno -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-croce" viewBox="0 0 48 48"><path d="M18 6h12a2 2 0 0 1 2 2v10h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H32v10a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2V30H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h10V8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-farmacia" viewBox="0 0 24 24"><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M3 9l2-5h14l2 5c0 1.7-1.3 2.5-3 2.5S15 10.7 15 9c0 1.7-1.3 2.5-3 2.5S9 10.7 9 9c0 1.7-1.3 2.5-3 2.5S3 10.7 3 9zM12 13v5M9.5 15.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pillola" viewBox="0 0 24 24"><rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.6 8.6l6.8 6.8" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-scudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-freccia" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-indietro" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-esterno" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bersaglio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-foglia" viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15M5 19l7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bussola" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 8.5l-2 5-5 2 2-5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
+
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+
+<header class="testata">
+  <div class="contenitore testata-riga">
+    <a href="#home" class="logo" aria-label="VeriMed, pagina iniziale">
+      <svg class="logo-icona" aria-hidden="true"><use href="#i-croce"/></svg>
+      <span class="logo-testo">
+        <span class="logo-nome">Veri<span>Med</span></span>
+        <span class="logo-motto">Verifica, informa, orienta.</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#home">Inizio</a>
+      <a href="#controlla">Verifica</a>
+      <a href="#farmacia">Farmacia</a>
+      <a href="#medicinale">Medicinale</a>
+      <a href="#palestra">Allenati</a>
+      <a href="#integratori">Integratori</a>
+      <a href="#aiuto">Non lo trovi?</a>
+    </nav>
+  </div>
 </header>
 
-<nav aria-label="Sezioni">
-  <a href="#controlla">Controlla</a>
-  <a href="#palestra">Allenati</a>
-  <a href="#integratori">Farmaco o integratore?</a>
-  <a href="#aiuto">Non lo trovi?</a>
-</nav>
+<main id="contenuto" class="contenitore">
 
-<main>
-  <section id="controlla">
-    <form id="form" novalidate>
-      <label for="annuncio">Incolla l'annuncio o scrivi il nome del farmaco</label>
-      <textarea id="annuncio" rows="5" autocomplete="off"></textarea>
-      <p id="errore" class="errore" role="alert"></p>
-      <label for="sito">Sito che lo vende (se lo sai)</label>
-      <input id="sito" type="text" inputmode="url" autocomplete="off" placeholder="nome-del-sito.it">
-      <button type="submit" class="primario">Controlla</button>
-      <button type="button" id="esempio" class="secondario">Prova con un esempio</button>
-    </form>
+  <!-- ===================== INIZIO ===================== -->
+  <section id="home" class="vista" aria-labelledby="t-home">
+    <div class="home-alto">
+      <div class="eroe">
+        <h1 id="t-home" tabindex="-1">Medicinali online: <span class="accento">controlla prima</span> di comprare</h1>
+        <p class="sottotitolo">Scopri se un farmaco si può vendere online, trova una farmacia vicina e leggi informazioni chiare sui medicinali.</p>
+      </div>
+      <a class="fonti" href="https://www.aifa.gov.it/" target="_blank" rel="noopener">
+        <span class="fonti-icona"><svg aria-hidden="true"><use href="#i-scudo"/></svg></span>
+        <span class="fonti-testo">
+          <strong>Fonti ufficiali</strong>
+          <span>Foglietti illustrativi: AIFA. L'elenco dei venditori è simulato per la demo.</span>
+        </span>
+        <svg class="fonti-esterno" aria-hidden="true"><use href="#i-esterno"/></svg>
+        <span class="sr">(si apre in una nuova scheda)</span>
+      </a>
+    </div>
 
-    <div id="risultato" class="risultato" hidden tabindex="-1" aria-live="polite">
-      <div class="luce"><span id="r-icona" aria-hidden="true"></span></div>
-      <h2 id="r-titolo"></h2>
-      <p id="r-perche"></p>
-      <p class="fare"><strong>Cosa fare:</strong> <span id="r-fare"></span></p>
-      <div id="scheda" class="scheda" hidden>
-        <h3>Scheda del farmaco</h3>
-        <dl>
-          <dt>Principio attivo</dt><dd id="s-nome"></dd>
-          <dt>A cosa serve</dt><dd id="s-uso"></dd>
-          <dt>Serve la ricetta?</dt><dd id="s-ricetta"></dd>
-        </dl>
-        <p class="nota">Scheda sintetica, non ufficiale. Per il foglietto illustrativo completo usa il servizio "Cerca un farmaco" sul sito di AIFA: <a id="s-link" href="https://www.aifa.gov.it/" target="_blank" rel="noopener">www.aifa.gov.it</a></p>
+    <div class="carte">
+      <a class="carta" href="#controlla">
+        <span class="carta-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>
+        <span class="carta-testo">
+          <span class="carta-titolo">Verifica un annuncio</span>
+          <span class="carta-desc">Incolla l'annuncio o il sito: ti diciamo se quella vendita è consentita.</span>
+        </span>
+        <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
+      </a>
+      <a class="carta" href="#farmacia">
+        <span class="carta-icona"><svg aria-hidden="true"><use href="#i-farmacia"/></svg></span>
+        <span class="carta-testo">
+          <span class="carta-titolo">Trova farmacia</span>
+          <span class="carta-desc">Cerca sulla mappa una farmacia vicino a te.</span>
+        </span>
+        <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
+      </a>
+      <a class="carta" href="#medicinale">
+        <span class="carta-icona"><svg aria-hidden="true"><use href="#i-pillola"/></svg></span>
+        <span class="carta-testo">
+          <span class="carta-titolo">Info sul medicinale</span>
+          <span class="carta-desc">A cosa serve, se serve la ricetta e il foglietto spiegato in parole semplici.</span>
+        </span>
+        <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
+      </a>
+    </div>
+
+    <h2 class="titoletto">Impara a riconoscere i rischi</h2>
+    <div class="carte carte-piccole">
+      <a class="carta" href="#palestra">
+        <span class="carta-icona"><svg aria-hidden="true"><use href="#i-bersaglio"/></svg></span>
+        <span class="carta-testo">
+          <span class="carta-titolo">Allenati</span>
+          <span class="carta-desc">Riconosci gli annunci illeciti.</span>
+        </span>
+        <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
+      </a>
+      <a class="carta" href="#integratori">
+        <span class="carta-icona"><svg aria-hidden="true"><use href="#i-foglia"/></svg></span>
+        <span class="carta-testo">
+          <span class="carta-titolo">Farmaco o integratore?</span>
+          <span class="carta-desc">Sembrano simili, ma non lo sono.</span>
+        </span>
+        <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
+      </a>
+      <a class="carta" href="#aiuto">
+        <span class="carta-icona"><svg aria-hidden="true"><use href="#i-bussola"/></svg></span>
+        <span class="carta-testo">
+          <span class="carta-titolo">Non lo trovi?</span>
+          <span class="carta-desc">Le strade legali per un farmaco nuovo.</span>
+        </span>
+        <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================== VERIFICA ===================== -->
+  <section id="controlla" class="vista" hidden aria-labelledby="t-controlla">
+    <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
+    <div class="griglia">
+      <div class="pannello">
+        <h2 id="t-controlla" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>Verifica un annuncio</h2>
+        <form id="form" novalidate>
+          <label for="annuncio">Incolla l'annuncio o scrivi il nome del farmaco</label>
+          <textarea id="annuncio" rows="5" autocomplete="off"></textarea>
+          <p id="errore" class="errore" role="alert"></p>
+          <label for="sito">Sito che lo vende (se lo sai)</label>
+          <input id="sito" type="text" inputmode="url" autocomplete="off" placeholder="nome-del-sito.it">
+          <button type="submit" class="primario">Controlla</button>
+          <button type="button" id="esempio" class="secondario">Prova con un esempio</button>
+        </form>
       </div>
-      <div id="farmacia-box">
-        <button type="button" id="farmacia" class="secondario">Trova una farmacia vicino a te</button>
-        <p id="farmacia-esito" class="nota" role="status"></p>
-        <a id="farmacia-link" class="bottone primario" target="_blank" rel="noopener" hidden>Apri la mappa delle farmacie</a>
-      </div>
-      <div id="segnala-box" hidden>
-        <button type="button" id="segnala" class="secondario">Prepara la segnalazione</button>
-        <div id="segnala-testo" hidden>
-          <label for="segnala-area">Testo da inviare ad AIFA</label>
-          <textarea id="segnala-area" rows="9" readonly></textarea>
-          <button type="button" id="copia" class="primario">Copia il testo</button>
-          <p class="nota">Le segnalazioni su farmacie online illegali vanno ad AIFA, Ufficio Qualità dei prodotti e contrasto al crimine farmaceutico. Sul sito di AIFA trovi il modulo e l'indirizzo.</p>
+
+      <div class="colonna-esito">
+        <div id="attesa" class="pannello attesa">
+          <h3>Come decidiamo</h3>
+          <ul class="regole">
+            <li><span class="pallino rosso-p" aria-hidden="true">✕</span><span><strong>Rosso</strong> se il farmaco richiede la ricetta: online non si può vendere, da nessun sito.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true">✕</span><span><strong>Rosso</strong> se il venditore non è nell'elenco dei venditori autorizzati.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true">✕</span><span><strong>Rosso</strong> se non riconosciamo il farmaco: non possiamo confermare la vendita.</span></li>
+            <li><span class="pallino verde-p" aria-hidden="true">✓</span><span><strong>Verde</strong> solo se il farmaco è senza ricetta e il venditore è nell'elenco.</span></li>
+          </ul>
+          <p class="nota">Il controllo avviene sul tuo telefono: il testo che incolli non viene inviato a nessuno.</p>
+        </div>
+
+        <div id="risultato" class="risultato" hidden tabindex="-1" aria-live="polite">
+          <div class="luce"><span id="r-icona" aria-hidden="true"></span></div>
+          <h3 id="r-titolo"></h3>
+          <p id="r-perche"></p>
+          <p class="fare"><strong>Cosa fare:</strong> <span id="r-fare"></span></p>
+          <div id="posto-scheda-risultato"></div>
+          <a href="#farmacia" class="bottone secondario">Trova una farmacia vicino a te</a>
+          <div id="segnala-box" hidden>
+            <button type="button" id="segnala" class="secondario">Prepara la segnalazione</button>
+            <div id="segnala-testo" hidden>
+              <label for="segnala-area">Testo da inviare ad AIFA</label>
+              <textarea id="segnala-area" rows="9" readonly></textarea>
+              <button type="button" id="copia" class="primario">Copia il testo</button>
+              <p class="nota">Le segnalazioni su farmacie online illegali vanno ad AIFA, Ufficio Qualità dei prodotti e contrasto al crimine farmaceutico. Sul sito di AIFA trovi il modulo e l'indirizzo.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="palestra" hidden>
-    <h2>Riconosci l'annuncio illecito</h2>
-    <p>Alcuni annunci inventati. Per ognuno, decidi se la vendita è consentita.</p>
-    <div id="p-corpo">
-      <p id="p-num" class="nota"></p>
-      <blockquote id="p-testo"></blockquote>
-      <div class="scelta">
-        <button type="button" id="p-legale" class="secondario">Consentito</button>
-        <button type="button" id="p-illegale" class="secondario">Illecito</button>
+  <!-- ===================== FARMACIA ===================== -->
+  <section id="farmacia" class="vista" hidden aria-labelledby="t-farmacia">
+    <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
+    <div class="griglia">
+      <div class="pannello">
+        <h2 id="t-farmacia" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-farmacia"/></svg></span>Trova una farmacia</h2>
+        <p>Apriamo una mappa con le farmacie vicino a te.</p>
+        <button type="button" id="farmacia-cerca" class="primario">Trova una farmacia vicino a te</button>
+        <p id="farmacia-esito" class="nota" role="status"></p>
+        <a id="farmacia-link" class="bottone secondario" target="_blank" rel="noopener" hidden>Apri la mappa delle farmacie</a>
+        <p class="nota">La posizione la legge il tuo telefono e la usa solo per aprire la mappa (OpenStreetMap). VeriMed non la riceve e non la salva.</p>
       </div>
-      <p id="p-esito" class="esito" hidden role="status"></p>
-      <button type="button" id="p-avanti" class="primario" hidden>Avanti</button>
-    </div>
-    <div id="p-fine" hidden>
-      <h2 id="p-punti"></h2>
-      <p>La regola da ricordare: se serve la ricetta, online non si può vendere.</p>
-      <button type="button" id="p-ricomincia" class="primario">Ricomincia</button>
+      <div class="pannello pannello-tenue">
+        <h3>Perché in farmacia</h3>
+        <ul>
+          <li>Trovi i farmaci con e senza ricetta.</li>
+          <li>Puoi chiedere al farmacista se un farmaco va bene con quelli che già prendi.</li>
+          <li>Online, solo i farmaci senza ricetta e solo da venditori con il logo europeo, che porta all'elenco del Ministero della Salute.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section id="integratori" hidden>
-    <h2>Farmaco o integratore?</h2>
-    <p>Sembrano simili, ma non sono la stessa cosa.</p>
-    <ul>
-      <li><strong>Un farmaco</strong> cura o previene una malattia. È autorizzato e sulla confezione ha un codice di autorizzazione (AIC).</li>
-      <li><strong>Un integratore</strong> è un alimento. Può integrare la dieta, ma non cura.</li>
-    </ul>
-    <p><strong>Due segnali d'allarme:</strong></p>
-    <ul>
-      <li>un integratore che promette di curare o guarire una malattia;</li>
-      <li>un "integratore" che dichiara di contenere un principio attivo da farmaco.</li>
-    </ul>
-    <p><strong>Cosa fare:</strong> se hai un dubbio su un prodotto, mostralo al farmacista prima di comprarlo.</p>
+  <!-- ===================== MEDICINALE ===================== -->
+  <section id="medicinale" class="vista" hidden aria-labelledby="t-medicinale">
+    <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
+    <div class="griglia">
+      <div class="pannello">
+        <h2 id="t-medicinale" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-pillola"/></svg></span>Info sul medicinale</h2>
+        <form id="form-med" novalidate>
+          <label for="med-nome">Scrivi il nome del principio attivo</label>
+          <input id="med-nome" type="text" autocomplete="off" placeholder="per esempio: paracetamolo">
+          <p class="nota">Lo trovi sulla confezione, sotto il nome del farmaco.</p>
+          <p id="med-errore" class="errore" role="alert"></p>
+          <button type="submit" class="primario">Cerca</button>
+        </form>
+        <h3 class="titoletto-piccolo">Principi attivi nel nostro elenco</h3>
+        <div id="med-elenco" class="chips"></div>
+      </div>
+      <div id="posto-scheda-med" class="colonna-esito" aria-live="polite"></div>
+    </div>
   </section>
 
-  <section id="aiuto" hidden>
-    <h2>Il farmaco che ti serve non si trova?</h2>
-    <p>Può succedere che un farmaco nuovo sia approvato in Europa ma non ancora disponibile in Italia. Comprarlo online non è la soluzione: rischi un prodotto falso o conservato male.</p>
-    <p>Esistono strade legali per averlo prima, e passano tutte dal tuo medico:</p>
-    <ul>
-      <li>l'uso compassionevole, con il farmaco fornito gratis dal produttore;</li>
-      <li>l'elenco della Legge 648/96, a carico del Servizio Sanitario;</li>
-      <li>il Fondo AIFA 5% per malattie rare e gravi;</li>
-      <li>la partecipazione a uno studio clinico.</li>
-    </ul>
-    <p><strong>Cosa fare:</strong> chiedi al medico specialista quale di queste strade è possibile nel tuo caso.</p>
+  <!-- La scheda del farmaco è una sola: app.js la sposta dove serve -->
+  <div id="scheda" class="scheda" hidden>
+    <h3>Scheda del farmaco</h3>
+    <dl class="scheda-dati">
+      <div><dt>Principio attivo</dt><dd id="s-nome"></dd></div>
+      <div><dt>A cosa serve</dt><dd id="s-uso"></dd></div>
+      <div><dt>Serve la ricetta?</dt><dd id="s-ricetta"></dd></div>
+    </dl>
+    <div id="sintesi" hidden>
+      <p class="etichetta">Il foglietto in parole semplici. Sintesi non ufficiale.</p>
+      <div class="sintesi-griglia">
+        <div class="blocco"><h4>A cosa serve</h4><ul id="z-serve"></ul></div>
+        <div class="blocco blocco-attenzione"><h4>Attenzione</h4><ul id="z-attenzione"></ul></div>
+        <div class="blocco blocco-medico"><h4>Chiama subito il medico se</h4><ul id="z-medico"></ul></div>
+        <div class="blocco"><h4>Come conservarlo</h4><p id="z-conservare"></p></div>
+      </div>
+      <p class="nota">Le dosi cambiano da una confezione all'altra: segui il foglietto della tua confezione o chiedi al farmacista.</p>
+    </div>
+    <div class="fonte">
+      <p><span aria-hidden="true">✓ </span><strong>Fonte ufficiale: AIFA, Agenzia Italiana del Farmaco</strong></p>
+      <p id="s-fonte" class="nota"></p>
+      <a id="s-link" class="bottone secondario" href="https://www.aifa.gov.it/" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+
+  <!-- ===================== PALESTRA ===================== -->
+  <section id="palestra" class="vista" hidden aria-labelledby="t-palestra">
+    <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
+    <div class="griglia">
+      <div class="pannello">
+        <h2 id="t-palestra" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-bersaglio"/></svg></span>Riconosci l'annuncio illecito</h2>
+        <p>Alcuni annunci inventati. Per ognuno, decidi se la vendita è consentita.</p>
+        <div id="p-corpo">
+          <p id="p-num" class="nota"></p>
+          <blockquote id="p-testo"></blockquote>
+          <div class="scelta">
+            <button type="button" id="p-legale" class="secondario">Consentito</button>
+            <button type="button" id="p-illegale" class="secondario">Illecito</button>
+          </div>
+          <p id="p-esito" class="esito" hidden role="status"></p>
+          <button type="button" id="p-avanti" class="primario" hidden>Avanti</button>
+        </div>
+        <div id="p-fine" hidden>
+          <h3 id="p-punti"></h3>
+          <p>La regola da ricordare: se serve la ricetta, online non si può vendere.</p>
+          <button type="button" id="p-ricomincia" class="primario">Ricomincia</button>
+        </div>
+      </div>
+      <div class="pannello pannello-tenue">
+        <h3>Segnali d'allarme in un annuncio</h3>
+        <ul>
+          <li>"Senza ricetta" per un farmaco che la richiede.</li>
+          <li>Prezzi molto più bassi del solito.</li>
+          <li>Fretta: "ultime confezioni", "solo oggi".</li>
+          <li>Pagamento anticipato, "niente domande".</li>
+          <li>Promesse di guarigione o "effetto garantito".</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== INTEGRATORI ===================== -->
+  <section id="integratori" class="vista" hidden aria-labelledby="t-integratori">
+    <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
+    <div class="pannello">
+      <h2 id="t-integratori" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-foglia"/></svg></span>Farmaco o integratore?</h2>
+      <p>Sembrano simili, ma non sono la stessa cosa.</p>
+      <div class="confronto">
+        <div class="blocco"><h3>Un farmaco</h3><p>Cura o previene una malattia. È autorizzato e sulla confezione ha un codice di autorizzazione (AIC).</p></div>
+        <div class="blocco"><h3>Un integratore</h3><p>È un alimento. Può integrare la dieta, ma non cura.</p></div>
+      </div>
+      <h3>Due segnali d'allarme</h3>
+      <ul>
+        <li>un integratore che promette di curare o guarire una malattia;</li>
+        <li>un "integratore" che dichiara di contenere un principio attivo da farmaco.</li>
+      </ul>
+      <p><strong>Cosa fare:</strong> se hai un dubbio su un prodotto, mostralo al farmacista prima di comprarlo.</p>
+    </div>
+  </section>
+
+  <!-- ===================== AIUTO ===================== -->
+  <section id="aiuto" class="vista" hidden aria-labelledby="t-aiuto">
+    <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
+    <div class="griglia">
+      <div class="pannello">
+        <h2 id="t-aiuto" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-bussola"/></svg></span>Il farmaco che ti serve non si trova?</h2>
+        <p>Può succedere che un farmaco nuovo sia approvato in Europa ma non ancora disponibile in Italia. Comprarlo online non è la soluzione: rischi un prodotto falso o conservato male.</p>
+        <p><strong>Cosa fare:</strong> chiedi al medico specialista quale di queste strade è possibile nel tuo caso.</p>
+      </div>
+      <div class="pannello pannello-tenue">
+        <h3>Le strade legali passano tutte dal tuo medico</h3>
+        <ul>
+          <li>l'uso compassionevole, con il farmaco fornito gratis dal produttore;</li>
+          <li>l'elenco della Legge 648/96, a carico del Servizio Sanitario;</li>
+          <li>il Fondo AIFA 5% per malattie rare e gravi;</li>
+          <li>la partecipazione a uno studio clinico.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 </main>
 
-<footer>
-  <p><strong>Hai un dubbio?</strong> Chiedi al tuo medico o al farmacista. Per un'emergenza chiama il <strong>112</strong>.</p>
-  <p class="nota">Prototipo dimostrativo, non commerciale. Non dà consigli medici. Annunci e siti usati negli esempi sono inventati.</p>
+<footer class="piede">
+  <div class="contenitore">
+    <p><strong>Hai un dubbio?</strong> Chiedi al tuo medico o al farmacista. Per un'emergenza chiama il <strong>112</strong>.</p>
+    <p class="nota">Prototipo dimostrativo, non commerciale. Non dà consigli medici. Annunci e siti usati negli esempi sono inventati.</p>
+  </div>
 </footer>
 
 <script src="dati.js"></script>
