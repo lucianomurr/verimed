@@ -15,7 +15,7 @@ Una progressive web app statica. Chi sta per comprare un farmaco online incolla 
 
 ## 2. Vincoli del regolamento (violarli significa squalifica)
 
-1. **Non commerciale e open source.** Nessun modello di business, nessuna vendita, nessun link di affiliazione, nessuna pubblicità. Licenza CC BY-NC 4.0.
+1. **Non commerciale e open source.** Nessun modello di business, nessuna vendita, nessun link di affiliazione, nessuna pubblicità. Licenze (vedi `LICENSE.md`): codice sorgente PolyForm Noncommercial 1.0.0; documentazione, testi, grafiche, video e altri materiali CC BY-NC 4.0.
 2. **Nessun marchio.** Solo nomi dei principi attivi (INN). Mai nomi commerciali di farmaci, mai nomi di aziende farmaceutiche, farmacie o siti reali. Unica eccezione, decisa dal team il 1 dicembre: l'elenco ufficiale dei venditori online autorizzati del Ministero della Salute in `farmacie.js` (vedi 5 ter), mostrato in modo neutro, in ordine di distanza, senza promozione. Seconda eccezione, decisa il 1 dicembre: `nomi.js` contiene i nomi commerciali dall'anagrafica AIFA, solo per RICONOSCERE quello che scrive l'utente. L'app non mostra, non suggerisce e non completa mai un nome commerciale o un farmaco: risponde sempre con il principio attivo.
 3. **Non diagnostica.** L'app non interpreta sintomi, non consiglia farmaci, non dice se un farmaco è adatto a qualcuno.
 4. **Accanto a medico e farmacista.** Ogni schermata rimanda a medico, farmacista del SSN e, per le emergenze, al 112. Il piè di pagina con questi contatti non si toglie.

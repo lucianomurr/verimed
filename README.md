@@ -112,4 +112,7 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 | Contrasto al crimine farmaceutico e segnalazioni | AIFA, https://www.aifa.gov.it/it/web/guest/contrasto-al-crimine-farmaceutico | Testo della segnalazione |
 
 ## Licenza
-Non commerciale: CC BY-NC 4.0 (aggiungere il file LICENSE).
+Progetto non commerciale, dettagli in [LICENSE.md](LICENSE.md):
+- **codice sorgente:** [PolyForm Noncommercial License 1.0.0](LICENSES/PolyForm-Noncommercial-1.0.0.md);
+- **documentazione, testi, grafiche, video e altri materiali:** [Creative Commons Attribuzione – Non commerciale 4.0 Internazionale (CC BY-NC 4.0)](LICENSES/CC-BY-NC-4.0.txt);
+- **dati di terzi** (AIFA, Ministero della Salute, OpenStreetMap): licenza della fonte, vedi [Fonti](#fonti).

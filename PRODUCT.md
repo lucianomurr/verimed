@@ -36,7 +36,7 @@ Nato per l'hackathon Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "C
 ## Capabilities and Constraints
 
 - Due soli esiti per i farmaci, rosso o verde; "neutro" solo per gli integratori. Le regole e i vincoli completi sono in `CLAUDE.md`, che resta l'autorità tecnica e regolamentare.
-- Regolamento: non commerciale e open source (CC BY-NC 4.0), non diagnostica, nessun dato sanitario. Nomi commerciali solo per riconoscere ciò che scrive l'utente, mai mostrati o suggeriti.
+- Regolamento: non commerciale (codice PolyForm Noncommercial 1.0.0, materiali CC BY-NC 4.0, vedi `LICENSE.md`), non diagnostica, nessun dato sanitario. Nomi commerciali solo per riconoscere ciò che scrive l'utente, mai mostrati o suggeriti.
 - Tecnica: HTML, CSS e JavaScript semplici, nessun framework, nessun build, nessuna dipendenza o font remoto, nessuna chiamata di rete con il testo dell'utente.
 - Mai testi che promettono sicurezza ("sito sicuro"): il verde significa solo "vendita consentita secondo le nostre regole".
 - **Solo demo:** VeriMed è un prototipo per la giuria, non un progetto da continuare. Le scorciatoie della demo sono accettate e dichiarate: 20 venditori autorizzati su tutto l'elenco, 19 principi attivi, sintesi dei foglietti non controllata da un farmacista.
