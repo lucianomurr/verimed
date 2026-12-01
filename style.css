@@ -203,6 +203,7 @@ blockquote{margin:0 0 6px;padding:14px;background:var(--bg);border-left:5px soli
   .pannello{padding:26px}
   .titolo-vista{font-size:1.7rem}
   .attesa{display:block}
+  #risultato,#scheda,#vicine{scroll-margin-top:110px}
   .risultato{padding:28px}
   .risultato .luce{width:110px;height:110px}
   #r-titolo{font-size:2rem}

@@ -51,4 +51,12 @@ const sito = FARMACIE[0].sito;
 assert.strictEqual(R3.valuta("ibuprofene 200 mg", "https://www." + sito).colore, "verde");
 assert.strictEqual(R3.valuta("atorvastatina", sito).motivo, "ricetta");  // la ricetta vince su qualunque sito
 assert.strictEqual(R3.valuta("ibuprofene", "sito-qualunque-esempio.it").motivo, "venditore");
+// 13. Varianti di scrittura del principio attivo.
+assert.strictEqual(R3.valuta("paracetamol 500", sito).principio, "paracetamolo");
+assert.strictEqual(R3.valuta("Ibuprofen 400mg", sito).principio, "ibuprofene");
+assert.strictEqual(R3.valuta("acido acetil salicilico", sito).principio, "acido acetilsalicilico");
+assert.strictEqual(R3.valuta("vitamina miracolosa", sito).motivo, "sconosciuto");
+// 14. I tre rossi hanno titoli diversi: farmaco sconosciuto, sito mancante, sito non in elenco.
+const titoli = new Set([valuta("vitamina", "").titolo, valuta("paracetamolo", "").titolo, valuta("paracetamolo", "super-offerte-esempio.it").titolo]);
+assert.strictEqual(titoli.size, 3);
 console.log("Tutte le regole passano.");
