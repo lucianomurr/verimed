@@ -107,7 +107,8 @@ Regole per i dati:
 - Fonte: elenco ufficiale dei venditori online autorizzati del Ministero della Salute, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm. Il team ha fornito `farmacie_database.json` (20 venditori del Lazio e del Piemonte).
 - Il file originale contiene partita IVA e nomi di persone: resta in locale, escluso da git. In `farmacie.js` vanno solo nome dell'esercizio, tipo (farmacia o parafarmacia), indirizzo, comune, provincia, sito, coordinate. Il test 11 lo controlla.
 - Coordinate ricavate una volta sola dagli indirizzi con Nominatim (OpenStreetMap). Nel file del team "via di Torrevicchia" è un refuso per via di Torrevecchia. Da controllare a campione.
-- I siti di questo elenco NON sono nella whitelist della verifica: la whitelist resta simulata (`*-esempio.it`) finché il team non decide diversamente.
+- I siti di questo elenco valgono come venditori autorizzati nella verifica (deciso dal team il 1 dicembre): `regole.js` li aggiunge alla whitelist simulata di `dati.js`, che resta solo per gli annunci inventati della palestra. Test 12.
+- L'elenco è parziale (20 venditori): per un sito che non c'è, il testo dice "non è nel nostro elenco", mai "non è autorizzato".
 
 ## 6. Comandi
 
@@ -126,7 +127,7 @@ Esegui i test dopo ogni modifica a `dati.js` o `regole.js`. Se aggiungi una rego
 
 **Scritto ma mai provato in un browser:** tutta l'interfaccia, compresi la scheda del farmaco, il pulsante "Trova una farmacia vicino a te" (geolocalizzazione e link a una mappa aperta), la sezione sugli integratori, l'installazione come app, l'uso senza rete. La prima cosa da fare è aprirla e correggere quello che non funziona.
 
-**Dati non verificati:** i nove principi attivi in `dati.js` e il loro campo `ricetta` sono stati inseriti a memoria. Non considerarli affidabili.
+**Dati:** i 19 principi attivi in `dati.js` vengono dagli Open Data AIFA con `tools/converti_aifa.py`, riepilogo confermato dal team il 1 dicembre. Il campo `uso` è scritto a mano. Plozasiran è stato tolto: non è nell'anagrafica AIFA e la lista Cnn non riporta il regime di fornitura.
 
 ## 8. Lavoro da fare, in ordine
 
@@ -175,8 +176,8 @@ Descrizione inviata al programma dell'hackathon: verifica dell'attendibilità di
 
 ## 11. Limiti da dichiarare, anche nel README e nel pitch
 
-- La whitelist è simulata. In produzione si userebbe l'elenco ufficiale dei venditori autorizzati del Ministero della Salute.
-- L'elenco dei principi attivi è piccolo e compilato a mano. In produzione verrebbe dalle banche dati AIFA.
+- L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco ufficiale del Ministero della Salute. In produzione si userebbe l'elenco completo.
+- L'elenco dei principi attivi è piccolo (19), estratto dagli Open Data AIFA. In produzione si userebbe l'anagrafica completa.
 - Le regole sulla vendita online vanno rilette sulla pagina del Ministero della Salute e sul D.Lgs. 17/2014: durante la preparazione non è stato possibile leggerle direttamente.
 
 ## 12. Numeri per i testi e il pitch

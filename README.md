@@ -9,7 +9,9 @@ Prototipo per Beautiful Hack (challenge "Cure più veloci e sicure"). Progressiv
 - Pubblica: carica la cartella su GitHub Pages (Settings > Pages > branch main). Serve HTTPS perché sia installabile e funzioni senza rete.
 
 ## File
-- `dati.js`: il database locale dell'app (principi attivi, whitelist simulata, annunci della palestra). Le API pubbliche non sono utilizzabili da privati, quindi i dati stanno in questo file. **Dati di esempio da verificare su fonte AIFA.**
+- `dati.js`: il database locale dell'app: 19 principi attivi dagli Open Data AIFA, whitelist simulata per gli annunci della palestra, annunci inventati. Le API pubbliche non sono utilizzabili da privati, quindi i dati stanno in questo file.
+- `farmacie.js`: 20 venditori online autorizzati dall'elenco ufficiale del Ministero della Salute, con coordinate.
+- `tools/converti_aifa.py`: estrae i principi attivi dall'anagrafica AIFA.
 - `regole.js`: regole del semaforo, senza interfaccia.
 - `app.js`: interfaccia, palestra, segnalazione.
 - `test/regole.test.js`: test delle regole (`node test/regole.test.js`).
@@ -24,8 +26,9 @@ Due soli esiti. Verde solo se tutto torna, altrimenti rosso con il motivo.
 4. Non richiede la ricetta e il venditore è nell'elenco autorizzato: verde.
 
 ## Limiti dichiarati
-- La whitelist dei venditori è simulata, con domini `*-esempio.it`. In produzione va usato l'elenco ufficiale del Ministero della Salute.
-- L'elenco dei principi attivi è ridotto e inserito a mano.
+- L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco del Ministero della Salute: un sito che non c'è risulta "non nel nostro elenco", non "non autorizzato". In produzione va usato l'elenco completo.
+- L'elenco dei principi attivi è ridotto (19), estratto dagli Open Data AIFA. L'app non distingue i dosaggi: per i principi "misti" rimanda al farmacista.
+- La sintesi dei foglietti (paracetamolo, atorvastatina) non è stata controllata da un farmacista.
 - Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.
 - Solo nomi di principi attivi, nessun marchio.
 

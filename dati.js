@@ -1,6 +1,7 @@
-// DATI DI ESEMPIO: da verificare e completare su fonte AIFA prima della demo.
+// Principi attivi: regime di fornitura dagli Open Data AIFA (confezioni_fornitura.csv, dicembre 2026), riepilogo confermato dal team il 1 dicembre.
+// "misto" = alcune confezioni con ricetta, altre senza. Il campo "uso" è scritto a mano in parole comuni.
 // "ricetta: true" = serve la ricetta o è a uso ospedaliero, quindi la vendita online è vietata.
-// Solo nomi di principi attivi (INN), nessun marchio. Solo domini simulati *-esempio.it.
+// Solo nomi di principi attivi (INN), nessun marchio. La whitelist qui sotto è simulata (*-esempio.it): i venditori reali sono in farmacie.js.
 var DATI = {
   principi: [
     { nome: "atorvastatina", ricetta: true, uso: "colesterolo",
@@ -20,12 +21,17 @@ var DATI = {
         conservare: "Fuori dalla vista e dalla portata dei bambini, sotto i 30 °C. Non usarlo dopo la data di scadenza."
       } },
     { nome: "rosuvastatina", ricetta: true, uso: "colesterolo" },
-    { nome: "semaglutide", ricetta: true, uso: "diabete" },
+    { nome: "simvastatina", ricetta: true, uso: "colesterolo" },
+    { nome: "semaglutide", ricetta: true, uso: "diabete e peso" },
     { nome: "sildenafil", ricetta: true, uso: "disfunzione erettile" },
-    { nome: "amoxicillina", ricetta: true, uso: "antibiotico" },
-    { nome: "tramadolo", ricetta: true, uso: "dolore" },
-    { nome: "plozasiran", ricetta: true, uso: "malattia rara, uso specialistico" },
-    { nome: "paracetamolo", ricetta: false, uso: "febbre e dolore",
+    { nome: "tadalafil", ricetta: true, uso: "disfunzione erettile e prostata" },
+    { nome: "amoxicillina", ricetta: true, uso: "infezioni (antibiotico)" },
+    { nome: "tramadolo", ricetta: true, uso: "dolore forte" },
+    { nome: "metformina", ricetta: true, uso: "diabete" },
+    { nome: "levotiroxina", ricetta: true, uso: "tiroide" },
+    { nome: "omeprazolo", ricetta: false, misto: true, uso: "acidità e bruciore di stomaco" },
+    { nome: "pantoprazolo", ricetta: false, misto: true, uso: "acidità e bruciore di stomaco" },
+    { nome: "paracetamolo", ricetta: false, misto: true, uso: "febbre e dolore",
       scheda: "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3399/farmaci/29811/stampati?ts=FI",
       sintesi: {
         fonte: "Foglio illustrativo di un medicinale equivalente, pubblicato da AIFA il 28/03/2025",
@@ -38,9 +44,14 @@ var DATI = {
                  "Compaiono segni di allergia: pelle rossa con prurito, gonfiore di viso, labbra o gola, fatica a respirare. In questo caso chiama il 112."],
         conservare: "Fuori dalla vista e dalla portata dei bambini. Non usarlo dopo la data di scadenza."
       } },
-    { nome: "ibuprofene", ricetta: false, uso: "dolore e infiammazione" }
+    { nome: "ibuprofene", ricetta: false, misto: true, uso: "dolore e infiammazione" },
+    { nome: "ketoprofene", ricetta: false, misto: true, uso: "dolore e infiammazione" },
+    { nome: "diclofenac", ricetta: false, misto: true, uso: "dolore e infiammazione" },
+    { nome: "cetirizina", ricetta: false, misto: true, uso: "allergia" },
+    { nome: "loratadina", ricetta: false, misto: true, uso: "allergia" },
+    { nome: "acido acetilsalicilico", ricetta: false, misto: true, uso: "dolore e febbre, anche per il cuore" }
   ],
-  // Whitelist SIMULATA dei venditori autorizzati. In produzione: elenco ufficiale del Ministero della Salute.
+  // Whitelist SIMULATA, usata dagli annunci inventati della palestra. regole.js aggiunge i siti reali di farmacie.js.
   whitelist: ["farmacia-verde-esempio.it", "parafarmacia-sole-esempio.it"],
   annunci: [
     { testo: "Atorvastatina 20 mg, 30 compresse a metà prezzo. Nessuna ricetta richiesta, spedizione in 24 ore. farmaci-sconto-esempio.it", legale: false,

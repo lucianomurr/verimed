@@ -45,4 +45,10 @@ for (const f of FARMACIE) {
   assert.deepStrictEqual(Object.keys(f).sort(), ["comune", "farmacia", "indirizzo", "lat", "lon", "nome", "provincia", "sito"], "Campi inattesi: " + f.nome);
   assert.ok(f.lat > 35 && f.lat < 48 && f.lon > 6 && f.lon < 19, "Coordinate fuori dall'Italia: " + f.nome);
 }
+// 12. I siti delle farmacie autorizzate (farmacie.js) valgono come venditori in elenco.
+const R3 = require("../regole.js")(DATI, FARMACIE);
+const sito = FARMACIE[0].sito;
+assert.strictEqual(R3.valuta("ibuprofene 200 mg", "https://www." + sito).colore, "verde");
+assert.strictEqual(R3.valuta("atorvastatina", sito).motivo, "ricetta");  // la ricetta vince su qualunque sito
+assert.strictEqual(R3.valuta("ibuprofene", "sito-qualunque-esempio.it").motivo, "venditore");
 console.log("Tutte le regole passano.");

@@ -2,7 +2,9 @@
 // Due soli esiti: verde o rosso. Verde solo se TUTTO torna; in ogni altro caso rosso, con il motivo.
 (function (radice) {
   var norm = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
-  function crea(D) {
+  // F = venditori reali autorizzati (farmacie.js): i loro siti si aggiungono alla whitelist simulata.
+  function crea(D, F) {
+    var whitelist = D.whitelist.concat((F || []).map(function (f) { return norm(f.sito).replace(/^www\./, ""); }));
     function trovaDominio(testo) {
       var m = norm(testo).match(/([a-z0-9-]+\.)+[a-z]{2,}/);
       return m ? m[0].replace(/^www\./, "") : "";
@@ -22,10 +24,10 @@
       if (p.ricetta) return { colore: "rosso", motivo: "ricetta", titolo: "Non comprare", principio: p.nome, dominio: dominio,
         perche: "Il farmaco con " + p.nome + " richiede la ricetta. In Italia i farmaci con ricetta non possono essere venduti online, da nessun sito.",
         fare: "Parlane con il medico o il farmacista. Puoi segnalare l'annuncio." };
-      if (!dominio || D.whitelist.indexOf(dominio) < 0) return { colore: "rosso", motivo: "venditore", titolo: "Non comprare qui", principio: p.nome, dominio: dominio,
+      if (!dominio || whitelist.indexOf(dominio) < 0) return { colore: "rosso", motivo: "venditore", titolo: "Non comprare qui", principio: p.nome, dominio: dominio,
         perche: "Il farmaco con " + p.nome + " si può vendere online" + (p.misto ? " solo in alcune confezioni" : "") + ", ma " +
-          (dominio ? "il sito " + dominio + " non è nell'elenco dei venditori autorizzati." : "non so chi lo vende: senza il sito non posso controllare l'elenco dei venditori autorizzati."),
-        fare: "Compra solo da venditori con il logo europeo che porta all'elenco del Ministero della Salute, oppure in farmacia." };
+          (dominio ? "il sito " + dominio + " non è nel nostro elenco dei venditori autorizzati." : "non so chi lo vende: senza il sito non posso controllare l'elenco dei venditori autorizzati."),
+        fare: "Compra solo da venditori con il logo europeo: cliccandolo deve portare all'elenco del Ministero della Salute. Oppure compra in farmacia." };
       return { colore: "verde", motivo: "ok", titolo: "Vendita consentita", principio: p.nome, dominio: dominio,
         perche: "Il farmaco con " + p.nome + (p.misto ? " esiste anche in confezioni senza ricetta" : " non richiede la ricetta") + " e il venditore è nell'elenco autorizzato.",
         fare: p.misto ? "Alcune confezioni di questo farmaco richiedono la ricetta: chiedi conferma al farmacista." : "Se hai dubbi sull'uso, chiedi al farmacista." };
@@ -33,5 +35,5 @@
     return { valuta: valuta, trovaDominio: trovaDominio };
   }
   if (typeof module !== "undefined" && module.exports) module.exports = crea;
-  else radice.Regole = crea(radice.DATI);
+  else radice.Regole = crea(radice.DATI, radice.FARMACIE);
 })(typeof window !== "undefined" ? window : this);
