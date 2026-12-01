@@ -50,6 +50,8 @@ Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dill
 | `tools/principi_scelti.txt` | I principi attivi da estrarre, uno per riga |
 | `.claude/skills/verimed/` | Skill di Claude Code: `verimed.cjs` usa gli stessi file dell'app per verificare sito o farmaco e cercare farmacie da riga di comando. Se cambi le regole o i testi, la skill si aggiorna da sola |
 | `.claude/agents/copywriter-it.md` | Agente che rivede i testi italiani |
+| `mcp/verimed-mcp.cjs` | Server MCP locale (stdio, senza dipendenze) con gli stessi file dell'app |
+| `tools/pacchetto_skill.py` | Crea `dist/verimed-skill.zip` per la chat di Claude Desktop |
 
 ## 5. Regole della verifica (in `regole.js`)
 
@@ -217,4 +219,5 @@ Altre fonti utili:
 - Prima di una modifica che tocca più di un file, di' in una riga cosa farai.
 - Se qualcosa non è verificabile (per esempio l'installazione su iPhone), dillo invece di darlo per fatto.
 - I messaggi di commit in italiano, una riga, al presente.
+- **README sempre allineato:** ogni modifica a funzioni, regole, dati, file o modo d'uso aggiorna nello stesso commit anche `README.md` (cosa fa, regole, file, limiti, architettura). Se cambiano dati o regole, rigenera anche lo zip della skill con `python3 tools/pacchetto_skill.py` (non va in git).
 - **Revisione dei testi:** dopo ogni modifica ai testi visibili o al README, fai girare l'agente `copywriter-it` (`.claude/agents/copywriter-it.md`): controlla grammatica, struttura, coerenza dei termini e i vincoli della sezione 2. Restituisce correzioni puntuali, che applichi tu.
