@@ -201,7 +201,7 @@
       ol.hidden = !elenco.length;
     var lontana = elenco.length && elenco[0].d > 30;
     $("vicine-nota").hidden = !lontana;
-    $("vicine-nota").textContent = lontana ? "Nel nostro elenco di prova non ci sono venditori vicino a te. Per le altre farmacie usa la mappa qui sotto." : "";
+    $("vicine-nota").textContent = lontana ? "Nel nostro elenco della demo non ci sono venditori vicino a te. Per le altre farmacie usa la mappa qui sotto." : "";
   }
   $("farmacia-cerca").addEventListener("click", function () {
     if (!navigator.geolocation) { $("farmacia-esito").textContent = "Non riesco a leggere la posizione. Apri la mappa e cerca la tua zona."; mappa(); return; }
@@ -273,7 +273,7 @@
     risposto = false;
     if (i >= D.annunci.length) {
       $("p-corpo").hidden = true; $("p-fine").hidden = false;
-      $("p-punti").textContent = "Hai riconosciuto " + punti + " annunci su " + D.annunci.length + ".";
+      $("p-punti").textContent = "Risposte giuste: " + punti + " su " + D.annunci.length + ".";
       return;
     }
     $("p-corpo").hidden = false; $("p-fine").hidden = true;

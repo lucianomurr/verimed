@@ -52,13 +52,13 @@
       if (!dominio) return { colore: "rosso", motivo: "venditore", titolo: "Manca il sito del venditore", principio: p.nome, dominio: "",
         perche: nota + "Il farmaco con " + p.nome + " si può comprare online" + (p.misto ? " in alcune confezioni" : "") + ", ma *solo da venditori autorizzati*. " +
           (norm(sito).trim() ? "Nel campo del sito non trovo un indirizzo come nome-del-sito.it." : "Senza il sito non posso controllare chi lo vende."),
-        fare: "Scrivi l'indirizzo del sito nel campo \"Sito che lo vende\" e premi di nuovo Controlla. Oppure compra in farmacia." };
+        fare: "Scrivi l'indirizzo del sito nel campo \"Indirizzo del sito o link dell'annuncio\" e premi di nuovo Controlla. Oppure compra in farmacia." };
       if (whitelist.indexOf(dominio) < 0) return { colore: "rosso", motivo: "venditore", titolo: "Non comprare qui", principio: p.nome, dominio: dominio,
         perche: nota + "Il farmaco con " + p.nome + " si può vendere online" + (p.misto ? " solo in alcune confezioni" : "") + ", ma " +
           "il sito " + dominio + " *non è nel nostro elenco* dei venditori autorizzati.",
-        fare: "Compra solo da venditori con il *logo europeo*: cliccandolo deve portare all'elenco del Ministero della Salute. Oppure compra in farmacia." };
+        fare: "Compra solo da venditori con il *logo europeo*: se lo tocchi, deve portarti all'elenco del Ministero della Salute. Oppure compra in farmacia." };
       return { colore: "verde", motivo: "ok", titolo: "Vendita consentita", principio: p.nome, dominio: dominio,
-        perche: nota + "Il farmaco con " + p.nome + (p.misto ? " esiste anche in confezioni *senza ricetta*" : " *non richiede la ricetta*") + " e il venditore è *nell'elenco autorizzato*.",
+        perche: nota + "Il farmaco con " + p.nome + (p.misto ? " esiste anche in confezioni *senza ricetta*" : " *non richiede la ricetta*") + " e il venditore è *nell'elenco dei venditori autorizzati*.",
         fare: p.misto ? "Alcune confezioni di questo farmaco richiedono la ricetta: chiedi conferma al farmacista." : "Se hai dubbi sull'uso, chiedi al farmacista." };
     }
 
@@ -87,7 +87,7 @@
         fare: "Copia l'indirizzo dalla barra del browser e premi di nuovo Controlla." };
       if (whitelist.indexOf(dominio) < 0) return { colore: "rosso", motivo: "venditore", titolo: "Sito non nel nostro elenco", dominio: dominio,
         perche: "Il sito " + dominio + " *non è nel nostro elenco* dei venditori autorizzati. Il nostro elenco è parziale: non possiamo confermare che sia autorizzato.",
-        fare: "Cerca sul sito il *logo europeo*: cliccandolo deve portare all'elenco del Ministero della Salute. Nel dubbio, compra in farmacia." };
+        fare: "Cerca sul sito il *logo europeo*: se lo tocchi, deve portarti all'elenco del Ministero della Salute. Nel dubbio, compra in farmacia." };
       var f = (F || []).filter(function (v) { return norm(v.sito).replace(/^www\./, "") === dominio; })[0];
       return { colore: "verde", motivo: "ok", titolo: "Venditore autorizzato", dominio: dominio,
         perche: "Il sito " + dominio + " è *nell'elenco dei venditori autorizzati*" + (f ? " del Ministero della Salute: " + f.nome + ", " + f.comune + "." : "."),

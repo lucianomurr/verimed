@@ -8,7 +8,7 @@ Prototipo per Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "Cure pi�
 
 ## Cosa fa
 - **Verifica:** il sito (anche incollando il link completo dell'annuncio: è nell'elenco dei venditori autorizzati? il farmaco nel link richiede la ricetta?) oppure il farmaco (si compra online o serve la ricetta?).
-- **Trova farmacia:** le farmacie e parafarmacie autorizzate alla vendita online più vicine, con "Portami qui" su Google Maps. La distanza si calcola sul telefono.
+- **Trova una farmacia:** le farmacie e parafarmacie autorizzate alla vendita online più vicine, con "Portami qui" su Google Maps. La distanza si calcola sul telefono.
 - **Info sul medicinale:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo e atorvastatina, il foglietto in parole semplici.
 - **Allenati:** riconoscere gli annunci illeciti. **Farmaco o integratore?** e **Non lo trovi?**: pagine informative.
 - **Accessibilità:** testo fino al 150%, alto contrasto, modalità "Più leggibile", lettura ad alta voce, uso da tastiera, nessuna finestra modale.
@@ -68,10 +68,10 @@ Due schede, due soli esiti per i farmaci (rosso o verde); "neutro" solo per gli 
 
 **Il sito** (indirizzo o link completo dell'annuncio):
 1. Se il link nomina un farmaco che richiede la ricetta: rosso, da qualunque sito.
-2. Se il link nomina un farmaco senza ricetta: verde solo se il venditore è nell'elenco autorizzato, altrimenti rosso.
+2. Se il link nomina un farmaco senza ricetta: verde solo se il venditore è nell'elenco dei venditori autorizzati, altrimenti rosso.
 3. Senza farmaco nel link: verde se il sito è nell'elenco ("venditore autorizzato"), rosso se non c'è ("non nel nostro elenco", mai "non autorizzato").
 
-**Il farmaco:** non riconosciuto rosso ("non posso confermare"); con ricetta rosso ("non si compra online"); senza ricetta verde, solo da farmacie autorizzate, con rimando a "Trova farmacia".
+**Il farmaco:** non riconosciuto rosso ("non posso confermare"); con ricetta rosso ("non si compra online"); senza ricetta verde, solo da farmacie autorizzate, con rimando a "Trova una farmacia".
 
 ## Provarla in locale
 ```bash
@@ -102,7 +102,7 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 |---|---|---|
 | Principi attivi e regime di fornitura (ricetta sì/no) | AIFA, Open Data "Liste dei farmaci", https://www.aifa.gov.it/it/liste-dei-farmaci (licenza CC BY 4.0) | `dati.js`, `nomi.js` |
 | Foglietti illustrativi ufficiali (PDF) | AIFA, Banca dati farmaci, https://api.aifa.gov.it | Link nella scheda del farmaco, sintesi in `foglietti/sintesi_bozza.md` |
-| Farmacie e parafarmacie autorizzate alla vendita online | Ministero della Salute, ricerca ufficiale dei siti autorizzati, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm | `farmacie.js`, verifica del sito, "Trova farmacia" |
+| Farmacie e parafarmacie autorizzate alla vendita online | Ministero della Salute, ricerca ufficiale dei siti autorizzati, https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm | `farmacie.js`, verifica del sito, "Trova una farmacia" |
 | Coordinate degli indirizzi delle farmacie | Nominatim, © OpenStreetMap contributors (ODbL), https://nominatim.openstreetmap.org | `farmacie.js`, calcolate una sola volta |
 | Regole sulla vendita online di medicinali | Ministero della Salute, https://www.salute.gov.it/new/it/tema/farmacie/autorizzazione-alla-vendita-line/ ; D.Lgs. 19 febbraio 2014, n. 17, https://www.gazzettaufficiale.it/eli/id/2014/03/07/14G00027/sg | Regole in `regole.js`, da rileggere (vedi Limiti) |
 | Numeri per il pitch | AIFA, progetto CAPSULE (Transcrime, Università Cattolica), 2024, https://www.aifa.gov.it/-/farmaci-contraffatti-sei-annunci-online-illeciti-su-dieci-non-vengono-riconosciuti | Solo testi e presentazione |

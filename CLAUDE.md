@@ -215,3 +215,4 @@ Altre fonti utili:
 - Prima di una modifica che tocca più di un file, di' in una riga cosa farai.
 - Se qualcosa non è verificabile (per esempio l'installazione su iPhone), dillo invece di darlo per fatto.
 - I messaggi di commit in italiano, una riga, al presente.
+- **Revisione dei testi:** dopo ogni modifica ai testi visibili o al README, fai girare l'agente `copywriter-it` (`.claude/agents/copywriter-it.md`): controlla grammatica, struttura, coerenza dei termini e i vincoli della sezione 2. Restituisce correzioni puntuali, che applichi tu.
