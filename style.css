@@ -324,3 +324,27 @@ select:focus{border-color:var(--blu)}
 .apri-tutto{grid-column:1 / -1;margin-top:0}
 @media (prefers-reduced-motion: reduce){ .fisa-segno::after{transition:none} }
 html.contrasto .fisa-segno{border:2px solid #000}
+
+/* ---------- onde sullo sfondo ---------- */
+html{background:var(--bg)}
+body{background:transparent;background-image:none}
+.onde{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.onda{position:absolute;display:block}
+.onda-alto{top:-40px;right:-60px;width:min(70vw,640px);height:min(48vw,440px);animation:fluttua 26s ease-in-out infinite}
+.onda-basso{bottom:-30px;left:-5%;width:110%;height:220px;animation:fluttua-basso 32s ease-in-out infinite}
+@keyframes fluttua{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(-26px,18px) rotate(-2deg)}}
+@keyframes fluttua-basso{0%,100%{transform:translateX(0)}50%{transform:translateX(-3%)}}
+html.contrasto .onde{display:none}
+
+/* ---------- micro-interazioni delle carte ---------- */
+.carta{transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.carta-freccia{transition:transform .2s ease}
+.carta:hover,.carta:focus-visible{transform:translateY(-4px);border-color:var(--blu);box-shadow:0 10px 26px rgba(21,101,192,.16)}
+.carta:hover .carta-freccia,.carta:focus-visible .carta-freccia{transform:translateX(5px)}
+.carta:active{transform:translateY(-1px)}
+
+@media (prefers-reduced-motion: reduce){
+  .onda{animation:none}
+  .carta,.carta-freccia{transition:none}
+  .carta:hover,.carta:focus-visible,.carta:hover .carta-freccia,.carta:focus-visible .carta-freccia{transform:none}
+}
