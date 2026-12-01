@@ -9,7 +9,7 @@ Prototipo per Beautiful Hack (MAXXI, Roma, 1 dicembre 2026), challenge "Cure pi�
 ## Cosa fa
 - **Verifica:** il sito (anche incollando il link completo dell'annuncio: è nell'elenco dei venditori autorizzati? il farmaco nel link richiede la ricetta?) oppure il farmaco (si compra online o serve la ricetta?).
 - **Trova una farmacia:** le farmacie e parafarmacie autorizzate alla vendita online più vicine, con "Portami qui" su Google Maps. La distanza si calcola sul telefono.
-- **Info sul medicinale:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo e atorvastatina, il foglietto in parole semplici.
+- **Info sul farmaco:** a cosa serve, se serve la ricetta, link al foglietto ufficiale AIFA e, per paracetamolo e atorvastatina, il foglietto in parole semplici.
 - **Allenati:** riconoscere gli annunci illeciti. **Farmaco o integratore?** e **Non lo trovi?**: pagine informative.
 - **Accessibilità:** testo fino al 150%, alto contrasto, modalità "Più leggibile", lettura ad alta voce, uso da tastiera, nessuna finestra modale.
 
@@ -69,7 +69,7 @@ Due schede, due soli esiti per i farmaci (rosso o verde); "neutro" solo per gli 
 **Il sito** (indirizzo o link completo dell'annuncio):
 1. Se il link nomina un farmaco che richiede la ricetta: rosso, da qualunque sito.
 2. Se il link nomina un farmaco senza ricetta: verde solo se il venditore è nell'elenco dei venditori autorizzati, altrimenti rosso.
-3. Senza farmaco nel link: verde se il sito è nell'elenco ("venditore autorizzato"), rosso se non c'è ("non nel nostro elenco", mai "non autorizzato").
+3. Senza farmaco nel link: verde se il sito è nell'elenco ("venditore autorizzato"), rosso se non c'è ("non nel mio elenco", mai "non autorizzato").
 
 **Il farmaco:** non riconosciuto rosso ("non posso confermare"); con ricetta rosso ("non si compra online"); senza ricetta verde, solo da farmacie autorizzate, con rimando a "Trova una farmacia".
 
@@ -91,7 +91,7 @@ node test/regole.test.js        # deve stampare "Tutte le regole passano."
 - `CLAUDE.md`, `PRODUCT.md`, `DESIGN.md`: vincoli, prodotto e sistema visivo.
 
 ## Limiti dichiarati
-- L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco del Ministero della Salute: un sito che non c'è risulta "non nel nostro elenco", non "non autorizzato". In produzione va usato l'elenco completo.
+- L'elenco dei venditori autorizzati contiene solo 20 venditori presi dall'elenco del Ministero della Salute: un sito che non c'è risulta "non nel mio elenco", non "non autorizzato". In produzione va usato l'elenco completo.
 - L'elenco dei principi attivi è ridotto (19), estratto dagli Open Data AIFA. L'app non distingue i dosaggi: per i principi "misti" rimanda al farmacista.
 - La sintesi dei foglietti (paracetamolo, atorvastatina) non è stata controllata da un farmacista.
 - Non fa diagnosi e non dà consigli medici. Rimanda sempre a medico, farmacista e 112.

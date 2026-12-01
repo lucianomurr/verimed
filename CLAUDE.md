@@ -29,7 +29,7 @@ Se una richiesta dell'utente porta a violare uno di questi punti, fermati e dill
 - **Nessuna dipendenza esterna** a runtime: niente CDN, niente font remoti. Deve funzionare senza rete dopo la prima visita.
 - **Nessun dato lascia il telefono.** Niente analytics, niente chiamate di rete con il testo incollato. È un argomento del pitch.
 - **Nessun modello linguistico.** Le regole sono deterministiche e leggibili. Non chiamarle "AI" in nessun testo.
-- **Testi in italiano**, frasi corte, parole comuni, niente gergo regolatorio nelle schermate.
+- **Testi in italiano**, frasi corte, parole comuni, niente gergo regolatorio nelle schermate. Voce (decisa dal team il 1 dicembre): l'app parla in prima persona singolare ("Non riconosco", "ti dico", "nel mio elenco") e dà del tu. Per l'utente si dice sempre "farmaco", mai "medicinale" (resta solo nei documenti ufficiali, per esempio il testo della segnalazione ad AIFA).
 - **JavaScript compatibile** con browser mobili comuni: niente sintassi sperimentale. `app.js` e `regole.js` usano `var` e funzioni classiche; mantieni lo stile del file che modifichi.
 
 ## 4. File
@@ -63,7 +63,7 @@ Il rosso ha quindi tre significati diversi: il titolo e il perché devono sempre
 Il pulsante di segnalazione compare solo con `motivo: "ricetta"`, l'unico caso certo. Nella scheda "Il farmaco" non compare: non c'è un annuncio da segnalare.
 
 **Due schede nella verifica (deciso dal team il 1 dicembre): "Il sito" e "Il farmaco".** Niente più campo unico per l'annuncio.
-- `valutaSito(sito)`: accetta anche il link completo dell'annuncio. Se nel percorso del link c'è un farmaco riconosciuto, valgono le regole 1-4 qui sopra (`valuta`), quindi la ricetta prima del sito (test 18). Altrimenti: in whitelist verde "Venditore autorizzato" (con nome e comune se è in `farmacie.js`); fuori elenco rosso "Sito non nel nostro elenco", mai "non autorizzato"; senza dominio rosso "Manca il sito del venditore". Test 17.
+- `valutaSito(sito)`: accetta anche il link completo dell'annuncio. Se nel percorso del link c'è un farmaco riconosciuto, valgono le regole 1-4 qui sopra (`valuta`), quindi la ricetta prima del sito (test 18). Altrimenti: in whitelist verde "Venditore autorizzato" (con nome e comune se è in `farmacie.js`); fuori elenco rosso "Sito non nel mio elenco", mai "non autorizzato"; senza dominio rosso "Manca il sito del venditore". Test 17.
 - `valutaFarmaco(testo)`: sconosciuto rosso; `ricetta: true` rosso "Non si compra online"; altrimenti verde "Si può comprare online", `motivo: "online"`, solo da farmacie autorizzate, con rimando a "Trova una farmacia" (pulsante primario). Integratore neutro. Test 16.
 - `valuta(testo, sito)` resta per la palestra e per "Info sul medicinale".
 
@@ -116,7 +116,7 @@ Regole per i dati:
 - Il file originale contiene partita IVA e nomi di persone: resta in locale, escluso da git. In `farmacie.js` vanno solo nome dell'esercizio, tipo (farmacia o parafarmacia), indirizzo, comune, provincia, sito, coordinate. Il test 11 lo controlla.
 - Coordinate ricavate una volta sola dagli indirizzi con Nominatim (OpenStreetMap). Nel file del team "via di Torrevicchia" è un refuso per via di Torrevecchia. Da controllare a campione.
 - I siti di questo elenco valgono come venditori autorizzati nella verifica (deciso dal team il 1 dicembre): `regole.js` li aggiunge alla whitelist simulata di `dati.js`, che resta solo per gli annunci inventati della palestra. Test 12.
-- L'elenco è parziale (20 venditori): per un sito che non c'è, il testo dice "non è nel nostro elenco", mai "non è autorizzato".
+- L'elenco è parziale (20 venditori): per un sito che non c'è, il testo dice "non è nel mio elenco", mai "non è autorizzato".
 
 ## 6. Comandi
 

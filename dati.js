@@ -7,7 +7,7 @@ var DATI = {
     { nome: "atorvastatina", ricetta: true, uso: "colesterolo",
       scheda: "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/813/farmaci/40234/stampati?ts=FI",
       sintesi: {
-        fonte: "Foglio illustrativo di un medicinale equivalente, pubblicato da AIFA il 19/03/2021",
+        fonte: "Foglio illustrativo di un farmaco equivalente, pubblicato da AIFA il 19/03/2021",
         serve: ["Abbassa il colesterolo e i trigliceridi nel sangue, quando dieta e stile di vita non bastano.",
                 "Può servire anche a ridurre il rischio di malattie del cuore.",
                 "Serve la ricetta: il medico decide la dose e per quanto tempo prenderlo."],
@@ -34,7 +34,7 @@ var DATI = {
     { nome: "paracetamolo", ricetta: false, misto: true, uso: "febbre e dolore",
       scheda: "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3399/farmaci/29811/stampati?ts=FI",
       sintesi: {
-        fonte: "Foglio illustrativo di un medicinale equivalente, pubblicato da AIFA il 28/03/2025",
+        fonte: "Foglio illustrativo di un farmaco equivalente, pubblicato da AIFA il 28/03/2025",
         serve: ["Abbassa la febbre e calma il dolore: mal di testa, dolori muscolari, febbre da influenza."],
         attenzione: ["Non prendere più della dose scritta sul foglietto della tua confezione: troppo paracetamolo danneggia il fegato.",
                      "Molti farmaci per raffreddore e influenza contengono paracetamolo. Prima di prenderne un altro, controlla che non ci sia anche lì.",

@@ -90,7 +90,7 @@
       <a href="#home">Inizio</a>
       <a href="#controlla">Verifica</a>
       <a href="#farmacia">Farmacia</a>
-      <a href="#medicinale">Medicinale</a>
+      <a href="#medicinale">Farmaco</a>
       <a href="#palestra">Allenati</a>
       <a href="#integratori">Integratori</a>
       <a href="#aiuto">Non lo trovi?</a>
@@ -104,14 +104,14 @@
   <section id="home" class="vista" aria-labelledby="t-home">
     <div class="home-alto">
       <div class="eroe">
-        <h1 id="t-home" tabindex="-1">Medicinali online: <span class="accento">controlla prima</span> di comprare</h1>
-        <p class="sottotitolo">Scopri se un farmaco si può vendere online, trova una farmacia vicina e leggi informazioni chiare sui medicinali.</p>
+        <h1 id="t-home" tabindex="-1">Farmaci online: <span class="accento">controlla prima</span> di comprare</h1>
+        <p class="sottotitolo">Scopri se un farmaco si può vendere online, trova una farmacia vicina e leggi informazioni chiare sui farmaci.</p>
       </div>
       <a class="fonti" href="https://www.aifa.gov.it/" target="_blank" rel="noopener">
         <span class="fonti-icona"><svg aria-hidden="true"><use href="#i-scudo"/></svg></span>
         <span class="fonti-testo">
           <strong>Fonti ufficiali</strong>
-          <span>Medicinali e foglietti: AIFA. Venditori autorizzati: Ministero della Salute (20 nella demo).</span>
+          <span>Farmaci e foglietti: AIFA. Venditori autorizzati: Ministero della Salute (20 nella demo).</span>
         </span>
         <svg class="fonti-esterno" aria-hidden="true"><use href="#i-esterno"/></svg>
         <span class="sr">(si apre in una nuova scheda)</span>
@@ -123,7 +123,7 @@
         <span class="carta-icona"><svg aria-hidden="true"><use href="#i-link"/></svg></span>
         <span class="carta-testo">
           <span class="carta-titolo">Verifica un annuncio</span>
-          <span class="carta-desc">Controlla il sito che vende o il farmaco: ti diciamo se la vendita è consentita.</span>
+          <span class="carta-desc">Controlla il sito che vende o il farmaco: ti dico se la vendita è consentita.</span>
         </span>
         <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
       </a>
@@ -138,7 +138,7 @@
       <a class="carta" href="#medicinale">
         <span class="carta-icona"><svg aria-hidden="true"><use href="#i-pillola"/></svg></span>
         <span class="carta-testo">
-          <span class="carta-titolo">Info sul medicinale</span>
+          <span class="carta-titolo">Info sul farmaco</span>
           <span class="carta-desc">A cosa serve, se serve la ricetta e il foglietto ufficiale. Per alcuni, anche in parole semplici.</span>
         </span>
         <svg class="carta-freccia" aria-hidden="true"><use href="#i-freccia"/></svg>
@@ -191,13 +191,13 @@
           <div id="campo-sito">
             <label for="sito">Indirizzo del sito o link dell'annuncio</label>
             <input id="sito" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="nome-del-sito.it" aria-describedby="sito-aiuto">
-            <p id="sito-aiuto" class="nota">Puoi incollare anche il <strong>link completo dell'annuncio</strong> che hai trovato: se nel link c'è il nome del farmaco, controlliamo anche quello.</p>
+            <p id="sito-aiuto" class="nota">Puoi incollare anche il <strong>link completo dell'annuncio</strong> che hai trovato: se nel link c'è il nome del farmaco, controllo anche quello.</p>
             <p id="errore-sito" class="errore" role="alert"></p>
           </div>
           <div id="campo-annuncio" hidden>
             <label for="annuncio">Nome del farmaco o del principio attivo</label>
             <input id="annuncio" type="text" autocomplete="off" placeholder="per esempio: paracetamolo" aria-describedby="farmaco-aiuto">
-            <p id="farmaco-aiuto" class="nota">Ti diciamo se <strong>si può comprare online</strong> o se <strong>serve la ricetta</strong>. Il principio attivo è sulla confezione, sotto il nome.</p>
+            <p id="farmaco-aiuto" class="nota">Ti dico se <strong>si può comprare online</strong> o se <strong>serve la ricetta</strong>. Il principio attivo è sulla confezione, sotto il nome.</p>
             <p id="errore" class="errore" role="alert"></p>
           </div>
           <button type="submit" class="primario">Controlla</button>
@@ -207,12 +207,12 @@
 
       <div class="colonna-esito">
         <div id="attesa" class="pannello attesa">
-          <h3>Come decidiamo</h3>
+          <h3>Come decido</h3>
           <ul class="regole">
             <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Il sito:</strong> verde se è <strong>nell'elenco dei venditori autorizzati</strong>, rosso se non c'è.</span></li>
             <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Il link:</strong> rosso se nomina un farmaco che <strong>richiede la ricetta</strong>, da qualunque sito.</span></li>
             <li><span class="pallino verde-p" aria-hidden="true"><svg><use href="#i-spunta"/></svg></span><span><strong>Il farmaco:</strong> verde se <strong>si può comprare online</strong>, rosso se <strong>serve la ricetta</strong>.</span></li>
-            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se <strong>non riconosciamo il farmaco</strong>: non possiamo confermare la vendita.</span></li>
+            <li><span class="pallino rosso-p" aria-hidden="true"><svg><use href="#i-x"/></svg></span><span><strong>Rosso</strong> se <strong>non riconosco il farmaco</strong>: non posso confermare la vendita.</span></li>
           </ul>
           <p class="nota">Il controllo avviene sul tuo telefono: quello che scrivi <strong>non viene inviato a nessuno</strong>.</p>
         </div>
@@ -230,7 +230,7 @@
               <label for="segnala-area">Testo da inviare ad AIFA</label>
               <textarea id="segnala-area" rows="9" readonly></textarea>
               <button type="button" id="copia" class="primario">Copia il testo</button>
-              <p class="nota">Le segnalazioni su farmacie online illegali vanno ad AIFA, Ufficio Qualità dei prodotti e contrasto al crimine farmaceutico. Sul sito di AIFA trovi il modulo e l'indirizzo.</p>
+              <p class="nota">Le segnalazioni su farmacie online illecite vanno ad AIFA, Ufficio Qualità dei prodotti e contrasto al crimine farmaceutico. Sul sito di AIFA trovi il modulo e l'indirizzo.</p>
             </div>
           </div>
         </div>
@@ -244,13 +244,13 @@
     <div class="griglia">
       <div class="pannello">
         <h2 id="t-farmacia" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-farmacia"/></svg></span>Trova una farmacia</h2>
-        <p>Ti mostriamo le farmacie e parafarmacie <strong>autorizzate alla vendita online</strong> dal Ministero della Salute, le più vicine a te. Hanno anche un negozio: puoi andarci di persona.</p>
+        <p>Ti mostro le farmacie e parafarmacie <strong>autorizzate alla vendita online</strong> dal Ministero della Salute, le più vicine a te. Hanno anche un negozio: puoi andarci di persona.</p>
         <button type="button" id="farmacia-cerca" class="primario">Trova una farmacia vicino a te</button>
         <p id="farmacia-esito" class="nota" role="status"></p>
         <ol id="vicine" class="vicine" hidden></ol>
         <p id="vicine-nota" class="nota" hidden></p>
         <a id="farmacia-link" class="bottone secondario" target="_blank" rel="noopener" hidden>Vedi tutte le farmacie sulla mappa</a>
-        <p class="nota"><strong>La posizione resta sul telefono:</strong> VeriMed calcola le distanze sul telefono e non riceve né salva la posizione. Se tocchi "Portami qui", Google Maps riceve la destinazione.</p>
+        <p class="nota"><strong>La posizione resta sul telefono:</strong> Calcolo le distanze sul telefono e non ricevo né salvo la tua posizione. Se tocchi "Portami qui", Google Maps riceve la destinazione.</p>
         <p class="nota">Elenco della demo: 20 farmacie e parafarmacie autorizzate alla vendita online, del Lazio e del Piemonte, prese dall'elenco ufficiale del Ministero della Salute.</p>
         <div class="pannello-interno">
           <h3>Perché in farmacia</h3>
@@ -280,7 +280,7 @@
     <a href="#home" class="indietro"><svg aria-hidden="true"><use href="#i-indietro"/></svg>Torna all'inizio</a>
     <div class="griglia">
       <div class="pannello">
-        <h2 id="t-medicinale" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-pillola"/></svg></span>Info sul medicinale</h2>
+        <h2 id="t-medicinale" tabindex="-1" class="titolo-vista"><span class="titolo-icona"><svg aria-hidden="true"><use href="#i-pillola"/></svg></span>Info sul farmaco</h2>
         <button type="button" id="med-riapri" class="riapri" aria-expanded="false" aria-controls="med-cerca" hidden>
           <svg aria-hidden="true"><use href="#i-lente"/></svg><span>Cerca un altro farmaco</span><span class="fisa-segno" aria-hidden="true"></span>
         </button>
@@ -292,7 +292,7 @@
           <p id="med-errore" class="errore" role="alert"></p>
           <button type="submit" class="primario">Cerca</button>
         </form>
-        <h3 class="titoletto-piccolo">Principi attivi nel nostro elenco</h3>
+        <h3 class="titoletto-piccolo">Principi attivi nel mio elenco</h3>
         <div id="med-elenco" class="chips"></div>
         </div>
       </div>
@@ -430,9 +430,9 @@
 <footer class="piede">
   <div class="contenitore">
     <p><strong>Hai un dubbio?</strong> Chiedi al tuo medico o al farmacista. Per un'emergenza chiama il <strong>112</strong>.</p>
-    <p class="nota">Prototipo dimostrativo, non commerciale. Non dà consigli medici. Annunci e siti usati negli esempi sono inventati.</p>
+    <p class="nota">Prototipo dimostrativo, non commerciale. Non do consigli medici. Annunci e siti usati negli esempi sono inventati.</p>
     <p class="nota">Licenze: codice PolyForm Noncommercial 1.0.0, testi e grafiche CC BY-NC 4.0. <a href="https://github.com/lucianomurr/verimed/blob/main/LICENSE.md" target="_blank" rel="noopener">Dettagli<span class="sr"> sulle licenze (si apre in una nuova scheda)</span></a>.</p>
-    <p class="nota">Fonti: dati sui medicinali e foglietti illustrativi da <a href="https://www.aifa.gov.it/it/liste-dei-farmaci" target="_blank" rel="noopener">Open Data AIFA<span class="sr"> (si apre in una nuova scheda)</span></a>, licenza CC BY 4.0. Farmacie e parafarmacie autorizzate alla vendita online: <a href="https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm" target="_blank" rel="noopener">ricerca ufficiale del Ministero della Salute<span class="sr"> (si apre in una nuova scheda)</span></a>. Posizione delle farmacie: © OpenStreetMap.</p>
+    <p class="nota">Fonti: dati sui farmaci e foglietti illustrativi da <a href="https://www.aifa.gov.it/it/liste-dei-farmaci" target="_blank" rel="noopener">Open Data AIFA<span class="sr"> (si apre in una nuova scheda)</span></a>, licenza CC BY 4.0. Farmacie e parafarmacie autorizzate alla vendita online: <a href="https://www.salute.gov.it/LogoCommercioElettronico/CercaSitoEComm" target="_blank" rel="noopener">ricerca ufficiale del Ministero della Salute<span class="sr"> (si apre in una nuova scheda)</span></a>. Posizione delle farmacie: © OpenStreetMap.</p>
   </div>
 </footer>
 

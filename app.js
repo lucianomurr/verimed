@@ -164,7 +164,7 @@
     apri.textContent = "Visita il sito ufficiale"; apri.setAttribute("aria-expanded", "false"); apri.setAttribute("aria-controls", id);
     var avviso = document.createElement("div"); avviso.className = "avviso-esterno"; avviso.id = id; avviso.hidden = true;
     var testo = document.createElement("p");
-    testo.innerHTML = "<strong>Stai lasciando VeriMed.</strong> "; testo.appendChild(document.createTextNode("Il sito di " + f.nome + " si apre in una nuova pagina. VeriMed non è responsabile dei suoi contenuti."));
+    testo.innerHTML = "<strong>Stai lasciando VeriMed.</strong> "; testo.appendChild(document.createTextNode("Il sito di " + f.nome + " si apre in una nuova pagina. Non sono responsabile dei suoi contenuti."));
     var vai = document.createElement("a"); vai.className = "bottone primario"; vai.href = f.url; vai.target = "_blank"; vai.rel = "noopener noreferrer";
     vai.textContent = "Continua su " + f.sito;
     var resta = document.createElement("button"); resta.type = "button"; resta.className = "secondario"; resta.textContent = "Resta su VeriMed";
@@ -201,7 +201,7 @@
       ol.hidden = !elenco.length;
     var lontana = elenco.length && elenco[0].d > 30;
     $("vicine-nota").hidden = !lontana;
-    $("vicine-nota").textContent = lontana ? "Nel nostro elenco della demo non ci sono venditori vicino a te. Per le altre farmacie usa la mappa qui sotto." : "";
+    $("vicine-nota").textContent = lontana ? "Nel mio elenco della demo non ci sono venditori vicino a te. Per le altre farmacie usa la mappa qui sotto." : "";
   }
   $("farmacia-cerca").addEventListener("click", function () {
     if (!navigator.geolocation) { $("farmacia-esito").textContent = "Non riesco a leggere la posizione. Apri la mappa e cerca la tua zona."; mappa(); return; }
@@ -237,14 +237,14 @@
   $("form-farmacie").addEventListener("submit", function (e) { e.preventDefault(); cercaFarmacie(); });
   cercaFarmacie();
 
-  // ---------- info sul medicinale ----------
+  // ---------- info sul farmaco ----------
   $("form-med").addEventListener("submit", function (e) {
     e.preventDefault();
     var testo = $("med-nome").value.trim();
     if (!testo) { $("med-errore").textContent = "Scrivi prima il nome del farmaco o del principio attivo."; $("med-nome").focus(); return; }
     var p = principioDi(Regole.valuta(testo, "").principio);
     ultimoMed = p || null;
-    $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel nostro elenco. Prova con il principio attivo, scritto sulla confezione sotto il nome, oppure chiedi al farmacista.";
+    $("med-errore").textContent = p ? "" : "Non trovo \"" + testo + "\" nel mio elenco. Prova con il principio attivo, scritto sulla confezione sotto il nome, oppure chiedi al farmacista.";
     mostraScheda(ultimoMed, "posto-scheda-med");
     if (p) { apriRicercaMed(false); $("scheda").scrollIntoView({ behavior: liscio(), block: "start" }); }
     else $("med-nome").focus();
